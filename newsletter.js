@@ -1,11 +1,12 @@
-/* newsletter.js - custom MailerLite subscribe via a first-party proxy.
+/* newsletter.js - newsletter signup via a first-party proxy.
 
    The form posts to our own Cloudflare Worker (form.action =
-   https://api.headroomstudio.dev/s/<list>), which forwards to MailerLite
-   server-side and returns { "success": true }. Going through a first-party
-   subdomain means content blockers (1Blocker, uBlock, Brave, Firefox ETP)
-   that block assets.mailerlite.com cannot block the signup - they have no
-   reason to touch api.headroomstudio.dev.
+   https://api.headroomstudio.dev/s/<list>), which checks Turnstile, sends a
+   confirmation email through Resend and returns { "success": true }. The
+   address joins the list only when its owner presses Confirm on the page the
+   email links to (see _newsletter-proxy/README.md). A first-party subdomain
+   keeps content blockers (1Blocker, uBlock, Brave, Firefox ETP) out of the
+   way: they have no reason to touch api.headroomstudio.dev.
 
    Requires the GDPR consent checkbox to be ticked.
 
