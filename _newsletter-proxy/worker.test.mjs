@@ -170,7 +170,7 @@ test('POST /confirm on a contact already in the segment changes nothing', async 
   const token = new URL(link).searchParams.get('t');
   const base = 'https://api.resend.com/contacts/in%40y.co';
   on('GET', base, () => Response.json({ id: 'c3', unsubscribed: false }));
-  on('GET', base + '/segments', () => Response.json({ data: [{ id: 'REPLACE_WITH_SEGMENT_ID' }] }));
+  on('GET', base + '/segments', () => Response.json({ data: [{ id: 'e0ca6b45-a034-4431-8160-d8e4225d71b9' }] }));
   const r = await confirmPost(token);
   assert.equal(r.status, 200);
   assert.deepEqual(calls.map((c) => c.method), ['GET', 'GET']);

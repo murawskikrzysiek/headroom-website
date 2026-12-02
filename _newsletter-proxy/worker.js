@@ -24,7 +24,7 @@
  */
 
 // Resend segment "Release news". Not a secret: nothing can be done with it without the key.
-const SEGMENT_ID = 'REPLACE_WITH_SEGMENT_ID';
+const SEGMENT_ID = 'e0ca6b45-a034-4431-8160-d8e4225d71b9';
 
 // Path keys the forms use. All map to the one segment; anything else is rejected.
 const LISTS = ['main', 'lyra', 'audita'];
