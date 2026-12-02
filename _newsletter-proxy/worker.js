@@ -225,23 +225,35 @@ function confirmEmail(link) {
     SITE.replace('https://', ''),
   ].join('\n');
   const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f4f4f7;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f7;"><tr><td align="center" style="padding:32px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:12px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d1d24;">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<title>${esc(subject)}</title>
+<style>
+:root{color-scheme:light dark;supported-color-schemes:light dark}
+@media (prefers-color-scheme:dark){
+.hr-bg{background:#0a0a0d !important}
+.hr-card{background:#16161b !important;border:1px solid #26262e !important}
+.hr-h{color:#eeeef6 !important}
+.hr-t{color:#b4b4c2 !important}
+.hr-m,.hr-f,.hr-f a{color:#80808d !important}
+}
+</style></head>
+<body class="hr-bg" style="margin:0;padding:0;background:#f4f4f7;">
+<table class="hr-bg" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f7;"><tr><td align="center" style="padding:32px 16px;">
+<table class="hr-card" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:1px solid #e6e6ee;border-radius:12px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d1d24;">
 <tr><td style="padding:28px 32px 0;">
 <img src="${MARK}" width="32" height="32" alt="Headroom Studio" style="display:block;border:0;border-radius:7px;">
 </td></tr>
 <tr><td style="padding:20px 32px 0;">
-<h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;font-weight:600;">Confirm your subscription</h1>
-<p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#3c3c48;">This address was entered on headroomstudio.dev to get the Headroom Studio newsletter: release news, a few emails a year.</p>
+<h1 class="hr-h" style="margin:0 0 12px;font-size:20px;line-height:1.3;font-weight:600;color:#1d1d24;">Confirm your subscription</h1>
+<p class="hr-t" style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#3c3c48;">This address was entered on headroomstudio.dev to get the Headroom Studio newsletter: release news, a few emails a year.</p>
 <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:9px;background:#7c84f6;">
 <a href="${esc(link)}" style="display:inline-block;padding:11px 20px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:9px;">Confirm subscription</a>
 </td></tr></table>
-<p style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#72727f;">The link opens a page with a Confirm button and works for ${TOKEN_DAYS} days. If you did not sign up, ignore this email and the address is not added.</p>
+<p class="hr-m" style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#72727f;">The link opens a page with a Confirm button and works for ${TOKEN_DAYS} days. If you did not sign up, ignore this email and the address is not added.</p>
 </td></tr>
 <tr><td style="padding:24px 32px 28px;">
-<p style="margin:0;font-size:12px;line-height:1.5;color:#9a9aa6;">Headroom Studio, <a href="${SITE}" style="color:#9a9aa6;">headroomstudio.dev</a></p>
+<p class="hr-f" style="margin:0;font-size:12px;line-height:1.5;color:#9a9aa6;">Headroom Studio, <a href="${SITE}" style="color:#9a9aa6;">headroomstudio.dev</a></p>
 </td></tr>
 </table>
 </td></tr></table>
