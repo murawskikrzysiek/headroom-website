@@ -118,7 +118,6 @@
       <li><span class="tag tag-impr">Impr</span><span><strong>The session report's chart axis follows the readings</strong> instead of a fixed 0 to 140 dB, so a quiet session has a shape. When no peak passed a limit the three counters read as one line.</span></li>
       <li><span class="tag tag-fix">Fix</span><span><strong>EU weekly level with empty days.</strong> The History window counted days without sessions as silent days, so one quiet session in an otherwise empty week read as a low level in green. The level now appears only once five days of the selected range have sessions, with its verdict against the 80 and 85 dBA action values in words.</span></li>
       <li><span class="tag tag-fix">Fix</span><span><strong>Decimals on a comma region.</strong> The History window printed decimals two ways on a Mac set to a comma region (a tile read 0.0% beside a row's 0,0%). Every number in the menu bar window, the panel, History, the session report and the widgets now prints with a point.</span></li>
-      <li><span class="tag tag-fix">Fix</span><span><strong>Auris imports and the level's factory status.</strong> Importing an Auris file read the level as set by hand afterwards, even when the file carried no calibration, so a UMIK-1's factory level lost its factory status until the profile was applied again. The import leaves an unchanged offset alone.</span></li>
     </ul>
   </section>
 
@@ -134,7 +133,7 @@
     <ul class="changes">
       <li><span class="tag tag-new">New</span><span><strong>Ready for macOS 27.</strong> Audita 1.5 is built with the macOS 27 SDK and runs on macOS 14 and later.</span></li>
       <li><span class="tag tag-new">New</span><span><strong>New app icon.</strong> Rebuilt in Icon Composer for macOS 27: layered glass, specular highlights, and separate fills for Light and Dark mode.</span></li>
-      <li><span class="tag tag-impr">Impr</span><span><strong>Liquid Glass windows.</strong> The Welcome and License windows sit on Liquid Glass on macOS 26 and later. On macOS 27 the glass responds to the pointer.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Liquid Glass windows.</strong> The License window sits on Liquid Glass on macOS 26 and later. On macOS 27 the glass responds to the pointer.</span></li>
       <li><span class="tag tag-impr">Impr</span><span><strong>VoiceOver spells out the units.</strong> The current-level readouts in the menu bar window and the floating panel announce dBA and dBC letter by letter on macOS 27 and later.</span></li>
       <li><span class="tag tag-fix">Fix</span><span><strong>Explicitly selected input device on macOS 27.</strong> Choosing an input device in Settings → Audio (anything other than System Default) measured nothing on macOS 27. The measurement tap was built at the previous route's sample rate; it now follows the selected device.</span></li>
       <li><span class="tag tag-fix">Fix</span><span><strong>Refused measurement tap.</strong> On macOS 27 an input device that refuses the measurement tap is reported as a failed start instead of quitting the app.</span></li>
@@ -171,7 +170,7 @@
       <li><span class="tag tag-new">New</span><span><strong>Six desktop widgets.</strong> Right-click the desktop or open Notification Center, then Edit Widgets and find Audita. <em>On Target</em> (small, medium) shows how much of your monitoring this week was at your calibrated reference level, as a time-weighted percentage with a 7-day chart, plus the live state when a session is running. <em>Today's Dose</em> (small, medium) is a tinted ring of your accumulated NIOSH dose. <em>Latest SPL</em> (small, medium) shows the last A-weighted level Audita measured, with dBC, reading Idle when it is not measuring rather than implying 0 dBA is silence. <em>Safe Streak</em> (small, medium) counts consecutive days your dose stayed under 50%, the same streak Shortcuts and Siri report. <em>Weekly Exposure</em> (medium, large) charts your last 7 days with the EU weekly L<sub>EX,w</sub> level against the 85 dBA criterion. <em>Overview</em> (large) puts all of it in one tile. They run on macOS 14 and later.</span></li>
       <li><span class="tag tag-new">New</span><span><strong>History On target tile.</strong> The History window now shows an On target tile: the share of your monitoring time spent at your calibrated reference level across the selected range (time-weighted, silent breaks excluded), so monitoring discipline gets the same history view as hearing dose.</span></li>
       <li><span class="tag tag-new">New</span><span><strong>Post-trial test sessions.</strong> After the 7-day trial ends, you can still run two 5-minute test sessions per day to check a reading or verify a fix before buying.</span></li>
-      <li><span class="tag tag-impr">Impr</span><span><strong>Reliability and security hardening.</strong> Continuous trial and license enforcement (measurement stops the moment a trial expires), a clock-rollback-proof trial that survives a Keychain wipe, callback-URL hardening on the <code>audita://</code> scheme, and validated Auris imports.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Reliability and security hardening.</strong> Continuous trial and license enforcement (measurement stops the moment a trial expires), a clock-rollback-proof trial that survives a Keychain wipe, and callback-URL hardening on the <code>audita://</code> scheme.</span></li>
       <li><span class="tag tag-impr">Impr</span><span><strong>Runs on Intel Macs.</strong> 1.3 ships as a universal binary, so Audita now runs natively on Intel Macs (macOS 14 Sonoma or later) alongside Apple Silicon.</span></li>
       <li><span class="tag tag-fix">Fix</span><span><strong>Corrected the EU weekly exposure level (L<sub>EX,w</sub>).</strong> A wrong exchange-rate constant in the weekly calculation pushed the figure toward the 85 dBA criterion regardless of your actual exposure, so even quiet weeks read close to the limit. It now uses the correct 3 dB exchange rate, so the History weekly level and the Weekly Exposure widget report accurate values: a typical mixed week reads in the green or amber range rather than always near red.</span></li>
     </ul>
@@ -209,7 +208,6 @@
     <div class="release-header"><span class="version">Version 1.0</span><span class="date">May 2026</span></div>
     <ul class="changes">
       <li><span class="tag tag-new">New</span><span><strong>Audita is the renamed successor to Auris.</strong> Same dose monitoring, same calibration, same NIOSH formulas, same K-System target tracking - under a new name as part of a studio-wide naming alignment.</span></li>
-      <li><span class="tag tag-new">New</span><span><strong>Welcome modal with one-click import from Auris.</strong> First launch offers to read the JSON export Auris 1.3 produces and restore every session, target-level calibration, monitoring alert setting, custom DAW, and today's running dose. Re-runnable any time from Settings → General → Migration.</span></li>
       <li><span class="tag tag-new">New</span><span><strong>Trial countdown and license key carry over automatically.</strong> If you had Auris on this Mac, your trial state and license activation move to Audita with no re-entry required.</span></li>
       <li><span class="tag tag-impr">Impr</span><span>Real-time A-weighted SPL measurement via any CoreAudio input - built-in mics, USB interfaces, or talkback channels on multi-channel devices.</span></li>
       <li><span class="tag tag-impr">Impr</span><span>NIOSH hearing dose tracking - 85 dBA reference, 3 dB exchange rate, 80 dBA accumulation threshold, four-state safe / caution / warning / danger gauge with menu-bar icon, persistence across restarts, and midnight auto-reset.</span></li>
@@ -221,7 +219,7 @@
   </section>
 
   <div class="heritage">
-    <strong>Versions before 1.0.</strong> Audita ships as the renamed successor to Auris (0.9 → 1.3, March-May 2026). Existing Auris users are encouraged to update to Auris 1.3, export their data, and import into Audita 1.0 - the in-app migration handles every detail. Audita 1.0 carries the same audio engine and dose math as Auris 1.3 with no behavioral regressions.
+    <strong>Versions before 1.0.</strong> Audita ships as the renamed successor to Auris (0.9 → 1.3, March-May 2026). Audita 1.0 carries the same audio engine and dose math as Auris 1.3 with no behavioral regressions.
   </div>
 
   <footer>
