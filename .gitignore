@@ -14,6 +14,8 @@ blog/screenshots/before-crop/
 # ─── Cloudflare Worker (newsletter proxy) ───────────────────────────────────
 # wrangler's local cache holds account id / name - never commit it (public repo).
 .wrangler/
+# Local `wrangler dev` secrets.
+.dev.vars
 
 # ─── Brand asset outputs ─────────────────────────────────────────────────────
 # Regeneratable via `node gen_app_banners/generate-brand-assets.mjs`. Live
