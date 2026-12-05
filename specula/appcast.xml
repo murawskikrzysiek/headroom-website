@@ -32,7 +32,7 @@
              Specula-2.0.2.dmg (2.0.2, build 13) before this branch merges. -->
         <item>
             <title>Version 2.0.2 - Headroom's own license server</title>
-            <description>Specula checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. A license key bought for another Headroom app is refused at activation. Fixed: activation on a Mac whose name contains an ampersand, plus or equals sign. Headroom is moving its sales and licensing onto its own systems; if anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev.</description>
+            <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Specula now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev.</description>
             <pubDate>RELEASE-CUT-PUBDATE</pubDate>
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>2.0.2</sparkle:shortVersionString>
