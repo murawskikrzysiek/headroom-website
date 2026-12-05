@@ -528,13 +528,12 @@
             <li><a href="#pause-resume">10. Pause &amp; resume monitoring</a></li>
             <li><a href="#send-to-lyra">11. Send to Lyra</a></li>
             <li><a href="#automation">12. URL scheme &amp; automation</a></li>
-            <li><a href="#auris-import">13. Importing from Auris</a></li>
-            <li><a href="#feedback">14. Feedback</a></li>
-            <li><a href="#licensing">15. Trial &amp; licensing</a></li>
-            <li><a href="#updates">16. Updates</a></li>
-            <li><a href="#troubleshooting">17. Troubleshooting</a></li>
-            <li><a href="#reporting-bugs">18. Reporting bugs</a></li>
-            <li><a href="#widgets">19. Widgets</a></li>
+            <li><a href="#feedback">13. Feedback</a></li>
+            <li><a href="#licensing">14. Trial &amp; licensing</a></li>
+            <li><a href="#updates">15. Updates</a></li>
+            <li><a href="#troubleshooting">16. Troubleshooting</a></li>
+            <li><a href="#reporting-bugs">17. Reporting bugs</a></li>
+            <li><a href="#widgets">18. Widgets</a></li>
         </ul>
     </nav>
 
@@ -598,7 +597,7 @@
 
         <p class="prose">When the first tracked DAW launches, an Audita session starts. When the last one quits, the session ends and a recap notification fires. Multiple simultaneous DAWs are handled correctly - only the first launch and last quit trigger transitions.</p>
 
-        <p class="prose">To add a DAW that isn't in the built-in list, open <strong>Settings → DAWs → Add Custom DAW</strong> and enter its bundle ID and display name. Custom DAWs persist across launches and survive Auris imports.</p>
+        <p class="prose">To add a DAW that isn't in the built-in list, open <strong>Settings → DAWs → Add Custom DAW</strong> and enter its bundle ID and display name. Custom DAWs persist across launches.</p>
 
         <h3 id="menu-bar-icon-states">Pressure Bloom states (menu bar, menu bar window, pinned panel)</h3>
         <p class="prose">The menu bar glyph is the <strong>Pressure Bloom</strong>, the same arcs-and-dot shape as the Audita app icon. The number of arcs reflects <strong>live SPL</strong>; the colour reflects <strong>today's NIOSH dose tier</strong>. So a single glyph tells you "loud right now" and "how much of today's hearing budget has been spent" at the same time. The same state machine drives the larger Bloom beside today's dose in the menu bar window and at the left of the pinned panel.</p>
@@ -708,7 +707,7 @@
         <img src="images/screenshots/menubar-window-at-rest.png" alt="The Audita menu bar window at rest: today's dose with its state, Not measuring with the day's on-target share and session count, the Details disclosure, the Start Session row, and the footer reading Calibrated with the day" class="screenshot-full">
 
         <h3>Settings…</h3>
-        <p class="prose">Opens the Settings window: a sidebar with seven pages, 820 by 600 points and resizable. <strong>General</strong> (menu bar display, launch at login, keep measuring after ⌘Q, notifications, storage, report appearance, updates, Auris import), <strong>Devices</strong> (input and channel, output, mic location, the engine's state), <strong>Calibration</strong> (the chain, <a href="#calibration">section 6</a>), <strong>Reference</strong> (target dBA, tolerance, alerts), <strong>Safety</strong> (conservative dose, peak monitoring), <strong>DAWs</strong> (custom bundle IDs) and <strong>About</strong> (version, developer and contact details, <strong>Send Feedback…</strong>, license).</p>
+        <p class="prose">Opens the Settings window: a sidebar with seven pages, 820 by 600 points and resizable. <strong>General</strong> (menu bar display, launch at login, keep measuring after ⌘Q, notifications, storage, report appearance, updates), <strong>Devices</strong> (input and channel, output, mic location, the engine's state), <strong>Calibration</strong> (the chain, <a href="#calibration">section 6</a>), <strong>Reference</strong> (target dBA, tolerance, alerts), <strong>Safety</strong> (conservative dose, peak monitoring), <strong>DAWs</strong> (custom bundle IDs) and <strong>About</strong> (version, developer and contact details, <strong>Send Feedback…</strong>, license).</p>
     </section>
 
     <hr class="divider">
@@ -891,7 +890,7 @@
         <h3>Audita offers the profile back</h3>
         <p class="prose">Select a microphone you have saved a profile for and the Calibration page's footer offers it: <strong>Apply</strong> when a single profile fits, <strong>Choose…</strong> when several do. Nothing is applied without you asking.</p>
 
-        <p class="prose">Each profile records where it was captured, so the row and the chooser can say "saved 11 Aug on UMIK-1 into Apollo Twin X" when you are deciding which one you want. That is there to help you recognise the sitting a profile came from; it does not restrict when the profile applies. Profiles saved before Audita recorded outputs, including anything imported from Auris, show no output.</p>
+        <p class="prose">Each profile records where it was captured, so the row and the chooser can say "saved 11 Aug on UMIK-1 into Apollo Twin X" when you are deciding which one you want. That is there to help you recognise the sitting a profile came from; it does not restrict when the profile applies. Profiles saved before Audita recorded outputs show no output.</p>
 
         <p class="prose">When a saved profile is already in effect, the footer names it - <em>Profile: Desk, Apollo 40%</em> - with where and when it was captured. So the calibration on screen is always attributable, whether you just applied it or it was already loaded.</p>
 
@@ -1223,32 +1222,9 @@
 
     <hr class="divider">
 
-    <!-- ─────── 13. Importing from Auris ─────── -->
-    <section class="guide-section" id="auris-import">
-        <h2>13. Importing from Auris <a href="#auris-import" class="anchor">#</a></h2>
-
-        <p class="prose">Audita is the successor to <strong>Auris</strong>, which was sunset on 2026-05-08. Auris 1.3 shipped with a <strong>Move to Audita</strong> export modal; Audita 1.0 and later include a first-launch import wizard that reads the exported JSON and brings your data over.</p>
-
-        <p class="prose">What's imported:</p>
-        <ul>
-            <li>Session history (up to 30 days).</li>
-            <li>Today's accumulated dose.</li>
-            <li>Calibration profiles (the mic correction and the level offset).</li>
-            <li>Monitor level records, keyed by output device UID.</li>
-            <li>Custom DAW bundle IDs.</li>
-            <li>Mic frequency response correction filters.</li>
-        </ul>
-
-        <p class="prose">The wizard runs once on first launch. It can be re-run later from <strong>Settings → General → Migration → Import from Auris</strong> if you want to bring data over from a second Mac.</p>
-
-        <p class="prose">Your existing Auris license key and trial state carry across automatically. Reinstalling Audita on a machine that previously had Auris finds the same trial countdown and license credentials. Existing Auris users do not need to re-pay.</p>
-    </section>
-
-    <hr class="divider">
-
-    <!-- ─────── 14. Feedback ─────── -->
+    <!-- ─────── 13. Feedback ─────── -->
     <section class="guide-section" id="feedback">
-        <h2>14. Feedback <a href="#feedback" class="anchor">#</a></h2>
+        <h2>13. Feedback <a href="#feedback" class="anchor">#</a></h2>
 
         <p class="prose">Audita can send feedback to Headroom Studio from inside the app. Every field is optional, and nothing is sent until you click <strong>Send</strong>.</p>
 
@@ -1280,9 +1256,9 @@
 
     <hr class="divider">
 
-    <!-- ─────── 15. Trial & licensing ─────── -->
+    <!-- ─────── 14. Trial & licensing ─────── -->
     <section class="guide-section" id="licensing">
-        <h2>15. Trial &amp; licensing <a href="#licensing" class="anchor">#</a></h2>
+        <h2>14. Trial &amp; licensing <a href="#licensing" class="anchor">#</a></h2>
 
         <p class="prose">Audita is <strong>$19.99</strong>, one-time purchase, via Lemon Squeezy.</p>
 
@@ -1308,18 +1284,18 @@
 
     <hr class="divider">
 
-    <!-- ─────── 16. Updates ─────── -->
+    <!-- ─────── 15. Updates ─────── -->
     <section class="guide-section" id="updates">
-        <h2>16. Updates <a href="#updates" class="anchor">#</a></h2>
+        <h2>15. Updates <a href="#updates" class="anchor">#</a></h2>
         <p class="prose">Audita checks for new versions automatically. When one's available you'll see an update prompt at the next launch. To check on demand: <strong>Settings → General → Check for Updates…</strong>, with the automatic check's toggle beside it.</p>
         <p class="prose">Release notes: <a href="releases.html">headroomstudio.dev/audita/releases.html</a>.</p>
     </section>
 
     <hr class="divider">
 
-    <!-- ─────── 17. Troubleshooting ─────── -->
+    <!-- ─────── 16. Troubleshooting ─────── -->
     <section class="guide-section" id="troubleshooting">
-        <h2>17. Troubleshooting <a href="#troubleshooting" class="anchor">#</a></h2>
+        <h2>16. Troubleshooting <a href="#troubleshooting" class="anchor">#</a></h2>
 
         <h3>No SPL reading - the menu bar shows no number</h3>
         <ol>
@@ -1351,9 +1327,6 @@
         <h3>Drift alert never fires</h3>
         <p class="prose">The drift detector needs 10 minutes of baseline plus 5 minutes of sustained elevation. A 20-minute session is the earliest it can fire. If you're in a longer session and expected an alert, check that <strong>Settings → Reference → Alerts → Drift alert</strong> is enabled.</p>
 
-        <h3>Auris import skipped or didn't find data</h3>
-        <p class="prose">Re-run from <strong>Settings → General → Migration → Import from Auris</strong>. Make sure the Auris export JSON is on the same machine; the wizard expects the file at the path produced by Auris 1.3's "Move to Audita" modal. If you've moved Macs, copy the export file across first.</p>
-
         <h3>Trial says expired but I just installed</h3>
         <p class="prose">The trial start date persists across reinstalls and across a prior Auris install on the same Mac, so a reinstall won't reset it. If you genuinely just installed Audita for the first time and it's reading as expired, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a>.</p>
 
@@ -1371,17 +1344,17 @@
 
     <hr class="divider">
 
-    <!-- ─────── 18. Reporting bugs ─────── -->
+    <!-- ─────── 17. Reporting bugs ─────── -->
     <section class="guide-section" id="reporting-bugs">
-        <h2>18. Reporting bugs &amp; feedback <a href="#reporting-bugs" class="anchor">#</a></h2>
+        <h2>17. Reporting bugs &amp; feedback <a href="#reporting-bugs" class="anchor">#</a></h2>
         <p class="prose"><strong>Send Feedback…</strong> in the menu bar window's ⋯ menu is the quickest way (see <a href="#feedback">Feedback</a>). For a bug report with logs, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> with what happened, what you expected, and ideally what's in the <strong>Console.app</strong> logs filtered by <code>Audita</code>.</p>
     </section>
 
     <hr class="divider">
 
-    <!-- ─────── 19. Widgets ─────── -->
+    <!-- ─────── 18. Widgets ─────── -->
     <section class="guide-section" id="widgets">
-        <h2>19. Widgets (v1.3+) <a href="#widgets" class="anchor">#</a></h2>
+        <h2>18. Widgets (v1.3+) <a href="#widgets" class="anchor">#</a></h2>
 
         <p class="prose">Audita ships six desktop widgets so both sides of Audita are visible at a glance, without opening the app: how closely you are holding your monitoring level, and how much of your hearing budget the day has used. To add one, right-click the desktop (or open Notification Center and choose Edit Widgets) and find Audita. They run on macOS 14 (Sonoma) and later, and need Audita to have run at least once so it can publish its current state.</p>
 

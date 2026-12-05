@@ -88,7 +88,8 @@
 
   <section class="priv-section">
     <h2>License activation and validation</h2>
-    <p>When you activate a license, or when Specula validates it on launch, the app contacts Lemon Squeezy's licensing API at <code>api.lemonsqueezy.com</code>. The only data sent is your license key and a per-device instance ID generated for the activation. No audio, no file contents, and no personal data are transmitted. Your audio never leaves your Mac. During the trial, before any license is entered, the app makes no such calls.</p>
+    <p>When you activate a license, or when Specula validates it on launch, the app contacts Headroom's license server at <code>licenses.headroomstudio.dev</code>, a Cloudflare Worker run by Headroom Studio. An activation sends the license key, the name of this Mac and the app's name; a validation sends the license key, the activation ID made for this Mac and the app's name. No audio and no file contents are transmitted. Your audio never leaves your Mac. Specula 2.0.1 and earlier send the same data to Lemon Squeezy's licensing API at <code>api.lemonsqueezy.com</code> instead. During the trial, before any license is entered, the app makes no such calls.</p>
+    <p>For each license the server keeps the key, the app it is for, the buyer's email address and name from the purchase, and for each Mac it is activated on: the Mac's name, when it was activated and when it last checked the license. A short history of activations and changes to the license is kept with it. These records are used to check licenses, to hold the number of Macs per key, and to answer support requests such as a lost key. They are stored in a Cloudflare database and kept while the license exists. The IP address of a request is used only for a limit on requests per minute and is never stored. To see or delete your record, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a>.</p>
   </section>
 
   <section class="priv-section">
@@ -113,6 +114,8 @@
   <section class="priv-section">
     <h2>Purchases</h2>
     <p>When you purchase Specula, payment is processed by an external payment provider. That provider's privacy policy applies to the transaction. Headroom does not receive or store your payment details.</p>
+    <p>Headroom's license server receives the license key, email address and name from each purchase. The email that carries the license key is sent through <strong>Resend</strong>, an email delivery service, which receives the email address and the key for that message. The Buy button in Specula 2.0.2 and later opens <code>licenses.headroomstudio.dev/buy/specula</code>, which sends the browser on to the checkout page and records nothing.</p>
+    <p>The page that shows your license key after a purchase, and the email that carries the key, can offer release news: an email when a Headroom app gets a new version. Your address is added only when you press the button that asks for it; opening the page, the email or its link adds nothing. Release news goes to the same list as the newsletter, held by Resend (see Newsletter), and every email has an unsubscribe link. The license server notes when you asked.</p>
   </section>
 
   <section class="priv-section">
