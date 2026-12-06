@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><!--
+  Lyra REHEARSAL appcast - not a real release.
+  Served (if deployed) at https://headroomstudio.dev/lyra/appcast-test.xml
+  Read only by test builds whose SUFeedURL points here.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+    <channel>
+        <title>Lyra (rehearsal)</title>
+        <link>https://headroomstudio.dev/lyra</link>
+        <description>Lyra update rehearsal feed</description>
+        <language>en</language>
+        <item>
+            <title>Version 1.9.3 - Rehearsal</title>
+            <description><![CDATA[<ul><li>Rehearsal build. Not a real release.</li></ul>]]></description>
+            <pubDate>Sun, 06 Dec 2026 16:00:00 +0100</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.9.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://releases.headroomstudio.dev/Lyra-1.9.3-test.dmg" sparkle:edSignature="sK1gbGV/a2wOSbq/ZwgfwN+Bqz+AZCj2MHMM7LvpIDbGIPJmGIGADMLwmz67pCjo08RyyXeqseA5Rap/zbd9Dg==" length="6924085" type="application/octet-stream"></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: jk3IU4c9R38N6skE2rJ/XMOLVEJ8FJeU/C/4KhHN3HnCY7/TT+G1afdfHw3MLJ1GnGrwQSVuYPpykHmSaLYYCw==
+length: 1545
+-->
