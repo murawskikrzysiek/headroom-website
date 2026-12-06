@@ -7,13 +7,13 @@
   <link rel="canonical" href="https://headroomstudio.dev/audita/">
   <meta name="description" content="Calibrated SPL meter for your Mac menu bar. Pin your monitor chain to a target dBA reference and track NIOSH hearing dose across sessions. Imports measurement-mic calibration files, with absolute SPL in one step on a miniDSP UMIK-1. $19.99, one-time, 7-day free trial.">
   <meta property="og:title" content="Audita - SPL meter &amp; hearing-dose tracker">
-  <meta property="og:description" content="A menu-bar SPL meter for monitoring discipline and hearing protection.">
+  <meta property="og:description" content="A menu-bar SPL meter for monitoring discipline and hearing-dose estimates.">
   <meta property="og:image" content="https://headroomstudio.dev/audita/og.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://headroomstudio.dev/audita/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Audita - SPL meter &amp; hearing-dose tracker">
-  <meta name="twitter:description" content="A menu-bar SPL meter for monitoring discipline and hearing protection.">
+  <meta name="twitter:description" content="A menu-bar SPL meter for monitoring discipline and hearing-dose estimates.">
   <meta name="twitter:image" content="https://headroomstudio.dev/audita/og.png">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/headroom-mark.svg" type="image/svg+xml">
@@ -67,7 +67,7 @@
       <p class="eyebrow">Version 1.7.2</p>
       <h1 class="display">Audita</h1>
       <p class="app-hero__desc">
-        A menu-bar SPL meter built to do two jobs at once. Pin your monitor chain to a calibrated reference and stay there. Track how much hearing the day has cost using NIOSH-aligned dose accumulation. Both run passively while you work.
+        A menu-bar SPL meter built to do two jobs at once. Pin your monitor chain to a calibrated reference and stay there. Estimate the day's sound exposure using NIOSH-aligned dose accumulation. Both run passively while you work.
       </p>
       <p class="app-hero__meta" style="margin-top:18px; max-width:540px; line-height:1.55; border-left:2px solid var(--accent); padding-left:14px;">
         <strong style="color:var(--accent);font-weight:600;">New in 1.7:</strong> Sessions are drawn as a dial. History shows the day's dial or one dial per day for a range, the session report opens on the session's dial, and Details shows the live session. A click on a session narrows History to it, and Report makes a PDF of any selection. Runs on macOS 14 and later. <a href="releases.html" style="color:var(--accent);">What's new</a>
@@ -78,6 +78,9 @@
       </div>
       <p class="app-hero__meta" style="margin-top:14px; max-width:540px; line-height:1.55;">
         <span data-sale-price="audita">$19.99</span>, 7-day free trial, one-time purchase, macOS 14 and later.
+      </p>
+      <p class="app-hero__meta" style="margin-top:8px; max-width:540px; line-height:1.55;">
+        Dose and level figures are estimates from your microphone, not a certified meter or a medical device. <a href="#limits">What Audita is not</a>
       </p>
       <!-- Black Friday 2026: shown by sale.js from 27 Nov to 30 Nov (Pacific). -->
       <p class="app-hero__meta sale-note" data-sale-show hidden>Black Friday: 30% off until midnight Pacific time on 30 November, $13.99 with code HEADROOMBF26, applied by the Buy button. Lowest price in the 30 days before this reduction: $19.99.</p>
@@ -148,15 +151,15 @@
       <h2 class="label">Why it exists</h2>
       <div style="max-width: 640px;">
         <p class="display" style="font-size: 1.45rem; font-weight: 650; color: var(--text); letter-spacing: -0.02em; line-height: 1.3;">
-          Where the monitor knob is actually set, and how much hearing the day has cost. Two questions almost no studio answers in numbers.
+          Where the monitor knob is actually set, and how much sound exposure the day has added up to. Two questions almost no studio answers in numbers.
         </p>
         <p class="prose-lead" style="margin-top: 22px;">The monitor knob drifts. A decibel up when playback feels quiet, half a decibel back when a client walks in. None of those moves register as wrong; together they mean the engineer in the afternoon is making decisions at a different level than the one in the morning.</p>
         <p class="prose-lead" style="margin-top: 14px;">Long studio sessions at moderate levels accumulate exactly the same way loud ones do, just more quietly. The ear doesn't distinguish one very loud hour from eight moderately loud ones - the damage arithmetic is the same. Most professionals know this abstractly; almost none have ever measured their daily exposure.</p>
         <p class="prose-lead" style="margin-top: 14px;"><strong>One measurement chain, two jobs.</strong> Audita answers both from the menu bar. The same A-weighted SPL reading that updates the dose counter feeds the calibration tools, the Leq statistics, the target-level wizard, and the <a href="../lyra/">Lyra</a> integration.</p>
 
         <figure class="diagram" style="margin-top: 22px;">
-            <svg class="diagram__wide diagram__wide--s" viewBox="0 0 600 226" role="img" aria-label="The NIOSH exchange rate: 85 dBA allows 8 hours, and each 3 dB step above it halves the safe time, down to 15 minutes at 100 dBA. Below 80 dBA no dose accumulates.">
-                <text class="dg-s dg-s--a" x="300" y="18" text-anchor="middle">each +3 dB halves the safe time</text>
+            <svg class="diagram__wide diagram__wide--s" viewBox="0 0 600 226" role="img" aria-label="The NIOSH exchange rate: 85 dBA allows 8 hours, and each 3 dB step above it halves the allowed time, down to 15 minutes at 100 dBA. Below 80 dBA no dose accumulates.">
+                <text class="dg-s dg-s--a" x="300" y="18" text-anchor="middle">each +3 dB halves the allowed time</text>
                 <path class="dg-flow dg-flow--accent dg-dash" d="M54 26L534 146"/>
                 <rect class="dg-box dg-box--accent" x="14" y="40" width="80" height="138" rx="6"/>
                 <rect class="dg-box" x="110" y="64" width="80" height="114" rx="6"/>
@@ -179,7 +182,7 @@
                 <text class="dg-s" x="534" y="196" text-anchor="middle">100 dBA</text>
                 <text class="dg-s" x="14" y="218">below 80 dBA, no dose accumulates &#183; NIOSH REL, 3 dB exchange rate</text>
             </svg>
-            <svg class="diagram__tall" viewBox="0 0 340 276" role="img" aria-label="The NIOSH exchange rate: 85 dBA allows 8 hours, and each 3 dB step above it halves the safe time, down to 15 minutes at 100 dBA. Below 80 dBA no dose accumulates.">
+            <svg class="diagram__tall" viewBox="0 0 340 276" role="img" aria-label="The NIOSH exchange rate: 85 dBA allows 8 hours, and each 3 dB step above it halves the allowed time, down to 15 minutes at 100 dBA. Below 80 dBA no dose accumulates.">
                 <rect class="dg-box dg-box--accent" x="72" y="16" width="232" height="30" rx="6"/>
                 <rect class="dg-box" x="72" y="54" width="194" height="30" rx="6"/>
                 <rect class="dg-box" x="72" y="92" width="156" height="30" rx="6"/>
@@ -200,7 +203,7 @@
                 <text class="dg-p" x="72" y="226" dx="50">15 min</text>
                 <text class="dg-s" x="24" y="262">below 80 dBA, no dose accumulates</text>
             </svg>
-            <figcaption><strong>The dose arithmetic.</strong> NIOSH's 85 dBA criterion gives an 8-hour day; each 3 dB step above it cuts the time in half. Audita runs this against the SPL at your listening position, all session.</figcaption>
+            <figcaption><strong>The dose arithmetic.</strong> NIOSH's 85 dBA criterion gives an 8-hour day; each 3 dB step above it cuts the time in half. Audita runs this against the SPL its microphone reads at your listening position, all session.</figcaption>
         </figure>
       </div>
     </div>
@@ -218,7 +221,7 @@
         <div class="feature-row"><div class="feature-row__k">Monitoring Discipline</div><div class="feature-row__v">Tracks how consistently you actually monitor at your chosen reference. The share of the session on target heads the menu bar window, green from 75% and yellow from 50%, with the band, the live deviation and an under / on / over bar.</div></div>
         <div class="feature-row"><div class="feature-row__k">Monitoring alerts</div><div class="feature-row__v">Opt-in notifications when your level drifts (rolling 30-min Leq vs session baseline) or sustains a deviation off target. Independent snooze per category.</div></div>
         <div class="feature-row"><div class="feature-row__k">Lyra integration</div><div class="feature-row__v">After a target-level calibration, hand the position straight to <a href="../lyra/">Lyra</a> with a single click. Your calibrated level becomes one keystroke away.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Hearing dose</div><div class="feature-row__v">Accumulates your daily exposure using the NIOSH formula. The Pressure Bloom in your menu bar reflects both live SPL (arc count) and today's dose tier (colour) at a glance.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Hearing dose</div><div class="feature-row__v">Estimates your daily exposure using the NIOSH formula. The Pressure Bloom in your menu bar reflects both live SPL (arc count) and today's dose tier (colour) at a glance.</div></div>
         <div class="feature-row"><div class="feature-row__k">Leq &amp; Ln stats</div><div class="feature-row__v">Rolling Leq over 1, 10, and 30 minutes plus L10 / L50 / L90 percentiles - describe the character of a session at a finer grain than instantaneous level.</div></div>
         <div class="feature-row"><div class="feature-row__k">Mic correction</div><div class="feature-row__v">Compensates for your measurement microphone's frequency response so the SPL reflects the room, not the capsule. Measure it with pink noise, or import the manufacturer's curve.</div></div>
         <div class="feature-row"><div class="feature-row__k">Calibration files</div><div class="feature-row__v">Reads REW-style <code>.cal</code>, <code>.txt</code>, and <code>.frd</code> files, the format miniDSP, Dayton, and most measurement-mic vendors ship. The curve is inverted, limited to ±9 dB, and applied ahead of the weighting filters.</div></div>
@@ -306,13 +309,23 @@
     <div class="section__grid">
       <div>
         <h2 class="label">Standards</h2>
-        <p style="font-size: 0.78rem; color: var(--text-3); margin-top: 12px; line-height: 1.55;">Audita measures against the most protective mainstream occupational standards.</p>
+        <p style="font-size: 0.78rem; color: var(--text-3); margin-top: 12px; line-height: 1.55;">Audita follows the arithmetic of these occupational standards. It is not certified against any of them.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <div class="std-row"><span class="std-row__tag">NIOSH REL</span><span class="std-row__desc">85 dBA reference, 3 dB exchange rate, 80 dBA accumulation threshold - the most protective mainstream occupational noise standard.</span></div>
         <div class="std-row"><span class="std-row__tag">IEC 61672-1</span><span class="std-row__desc">International standard for sound level meter frequency weighting - A-weighting and C-weighting biquad IIR sections, normalised at 1 kHz.</span></div>
         <div class="std-row"><span class="std-row__tag">EU 2003/10/EC</span><span class="std-row__desc">EU Directive on occupational noise. Defines the 135 / 137 / 140 dBC peak action levels and the 115 dBA instantaneous ceiling.</span></div>
         <div class="std-row"><span class="std-row__tag">ISO 9612</span><span class="std-row__desc">Framework for the weekly noise exposure level (L_EX,w) shown in the History window, compared against the 80 and 85 dBA action values.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limits -->
+  <section class="section section--bordered" id="limits">
+    <div class="section__grid">
+      <h2 class="label">What Audita is not</h2>
+      <div style="max-width: 640px;">
+        <p class="prose-lead">Audita estimates sound exposure from your microphone. It is not a certified sound level meter (IEC 61672 Class 1 or 2) or a medical device, and it does not diagnose or prevent hearing loss. Readings depend on your microphone and calibration and can be off by several decibels. Don't use it for workplace noise compliance. If you notice ringing or dull hearing, see a doctor.</p>
       </div>
     </div>
   </section>

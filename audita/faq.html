@@ -450,8 +450,13 @@
 
             <div class="faq-item">
                 <p class="faq-q">What does Audita actually measure?</p>
-                <p class="faq-a">Audita reads audio from a microphone at your listening position and converts the signal to A-weighted sound pressure level (dBA) using a filter that models human hearing sensitivity. It samples 10 times per second. That single measurement chain feeds two things: a <strong>Monitoring Discipline</strong> tracker that classifies every reading against a target listening level you've calibrated to, and a <strong>NIOSH hearing dose</strong> counter that accumulates your daily exposure. At 85 dBA you have 8 hours of safe exposure; every 3 dB increase halves that time.</p>
+                <p class="faq-a">Audita reads audio from a microphone at your listening position and converts the signal to A-weighted sound pressure level (dBA) using a filter that models human hearing sensitivity. It samples 10 times per second. That single measurement chain feeds two things: a <strong>Monitoring Discipline</strong> tracker that classifies every reading against a target listening level you've calibrated to, and a <strong>NIOSH hearing dose</strong> counter that estimates your daily exposure. The NIOSH limit allows 8 hours at 85 dBA; every 3 dB increase halves that time.</p>
                 <p class="faq-a">Audita also tracks C-weighted SPL in parallel for impulse peak monitoring. See <a href="#a-c-weighting">A-weighting &amp; C-weighting</a> below for why.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">Is Audita a certified sound level meter or a medical device?</p>
+                <p class="faq-a">No. Audita estimates sound exposure from your microphone. It is not a certified sound level meter (IEC 61672 Class 1 or 2) or a medical device, and it does not diagnose or prevent hearing loss. Readings depend on your microphone and calibration and can be off by several decibels. Don't use it for workplace noise compliance. If you notice ringing or dull hearing, see a doctor.</p>
             </div>
 
             <div class="faq-item">
@@ -461,16 +466,16 @@
 
             <div class="faq-item">
                 <p class="faq-q">What does the dose percentage mean in practice?</p>
-                <p class="faq-a">The dose percentage is how much of your safe daily hearing budget has been spent. The four states map to NIOSH dose thresholds:</p>
+                <p class="faq-a">The dose percentage is Audita's estimate of how much of the daily NIOSH exposure limit has been used. The four states map to NIOSH dose thresholds:</p>
                 <table class="dose-table">
                     <thead>
                         <tr><th>Dose</th><th>State</th><th>What to do</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>0-40%</td><td>Safe</td><td>Well within limits - keep working</td></tr>
+                        <tr><td>0-40%</td><td>Safe</td><td>Well under the limit</td></tr>
                         <tr><td>40-70%</td><td>Caution</td><td>Consider turning down a few dB</td></tr>
                         <tr><td>70-90%</td><td>Warning</td><td>Take a break or reduce level significantly</td></tr>
-                        <tr><td>90%+</td><td>Over-exposed</td><td>Daily limit approaching - continued exposure risks permanent damage</td></tr>
+                        <tr><td>90%+</td><td>Over-exposed</td><td>At or near the daily limit - more exposure adds to the risk of hearing damage</td></tr>
                     </tbody>
                 </table>
                 <p class="faq-a" style="margin-top: 12px;">The dose resets at midnight.</p>
@@ -478,12 +483,12 @@
 
             <div class="faq-item">
                 <p class="faq-q">My dose is stuck at 0%. Why?</p>
-                <p class="faq-a">No dose accumulates below <strong>80 dBA</strong> - that's the NIOSH threshold below which continuous exposure isn't considered harmful. If you're working at a level below 80 dBA at your mic position, you're in the safe zone. Try speaking directly into the mic to confirm the measurement is working. If you're seeing readings consistently lower than expected, your calibration offset may need adjusting - see the Calibration section below.</p>
+                <p class="faq-a">No dose accumulates below <strong>80 dBA</strong> - that's the NIOSH threshold below which no dose is counted. If you're working below 80 dBA at your mic position, the dose stays at 0%. Try speaking directly into the mic to confirm the measurement is working. If you're seeing readings consistently lower than expected, your calibration offset may need adjusting - see the Calibration section below.</p>
             </div>
 
             <div class="faq-item">
-                <p class="faq-q">How long can I safely work at different levels?</p>
-                <p class="faq-a">Every 3 dB increase halves your safe time. At 85 dBA you have 8 hours; below 80 dBA no dose accumulates at all. Most studio monitoring sits between 75 and 90 dBA - seemingly moderate, but over a 10-hour session the dose can accumulate faster than you'd expect. <a href="guide.html#safe-duration">Full safe-duration table in the guide</a></p>
+                <p class="faq-q">How long does the NIOSH limit allow at different levels?</p>
+                <p class="faq-a">Every 3 dB increase halves the allowed time. At 85 dBA the limit allows 8 hours; below 80 dBA no dose accumulates at all. Most studio monitoring sits between 75 and 90 dBA - seemingly moderate, but over a 10-hour session the dose can accumulate faster than you'd expect. <a href="guide.html#safe-duration">Full duration table in the guide</a></p>
             </div>
 
             <div class="faq-item">

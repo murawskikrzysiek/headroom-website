@@ -545,20 +545,25 @@
     <section class="guide-section" id="what-audita-does">
         <h2>1. What Audita does <a href="#what-audita-does" class="anchor">#</a></h2>
 
-        <p class="prose">Audita is a macOS menu bar app that protects the hearing of audio professionals. It continuously measures the sound pressure level (SPL) reaching a microphone at your listening position and calculates how much of your safe daily hearing budget has been used, using the <strong>NIOSH Recommended Exposure Limit</strong> (85 dBA reference, 3 dB exchange rate, 80 dBA threshold). It runs passively alongside any DAW, with no conscious interaction required.</p>
+        <p class="prose">Audita is a macOS menu bar app that tracks the sound exposure of audio professionals. It continuously measures the sound pressure level (SPL) reaching a microphone at your listening position and estimates how much of the daily exposure limit has been used, using the <strong>NIOSH Recommended Exposure Limit</strong> (85 dBA reference, 3 dB exchange rate, 80 dBA threshold). It runs passively alongside any DAW, with no conscious interaction required.</p>
 
         <p class="prose">One measurement chain feeds two jobs:</p>
         <ul>
-            <li><strong>Hearing protection.</strong> A-weighted SPL (IEC 61672-1) accumulates into a cumulative dose percentage. Color-coded thresholds, NIOSH-aligned notifications, EU 2003/10/EC peak monitoring on a parallel C-weighted path.</li>
+            <li><strong>Hearing dose.</strong> A-weighted SPL (IEC 61672-1) accumulates into a cumulative dose percentage. Color-coded thresholds, NIOSH-aligned notifications, EU 2003/10/EC peak monitoring on a parallel C-weighted path.</li>
             <li><strong>Monitoring Discipline.</strong> A separate, optional layer that pins your monitoring level to a calibrated reference (K-14 / K-12 / K-20 / mastering / custom) and warns when your level drifts or sits off-target for too long.</li>
         </ul>
 
-        <h3 id="safe-duration">Safe duration at different levels</h3>
+        <div class="note">
+            <span class="note-icon">ⓘ</span>
+            <p>Audita estimates sound exposure from your microphone. It is not a certified sound level meter (IEC 61672 Class 1 or 2) or a medical device, and it does not diagnose or prevent hearing loss. Readings depend on your microphone and calibration and can be off by several decibels. Don't use it for workplace noise compliance. If you notice ringing or dull hearing, see a doctor.</p>
+        </div>
+
+        <h3 id="safe-duration">Allowed duration at different levels</h3>
         <p class="prose">The NIOSH formula gives you a budget that halves every 3 dB. Below 80 dBA no dose accumulates at all. This table is the canonical reference cited from <a href="index.html">the landing page</a> and <a href="faq.html">FAQ</a>.</p>
 
         <table class="dose-table">
             <thead>
-                <tr><th>Level</th><th>Safe duration</th><th></th></tr>
+                <tr><th>Level</th><th>NIOSH limit</th><th></th></tr>
             </thead>
             <tbody>
                 <tr><td>80 dBA</td><td>Threshold</td><td style="color: var(--text-3); font-size: 0.85rem;">No dose accumulates below this</td></tr>
@@ -907,7 +912,7 @@
 
         <div class="note">
             <span class="note-icon">ⓘ</span>
-            <p>Hearing protection (the dose calculation) tells you <strong>how dangerous</strong> today's listening was. Monitoring Discipline tells you <strong>how disciplined</strong> today's listening was. Different questions, different answers. A 12-hour day at 70 dBA produces zero NIOSH dose but is also zero K-14 mixing time.</p>
+            <p>The dose calculation estimates <strong>how much exposure</strong> today's listening added up to. Monitoring Discipline tells you <strong>how disciplined</strong> today's listening was. Different questions, different answers. A 12-hour day at 70 dBA produces zero NIOSH dose but is also zero K-14 mixing time.</p>
         </div>
 
         <h3>Reference targets</h3>
