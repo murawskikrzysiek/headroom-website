@@ -53,7 +53,6 @@
             <sparkle:version>11</sparkle:version>
             <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.7.1.dmg"
                 sparkle:edSignature="FEGJEEmB2SRKzoUqyJucVlCFqwOommQV6CjXjIA21PyIzJ6nRcDnaQa0lsBN/UoamC0WpyY7ITS3dBec6cBqAg=="
@@ -70,7 +69,6 @@
             <sparkle:version>10</sparkle:version>
             <sparkle:shortVersionString>1.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.7.dmg"
                 sparkle:edSignature="gciZkwHjIC4gWH2hEND3YdwuFYlttu31A2qMEG3MgniMPKyV3yGiXLd9KKtxuI2SBfRW63dV1bmRXSSKW0IcAA=="
@@ -87,7 +85,6 @@
             <sparkle:version>9</sparkle:version>
             <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.6.1.dmg"
                 sparkle:edSignature="NSJPZb1T7zXaxQ+L7HZPEQr05d3969QGSu8OpR9BMOTqqMmzvbgF9F3IyA5b1/FMDMOeAGIEFLpRGaoDTwqXBA=="
@@ -104,7 +101,6 @@
             <sparkle:version>8</sparkle:version>
             <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.6.dmg"
                 sparkle:edSignature="pe5ceESUJvVBYvKNJs5bMBMbtVqvRY6d8DaiGrtqSvU32ZVLNrPqaM0gERNzKqOSm3Dp/dhCcvTzt4L/DTi1BA=="
@@ -121,7 +117,6 @@
             <sparkle:version>7</sparkle:version>
             <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.5.1.dmg"
                 sparkle:edSignature="q/Q3A2Zeztwdn9rYJKq+0JdElb8/Lo/wRoEV79bzgivdN4ew6oxQy0ew3pcUAmgDk4pKEuTG13OCcYJXsBN4CA=="
@@ -138,7 +133,6 @@
             <sparkle:version>6</sparkle:version>
             <sparkle:shortVersionString>1.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.5.dmg"
                 sparkle:edSignature="W3zh0sEhRsJuTUAyEdi0f5KEWMQjFqZZPP6+d2fqz9jLmfEhGyc5YZPwM9vbutd0AXfwfmdRWrFz6PwycALZCg=="
@@ -161,7 +155,6 @@
             <sparkle:version>5</sparkle:version>
             <sparkle:shortVersionString>1.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.4.dmg"
                 sparkle:edSignature="gDAk8KVc8lTgMjpDSYWNg6R1d9XICsO8LSeqa0Pl6u+3Jw4NEMUZIjPm+BiKM3VcR1pr1hXR+OmV40+6uDQlCQ=="
@@ -175,7 +168,6 @@
             <sparkle:version>4</sparkle:version>
             <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.3.dmg"
                 sparkle:edSignature="nkXQSbtw32nQD3AKFvedGKimzAalTvBhMZie3xqbXd97XLWdL3KGHVdNz9JQJ3Acvi53S3Ayq9l+o/sYchcyCA=="
@@ -189,7 +181,6 @@
             <sparkle:version>3</sparkle:version>
             <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.2.dmg"
                 sparkle:edSignature="8I/S7tGHrA4K+0Dwid8uNxp7RVpr93kSHL5Q0uaD/JxxpcWx7sLSurwXrpJdTAcOBBxgpuaqgdZohAOV3uO9Dw=="
@@ -203,7 +194,6 @@
             <sparkle:version>2</sparkle:version>
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.1.dmg"
                 sparkle:edSignature="lgivdGjrAUyISEi1ir2INfar1PcsNj7FZEOf+KvZHRr9/487y8Kn44RV777M367W9n4NiwriJzmoDe1yfOkhCg=="
@@ -217,7 +207,6 @@
             <sparkle:version>1</sparkle:version>
             <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Audita-1.0.dmg"
                 sparkle:edSignature="IFYterVTr1tLtoxub8Fb/KN36ApvLs2gNgclviaVuXUnEAN6jDgTO7FHUu+fyvfVolpFKdz2vESAzmf97J2XCA=="
