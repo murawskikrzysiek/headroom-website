@@ -29,20 +29,20 @@
         <language>en</language>
 
         <!-- release-cut 2026-12-07: edSignature and length from sign_update on
-             Specula.dmg (2.0.2, build 13; 22,110,356 bytes; signature verified with
-             sign_update -verify), to upload as Specula-2.0.2.dmg.
+             Specula.dmg (2.0.2, build 13, rebuilt 2026-12-07; 22,110,346 bytes), uploaded as
+             Specula-2.0.2.dmg; the R2 copy verified with sign_update -verify.
              From 2.0.2 the feed is signed: no release notes links, notes in the description. -->
         <item>
             <title>Version 2.0.2 - Headroom's own license server</title>
             <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Specula now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev. Save over the original now moves the original to the Trash. The Takes card says that takes older than 7 days are deleted, and clicking a take opens it to play. Record no longer stops a take the moment it starts when the microphone and speakers are different devices, and Specula opens quickly again when the temporary folder is very full. Specula accepts only a signed update feed and checks each update before unpacking it.</description>
-            <pubDate>Mon, 07 Dec 2026 18:10:00 +0100</pubDate>
+            <pubDate>Mon, 07 Dec 2026 22:55:00 +0100</pubDate>
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>2.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-2.0.2.dmg"
-                sparkle:edSignature="BOiHJ0P8QeKOtCxApgWQbkKEqQlSU3TOciPq0SDGpaWkyPwEWUbtwrYWGIXDjRMBsa+lNbj/nRtIl/rF63VYBQ=="
-                length="22110356"
+                sparkle:edSignature="MucrLrYDcqIxaIj5XI00hE1aBlwcyhWQ3stsnCDVAiBprk50aIy24M0PsNSayEZpH0+UUsOYuHy4FiNN1wCrAA=="
+                length="22110346"
                 type="application/octet-stream" />
         </item>
 
