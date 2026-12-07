@@ -28,20 +28,21 @@
         <description>Specula update feed</description>
         <language>en</language>
 
-        <!-- release-cut RELEASE-CUT-DATE: fill pubDate, edSignature and length from sign_update on
-             Specula-2.0.2.dmg (2.0.2, build 13) before this branch merges. -->
+        <!-- release-cut 2026-12-07: edSignature and length from sign_update on
+             Specula.dmg (2.0.2, build 13; 22,110,356 bytes; signature verified with
+             sign_update -verify), to upload as Specula-2.0.2.dmg.
+             From 2.0.2 the feed is signed: no release notes links, notes in the description. -->
         <item>
             <title>Version 2.0.2 - Headroom's own license server</title>
             <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Specula now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev. Save over the original now moves the original to the Trash. The Takes card says that takes older than 7 days are deleted, and clicking a take opens it to play. Record no longer stops a take the moment it starts when the microphone and speakers are different devices, and Specula opens quickly again when the temporary folder is very full. Specula accepts only a signed update feed and checks each update before unpacking it.</description>
-            <pubDate>RELEASE-CUT-PUBDATE</pubDate>
+            <pubDate>Mon, 07 Dec 2026 18:10:00 +0100</pubDate>
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>2.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-2.0.2.dmg"
-                sparkle:edSignature="RELEASE-CUT-SIGNATURE"
-                length="RELEASE-CUT-LENGTH"
+                sparkle:edSignature="BOiHJ0P8QeKOtCxApgWQbkKEqQlSU3TOciPq0SDGpaWkyPwEWUbtwrYWGIXDjRMBsa+lNbj/nRtIl/rF63VYBQ=="
+                length="22110356"
                 type="application/octet-stream" />
         </item>
 
@@ -55,7 +56,6 @@
             <sparkle:version>12</sparkle:version>
             <sparkle:shortVersionString>2.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-2.0.1.dmg"
                 sparkle:edSignature="5SHbpDZ+DxonnS19tIT4rc4K9k0n1NAhiuEbcqBp5yFmS9RM2EhL4mDkqA+igWUjbpMQYR3pqQT0Sf7MFmNBAw=="
@@ -74,7 +74,6 @@
             <sparkle:version>11</sparkle:version>
             <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-2.0.dmg"
                 sparkle:edSignature="/UkW4YgGs8gzC0ZXaylXXQlDtbPk7bKNgZbWILrghS3pwYuvANMDh25vT4muX80S3Nbn/FInDvtOqEzhnRC3Dw=="
@@ -92,7 +91,6 @@
             <sparkle:version>10</sparkle:version>
             <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.4.1.dmg"
                 sparkle:edSignature="nQurP5p2Y5m5zrFB6xHmNT2MdmJf0QKM3STUVe99TPjlihEUhgu08Vr5J1KxqB6hkBmx5df8gmLntAEIvwyhCA=="
@@ -110,7 +108,6 @@
             <sparkle:version>9</sparkle:version>
             <sparkle:shortVersionString>1.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.4.dmg"
                 sparkle:edSignature="3jwQl2Pepd6tpH+aa8QJEtmP7cWB8NCb/liEd3SH08ksc++f2AftZ+tNNbpOxZfuqJYJT4Kllk2KSisg/oLPCw=="
@@ -127,7 +124,6 @@
             <sparkle:version>8</sparkle:version>
             <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.3.dmg"
                 sparkle:edSignature="PdrusDyTessdYIxUDRMJH8tsoWX/FRojHpZnglmBIkEDCkRhvhc9pvl3ZG5nT5avyq7Wctf8p3g9f5DF8x9kCQ=="
@@ -142,7 +138,6 @@
             <sparkle:version>7</sparkle:version>
             <sparkle:shortVersionString>1.2.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.2.3.dmg"
                 sparkle:edSignature="sGA13pgvB/L5oyS0Jf+NwHNxgnRSJMoF4GhhrMeQfNai9b0SPXeArg1GP5QrA7xe2NPxeBLra1vGF5YvdVhyBA=="
@@ -157,7 +152,6 @@
             <sparkle:version>6</sparkle:version>
             <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.2.2.dmg"
                 sparkle:edSignature="0NjPE3NgV25iZegv9j14uV4rYhiYWg/q2NDTQ23GjkS6esoG6BcRSl2W08L4Sct0OzDZxk3ilhlmZjXzWtydBQ=="
@@ -172,7 +166,6 @@
             <sparkle:version>5</sparkle:version>
             <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.2.1.dmg"
                 sparkle:edSignature="eU9s2uTWUerx8CzJLQSes1ojA2LiyG8TlSoZnPdplCJIaEfKQ1JNYdIot3426AM3gqgP47i4Smeu+81WDPMVCg=="
@@ -187,7 +180,6 @@
             <sparkle:version>4</sparkle:version>
             <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.2.dmg"
                 sparkle:edSignature="9KcLjmD7sNtdF5qkFg+RbYdbOcvRTxo/ENb1jPPkXSFvu6k5lyHPM46IC0er4fUMjEybQ7nutDdh67YDTd0qDw=="
@@ -202,7 +194,6 @@
             <sparkle:version>3</sparkle:version>
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.1.dmg"
                 sparkle:edSignature="nG3eFiGOqKqWnzepbshG2JMgaSuoY2E8r4ut9hFHBBcgtRSdnYSLayZdzGYEN7cOAmslczuPZyX0hl0wEDRbDg=="
@@ -217,7 +208,6 @@
             <sparkle:version>2</sparkle:version>
             <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.0.1.dmg"
                 sparkle:edSignature="Up3m/46NgNYUr2yL1ogP/3leLfFOKo4Yjsg/nXDZS3E5FfL+PM+0ah1wQURK8K2ISkR7/tfIrifmmUOaAJjVAQ=="
@@ -232,7 +222,6 @@
             <sparkle:version>1</sparkle:version>
             <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/specula/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Specula-1.0.dmg"
                 sparkle:edSignature="Csgp5/QDsHVs2cBUSdvfAo5EhyQ9Wd49pZ6f4Rj0Uejq74N2+iULoG/3+3F05blEgHm7d65yUQPIiHQfkT00BQ=="
