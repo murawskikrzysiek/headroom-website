@@ -908,7 +908,7 @@ open "lyra://mute/toggle"</code></pre>
         <h3>Volume</h3>
         <table>
             <tbody><tr><th>URL</th><th>What it does</th></tr>
-            <tr><td><code>lyra://volume/set?tapered=0.5</code></td><td class="wrap-ok">Set absolute level. <code>tapered</code> is 0.0-1.0 - same scale as <code>CRMonitorLevelTapered</code>.</td></tr>
+            <tr><td><code>lyra://volume/set?tapered=0.5</code></td><td class="wrap-ok">Set absolute level. <code>tapered</code> is 0.0-1.0 - same scale as <code>CRMonitorLevelTapered</code>. A rise is ramped over about 300 ms; capped at the Maximum level when that is on (<a href="#settings">Settings</a>).</td></tr>
             <tr><td><code>lyra://volume/up</code></td><td class="wrap-ok">Step up one full step (default 1/16).</td></tr>
             <tr><td><code>lyra://volume/up?fine=1</code></td><td class="wrap-ok">Step up by half - Shift equivalent.</td></tr>
             <tr><td><code>lyra://volume/down</code></td><td class="wrap-ok">Step down one full step.</td></tr>
@@ -1046,7 +1046,7 @@ open "lyra://mute/toggle"</code></pre>
     <section class="guide-section" id="settings">
         <h2>14. Settings <a href="#settings" class="anchor">#</a></h2>
 
-        <p class="prose">Open with <kbd>Cmd+,</kbd> or <strong>Settings…</strong> in the menu. Four sections.</p>
+        <p class="prose">Open with <kbd>Cmd+,</kbd> or <strong>Settings…</strong> in the menu. Five sections.</p>
 
         <img src="settings-window.png" alt="Lyra's Settings window: an Interface section with the interface popup set to Apollo Twin X, an Automation section with the auto-start and auto-quit toggles for UA background apps plus their notification sub-toggles, and a General section with the volume HUD toggle, the HUD style popup set to System style, and the volume step slider" class="screenshot-full">
 
@@ -1068,6 +1068,16 @@ open "lyra://mute/toggle"</code></pre>
                 </ul>
             </li>
         </ul>
+
+        <h3>Safety</h3>
+        <ul>
+            <li><strong>Limit the maximum monitor level.</strong> Off by default. With it on, nothing Lyra does sets the monitor above the <em>Maximum</em> slider: F12, the menu slider, Reference Levels, <code>lyra://</code> links, Shortcuts, Focus filters and Audita's Send to Lyra all stop there. When you first turn it on, the slider starts at your loudest Reference Level. The interface's own volume knob and UA Console are outside Lyra and are not limited. While the limit is on, the volume HUD draws a thin line across its bar at the maximum, so you can see how much room is left.</li>
+        </ul>
+        <div class="note">
+            <span class="note-icon">ⓘ</span>
+            <p>Lyra changes your monitor level directly. Set a maximum level, and keep your interface's hardware control within reach. Apps and shortcuts that use lyra:// links can change the volume.</p>
+        </div>
+        <p class="prose">A level raised by a <code>lyra://</code> link, a Shortcut or a Focus filter rises over about a third of a second instead of jumping; lowering is instant.</p>
 
         <h3>General</h3>
         <ul>
@@ -1127,6 +1137,7 @@ open "lyra://mute/toggle"</code></pre>
 
         <h3>Trial</h3>
         <p class="prose">The first launch starts a <strong>7-day free trial</strong> with full functionality - every feature, no nags, no watermarks. The trial start date persists across reinstalls. After 7 days Lyra shows a hard-lock window and stops controlling the interface until you activate a license. Lyra checks once a minute, so a trial that runs out while Lyra is open locks without a restart.</p>
+        <p class="prose">When the trial runs out or a license lapses while Lyra is open, <strong>Mute (F10), DIM (⇧F10) and volume down (F11)</strong> keep working, from the keys, the menu, <code>lyra://</code> links and Shortcuts, so you can always turn the monitors down. Volume up, Reference Levels, Mono and speaker switching stay locked.</p>
         <p class="prose">When the trial is over, Lyra first offers one more week of trial for some feedback, on every launch until you take it or enter a license. See <a href="#trial-end">When the trial ends</a>.</p>
 
         <h3>After your trial: short test sessions</h3>
