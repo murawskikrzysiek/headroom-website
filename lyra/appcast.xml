@@ -19,20 +19,20 @@
         <link>https://headroomstudio.dev/lyra</link>
         <description>Lyra - keyboard monitor volume for Universal Audio interfaces</description>
         <language>en</language>
-        <!-- release-cut RELEASE-CUT-DATE: fill pubDate, edSignature and length from sign_update on
-             Lyra-1.9.2.dmg (1.9.2, build 13) before this branch merges. -->
+        <!-- release-cut 2026-12-07: edSignature and length from sign_update on
+             Lyra.dmg (1.9.2, build 13; 6,961,978 bytes), to upload as Lyra-1.9.2.dmg.
+             From 1.9.2 the feed is signed: no release notes links, notes in the description. -->
         <item>
             <title>Version 1.9.2 - Headroom's own license server</title>
-            <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Lyra now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev.</description>
-            <pubDate>RELEASE-CUT-PUBDATE</pubDate>
+            <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Lyra now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev. A new Maximum level setting caps the level Lyra will ever set, and the volume HUD shows a thin line at that level. Levels raised by lyra:// links, Shortcuts and Focus filters rise over about a third of a second. Mute, DIM and volume down keep working after the trial or license lapses. Lyra accepts only a signed update feed and checks each update before unpacking it.</description>
+            <pubDate>Mon, 07 Dec 2026 18:00:00 +0100</pubDate>
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>1.9.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.9.2.dmg"
-                sparkle:edSignature="RELEASE-CUT-SIGNATURE"
-                length="RELEASE-CUT-LENGTH"
+                sparkle:edSignature="MW26VWb9BRcJfFNE8vUvbYLNWgTzEj+ULfE3vaRm1slcjfpszpwXzEgQkRnFAZscTi0JnKG09OsTvvHF6bxDCQ=="
+                length="6961978"
                 type="application/octet-stream" />
         </item>
 
@@ -46,7 +46,6 @@
             <sparkle:version>12</sparkle:version>
             <sparkle:shortVersionString>1.9.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.9.1.dmg"
                 sparkle:edSignature="pDM2I5Llfm41xksgIdb0VSL1ayhf3eikO7AME3t2eSZlaViZp4ywRu51MzfQ1jhdhUKXrabdd0y/BxAVKe+TCA=="
@@ -63,7 +62,6 @@
             <sparkle:version>11</sparkle:version>
             <sparkle:shortVersionString>1.9</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.9.dmg"
                 sparkle:edSignature="lvb4mPv6nUMx6i69QM65ttHF9QjRpBKudVRk3sW5Y3dxGzBHkCLk7+i5yYTVfkfZwrIrcBAiYszCj+0lqQV+Ag=="
@@ -79,7 +77,6 @@
             <sparkle:version>10</sparkle:version>
             <sparkle:shortVersionString>1.8</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.8.dmg"
                 sparkle:edSignature="g0zR4Lewl4HPFxegRcRWRJvraAj56JPUBEkr9Wy8ijKtY64GVCmWtOxic/2bG0OPNZ5e0NCXHshSz11fGPhMBQ=="
@@ -92,7 +89,6 @@
             <sparkle:version>9</sparkle:version>
             <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.7.1.dmg"
                 sparkle:edSignature="HKtRFO6OAqJXNRltzBfXCGHC/cW36Qx5NMZnXSQa7bHZtmlmcxUy7BJPVobN4g9DCRPxPkfeMl00LLlejWOYCA=="
@@ -105,7 +101,6 @@
             <sparkle:version>8</sparkle:version>
             <sparkle:shortVersionString>1.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.7.dmg"
                 sparkle:edSignature="uXsrPb18E3uRqldgNb8esgZezaMMfduGaHrjbB3jO4/uyVKOySmRiUJDldYRZdHz5CXGhEYZ41wHcrpZFI+6AQ=="
@@ -118,7 +113,6 @@
             <sparkle:version>7</sparkle:version>
             <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.6.dmg"
                 sparkle:edSignature="3Vil37eeBZUP9/rHmQOgmFtpznu2qFTdcqDk7fsSvjEAWt/kP7zVuX+Vq8MuZ3ZzqzeK+DMoBZTVNaNlRqtNAg=="
@@ -131,7 +125,6 @@
             <sparkle:version>6</sparkle:version>
             <sparkle:shortVersionString>1.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.5.dmg"
                 sparkle:edSignature="3E6FtucwCSjz4Tj9d+CMZoG8ZNQ/V4m59GXvUzzFbwa6X8+scqMKLQUe6kX5E6mFLkjoKUOON0G+GDzfVvluAw=="
@@ -144,7 +137,6 @@
             <sparkle:version>5</sparkle:version>
             <sparkle:shortVersionString>1.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.4.dmg"
                 sparkle:edSignature="LydK62yg41ShumLBm4viOfvr3SO9gjKTxI4OWm7qOmweg0KbD1vPuOz0PiCsUXAbPguyfYVq8SJiVGKuty8UBQ=="
@@ -157,7 +149,6 @@
             <sparkle:version>4</sparkle:version>
             <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.3.dmg"
                 sparkle:edSignature="063SfWl2oLsI5IYL6M9GbNgV9QcQF8P6ygK8XbCts0QptWjj4cR52/XBhQ9DZB2W0ny7wuAf26jBszD3qljsAQ=="
@@ -170,7 +161,6 @@
             <sparkle:version>3</sparkle:version>
             <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.2.dmg"
                 sparkle:edSignature="MbwspC5dfuIjdgYmWL5QI+xY2UtBc+A4fqUQk16/7KlY64mxK/tWAWMzbSamCmEgsYNV6kKE+L80vujZzJh+Bw=="
@@ -183,7 +173,6 @@
             <sparkle:version>2</sparkle:version>
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.1.dmg"
                 sparkle:edSignature="So3R6kfFVj6djmxsRNhas2lbfwpu90vPr4F3+eqg6kzWXUdKW2cSO9LH4RBmfLyItdHuL/dpWcEwng2xOyVdAA=="
@@ -196,7 +185,6 @@
             <sparkle:version>1</sparkle:version>
             <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/lyra/releases.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://releases.headroomstudio.dev/Lyra-1.0.dmg"
                 sparkle:edSignature="RXgcVtfCi4jxa+DXvXbLzE38oQPzPyLDdPTbxEw2ypASj4afWD4C5iV4zdAXXEzctJmm+c1KanNwXfiJlQ04Cw=="

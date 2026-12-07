@@ -545,20 +545,25 @@
     <section class="guide-section" id="what-audita-does">
         <h2>1. What Audita does <a href="#what-audita-does" class="anchor">#</a></h2>
 
-        <p class="prose">Audita is a macOS menu bar app that protects the hearing of audio professionals. It continuously measures the sound pressure level (SPL) reaching a microphone at your listening position and calculates how much of your safe daily hearing budget has been used, using the <strong>NIOSH Recommended Exposure Limit</strong> (85 dBA reference, 3 dB exchange rate, 80 dBA threshold). It runs passively alongside any DAW, with no conscious interaction required.</p>
+        <p class="prose">Audita is a macOS menu bar app that tracks the sound exposure of audio professionals. It continuously measures the sound pressure level (SPL) reaching a microphone at your listening position and estimates how much of the daily exposure limit has been used, using the <strong>NIOSH Recommended Exposure Limit</strong> (85 dBA reference, 3 dB exchange rate, 80 dBA threshold). It runs passively alongside any DAW, with no conscious interaction required.</p>
 
         <p class="prose">One measurement chain feeds two jobs:</p>
         <ul>
-            <li><strong>Hearing protection.</strong> A-weighted SPL (IEC 61672-1) accumulates into a cumulative dose percentage. Color-coded thresholds, NIOSH-aligned notifications, EU 2003/10/EC peak monitoring on a parallel C-weighted path.</li>
+            <li><strong>Hearing dose.</strong> A-weighted SPL (IEC 61672-1) accumulates into a cumulative dose percentage. Color-coded thresholds, NIOSH-aligned notifications, EU 2003/10/EC peak monitoring on a parallel C-weighted path.</li>
             <li><strong>Monitoring Discipline.</strong> A separate, optional layer that pins your monitoring level to a calibrated reference (K-14 / K-12 / K-20 / mastering / custom) and warns when your level drifts or sits off-target for too long.</li>
         </ul>
 
-        <h3 id="safe-duration">Safe duration at different levels</h3>
+        <div class="note">
+            <span class="note-icon">ⓘ</span>
+            <p>Audita estimates sound exposure from your microphone. It is not a certified sound level meter (IEC 61672 Class 1 or 2) or a medical device, and it does not diagnose or prevent hearing loss. Readings depend on your microphone and calibration and can be off by several decibels. Don't use it for workplace noise compliance. If you notice ringing or dull hearing, see a doctor.</p>
+        </div>
+
+        <h3 id="safe-duration">Allowed duration at different levels</h3>
         <p class="prose">The NIOSH formula gives you a budget that halves every 3 dB. Below 80 dBA no dose accumulates at all. This table is the canonical reference cited from <a href="index.html">the landing page</a> and <a href="faq.html">FAQ</a>.</p>
 
         <table class="dose-table">
             <thead>
-                <tr><th>Level</th><th>Safe duration</th><th></th></tr>
+                <tr><th>Level</th><th>NIOSH limit</th><th></th></tr>
             </thead>
             <tbody>
                 <tr><td>80 dBA</td><td>Threshold</td><td style="color: var(--text-3); font-size: 0.85rem;">No dose accumulates below this</td></tr>
@@ -613,7 +618,7 @@
 
         <p class="prose">The 80 dBA arc-count maximum lines up with the NIOSH dose accrual threshold (<code>Constants.thresholdDBA</code>): the moment your listening starts counting against today's budget is the moment the glyph reaches its full shape. Higher-dB cues come through the dose-tier colour, not extra arcs.</p>
 
-        <p class="prose">The dose-tier colour is unchanged from v1.1: safe 0-40 % is green, caution 40-70 % is yellow, warning 70-90 % is orange, danger 90 %+ is red. Today's dose is saved continuously so a quit/relaunch doesn't lose progress. Accumulated dose is stamped with the calendar date and discarded if the date has changed since last launch - each day starts clean at midnight.</p>
+        <p class="prose">The dose-tier colour is unchanged from v1.1: low 0-40 % is green, caution 40-70 % is yellow, warning 70-90 % is orange, danger 90 %+ is red. Today's dose is saved continuously so a quit/relaunch doesn't lose progress. Accumulated dose is stamped with the calendar date and discarded if the date has changed since last launch - each day starts clean at midnight.</p>
 
         <p class="prose">The no-session state is deliberately distinct: a full bloom with no dose tint reads as "Audita is present, just not measuring".</p>
     </section>
@@ -670,7 +675,7 @@
         <img src="images/screenshots/menubar-popover-main.png" alt="The Audita menu bar window during a session: today's dose with its state and next threshold, the reference with the on-target share and the under, on and over bar, the level in dBA, the Details disclosure, the session row with End Session, and the footer with the pin, Settings, History and Quit" class="screenshot-full">
 
         <h3>Today's dose</h3>
-        <p class="prose">The share of the daily NIOSH budget used so far, as a whole percent, with the state and the next threshold in words ("Safe, caution from 40%") and a bar. The Bloom beside it follows the live level during a session and takes the dose colour; see <a href="#menu-bar-icon-states">Pressure Bloom states</a>. The dose resets at midnight.</p>
+        <p class="prose">The share of the daily NIOSH budget used so far, as a whole percent, with the state and the next threshold in words ("Low, caution from 40%") and a bar. The Bloom beside it follows the live level during a session and takes the dose colour; see <a href="#menu-bar-icon-states">Pressure Bloom states</a>. The dose resets at midnight.</p>
 
         <h3>The reference</h3>
         <p class="prose">Shown when Monitoring Discipline is on: the share of the session on target at headline size, coloured by one ladder (green from 75%, yellow from 50%, orange below), the band and the preset ("on 79 ±3 dBA · K-14"), the live deviation as a chip, and the under / on / over bar with its legend. Until 30 seconds of non-silent monitoring have accrued it reads "Warming up". See <a href="#monitoring-discipline">Monitoring Discipline</a> for the mechanic.</p>
@@ -907,7 +912,7 @@
 
         <div class="note">
             <span class="note-icon">ⓘ</span>
-            <p>Hearing protection (the dose calculation) tells you <strong>how dangerous</strong> today's listening was. Monitoring Discipline tells you <strong>how disciplined</strong> today's listening was. Different questions, different answers. A 12-hour day at 70 dBA produces zero NIOSH dose but is also zero K-14 mixing time.</p>
+            <p>The dose calculation estimates <strong>how much exposure</strong> today's listening added up to. Monitoring Discipline tells you <strong>how disciplined</strong> today's listening was. Different questions, different answers. A 12-hour day at 70 dBA produces zero NIOSH dose but is also zero K-14 mixing time.</p>
         </div>
 
         <h3>Reference targets</h3>
@@ -1364,13 +1369,13 @@
         <p class="prose"><strong>Latest SPL (small, medium).</strong> The most recent A-weighted level Audita measured, with dBC on the medium size. Widgets cannot listen to your audio the way the app does, so this is the last reading, with the time it was taken. When Audita is not measuring it reads Idle rather than showing 0 dBA.</p>
         <img src="audita-spl.png" alt="Audita Latest SPL widget (small and medium): most recent A-weighted level, with dBC on the medium size" class="screenshot-full">
 
-        <p class="prose"><strong>Safe Streak (small, medium).</strong> Consecutive days, up to yesterday, your dose stayed under 50% of the daily limit. The same streak Audita reports through Shortcuts and Siri.</p>
-        <img src="audita-streak.png" alt="Audita Safe Streak widget (small and medium): consecutive days under 50% dose" class="screenshot-full">
+        <p class="prose"><strong>Low-Dose Streak (small, medium).</strong> Consecutive days, up to yesterday, your dose stayed under 50% of the daily limit. The same streak Audita reports through Shortcuts and Siri.</p>
+        <img src="audita-streak.png" alt="Audita Low-Dose Streak widget (small and medium): consecutive days under 50% dose" class="screenshot-full">
 
         <p class="prose"><strong>Weekly Exposure (medium, large).</strong> Your last 7 days of dose as a bar chart, with the EU weekly exposure level (L_EX,w, ISO 9612) against the 85 dBA criterion. The same figures as the History window's Dose per day answer.</p>
         <img src="audita-weekly-exposure.png" alt="Audita Weekly Exposure widget (medium and large): 7-day dose bar chart with the EU weekly L_EX,w level against the 85 dBA criterion" class="screenshot-full">
 
-        <p class="prose"><strong>Today's Dose (small, medium)</strong> shows your accumulated NIOSH dose as a ring that fills and changes colour from green to red; the medium size adds your safe streak and EU weekly level. <strong>Overview (large)</strong> puts today's dose, latest SPL, your on-target state, your streak, and the weekly chart in one tile.</p>
+        <p class="prose"><strong>Today's Dose (small, medium)</strong> shows your accumulated NIOSH dose as a ring that fills and changes colour from green to red; the medium size adds your low-dose streak and EU weekly level. <strong>Overview (large)</strong> puts today's dose, latest SPL, your on-target state, your streak, and the weekly chart in one tile.</p>
         <img src="audita-dose-summary.png" alt="Audita Today's Dose ring (small and medium) and the large Overview tile combining dose, latest SPL, on-target, streak, and the weekly chart" class="screenshot-full">
 
         <p class="prose">Widgets refresh when your dose tier changes colour, when a session starts or ends, at midnight, and on a light schedule while you are measuring. The system limits how often a widget can redraw, so the numbers move about once a minute rather than in real time. For a live reading, use the menu bar or the pinned panel.</p>
@@ -1388,6 +1393,7 @@
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="releases.html">Release notes</a></li>
             <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
         </ul>
     </footer>
 </div>
