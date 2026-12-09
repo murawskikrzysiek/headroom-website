@@ -30,7 +30,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
              the description, which the feed signature covers. -->
         <item>
             <title>Version 1.7.2 - Headroom's own license server</title>
-            <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Audita now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev. Audita says what its readings are: an estimate from your microphone, not a certified sound level meter or a medical device. The lowest dose state is now Low, and Safe Streak is now Low-Dose Streak. The menu bar window shows Uncalibrated while no level calibration is set. Dose notifications give the time left before the daily limit. Audita accepts only a signed update feed and checks each update before unpacking it. Fixed: an unreadable session history is kept and no longer replaced.</description>
+            <description><![CDATA[<style>p{margin:0 0 10px}h4{margin:14px 0 4px}ul{margin:0;padding-left:20px}li{margin:0 0 6px}</style><p><strong>Sales and licensing are moving.</strong> Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so over the coming months Headroom moves its sales and licensing onto its own systems. Your license keeps working with nothing to do. If anything about a license or a purchase looks wrong, write to <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> and we'll sort it out.</p>
+<h4>New</h4>
+<ul>
+<li><strong>Headroom's own license server.</strong> Audita checks its license with Headroom's license server instead of Lemon Squeezy's. License keys and activations carry over as they are. The privacy page lists what a check sends.</li>
+<li><strong>What the readings are.</strong> Settings › About, the session report, the PDFs and the CSV export say what Audita's readings are: an estimate from your microphone, not a certified sound level meter or a medical device.</li>
+<li><strong>Uncalibrated.</strong> While no level calibration is set, the menu bar window says Uncalibrated beside the level. Clicking it opens Settings › Calibration.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li><strong>Low, not Safe.</strong> The lowest dose state is now called Low, and the Safe Streak widget is now Low-Dose Streak.</li>
+<li><strong>Dose notifications</strong> say how long is left before the daily limit, instead of how much "safe listening" is left.</li>
+<li><strong>Better protected updates.</strong> Audita accepts only an update feed signed by Headroom, and checks each update's signature before unpacking it.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>If the session history can't be read at launch, Audita keeps a copy of the file and leaves the original alone instead of replacing it with a new history, and asks before starting fresh.</li>
+</ul>]]></description>
             <pubDate>Wed, 09 Dec 2026 19:30:00 +0100</pubDate>
             <sparkle:version>12</sparkle:version>
             <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
@@ -167,6 +183,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: fgDPyxHfaFXKPZZtDDARkhmlkF2OQJInyxAoogI2ma6WAwB4+ulDKYLCoERbwr+JzfY8PrtDyMhMmFBv3UgpBw==
-length: 15435
+edSignature: CaQLiuWL0+c6GNs0AhLA5zeRusXjfCMW9ZAnriWNjYe8/LSubqhQiDq520rMEdn7GJZKlJ0YT+pbgxIm6eJfCQ==
+length: 16473
 -->
