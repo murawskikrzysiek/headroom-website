@@ -1,5 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><!--
   Sparkle appcast feed for Specula.
   Hosted at https://headroomstudio.dev/specula/appcast.xml
 
@@ -20,8 +21,7 @@
 
   See lyra/appcast.xml or audita/appcast.xml for working examples once Specula
   has shipped its first release.
--->
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>Specula</title>
         <link>https://headroomstudio.dev/specula/appcast.xml</link>
@@ -39,11 +39,7 @@
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>2.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-2.0.2.dmg"
-                sparkle:edSignature="MucrLrYDcqIxaIj5XI00hE1aBlwcyhWQ3stsnCDVAiBprk50aIy24M0PsNSayEZpH0+UUsOYuHy4FiNN1wCrAA=="
-                length="22110346"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-2.0.2.dmg" sparkle:edSignature="MucrLrYDcqIxaIj5XI00hE1aBlwcyhWQ3stsnCDVAiBprk50aIy24M0PsNSayEZpH0+UUsOYuHy4FiNN1wCrAA==" length="22110346" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut 2026-11-07: edSignature and length from sign_update on
@@ -56,11 +52,7 @@
             <sparkle:version>12</sparkle:version>
             <sparkle:shortVersionString>2.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-2.0.1.dmg"
-                sparkle:edSignature="5SHbpDZ+DxonnS19tIT4rc4K9k0n1NAhiuEbcqBp5yFmS9RM2EhL4mDkqA+igWUjbpMQYR3pqQT0Sf7MFmNBAw=="
-                length="22062411"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-2.0.1.dmg" sparkle:edSignature="5SHbpDZ+DxonnS19tIT4rc4K9k0n1NAhiuEbcqBp5yFmS9RM2EhL4mDkqA+igWUjbpMQYR3pqQT0Sf7MFmNBAw==" length="22062411" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut: edSignature and length are from Specula-2.0.dmg built
@@ -74,11 +66,7 @@
             <sparkle:version>11</sparkle:version>
             <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-2.0.dmg"
-                sparkle:edSignature="/UkW4YgGs8gzC0ZXaylXXQlDtbPk7bKNgZbWILrghS3pwYuvANMDh25vT4muX80S3Nbn/FInDvtOqEzhnRC3Dw=="
-                length="22666350"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-2.0.dmg" sparkle:edSignature="/UkW4YgGs8gzC0ZXaylXXQlDtbPk7bKNgZbWILrghS3pwYuvANMDh25vT4muX80S3Nbn/FInDvtOqEzhnRC3Dw==" length="22666350" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut: edSignature and length are from Specula-1.4.1.dmg rebuilt
@@ -91,11 +79,7 @@
             <sparkle:version>10</sparkle:version>
             <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.4.1.dmg"
-                sparkle:edSignature="nQurP5p2Y5m5zrFB6xHmNT2MdmJf0QKM3STUVe99TPjlihEUhgu08Vr5J1KxqB6hkBmx5df8gmLntAEIvwyhCA=="
-                length="18328872"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.4.1.dmg" sparkle:edSignature="nQurP5p2Y5m5zrFB6xHmNT2MdmJf0QKM3STUVe99TPjlihEUhgu08Vr5J1KxqB6hkBmx5df8gmLntAEIvwyhCA==" length="18328872" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut: edSignature and length are from Specula-1.4.dmg rebuilt
@@ -108,11 +92,7 @@
             <sparkle:version>9</sparkle:version>
             <sparkle:shortVersionString>1.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.4.dmg"
-                sparkle:edSignature="3jwQl2Pepd6tpH+aa8QJEtmP7cWB8NCb/liEd3SH08ksc++f2AftZ+tNNbpOxZfuqJYJT4Kllk2KSisg/oLPCw=="
-                length="18313716"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.4.dmg" sparkle:edSignature="3jwQl2Pepd6tpH+aa8QJEtmP7cWB8NCb/liEd3SH08ksc++f2AftZ+tNNbpOxZfuqJYJT4Kllk2KSisg/oLPCw==" length="18313716" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut: edSignature and length are from Specula-1.3.dmg rebuilt
@@ -124,11 +104,7 @@
             <sparkle:version>8</sparkle:version>
             <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.3.dmg"
-                sparkle:edSignature="PdrusDyTessdYIxUDRMJH8tsoWX/FRojHpZnglmBIkEDCkRhvhc9pvl3ZG5nT5avyq7Wctf8p3g9f5DF8x9kCQ=="
-                length="17899578"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.3.dmg" sparkle:edSignature="PdrusDyTessdYIxUDRMJH8tsoWX/FRojHpZnglmBIkEDCkRhvhc9pvl3ZG5nT5avyq7Wctf8p3g9f5DF8x9kCQ==" length="17899578" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -138,11 +114,7 @@
             <sparkle:version>7</sparkle:version>
             <sparkle:shortVersionString>1.2.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.2.3.dmg"
-                sparkle:edSignature="sGA13pgvB/L5oyS0Jf+NwHNxgnRSJMoF4GhhrMeQfNai9b0SPXeArg1GP5QrA7xe2NPxeBLra1vGF5YvdVhyBA=="
-                length="16888644"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.2.3.dmg" sparkle:edSignature="sGA13pgvB/L5oyS0Jf+NwHNxgnRSJMoF4GhhrMeQfNai9b0SPXeArg1GP5QrA7xe2NPxeBLra1vGF5YvdVhyBA==" length="16888644" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -152,11 +124,7 @@
             <sparkle:version>6</sparkle:version>
             <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.2.2.dmg"
-                sparkle:edSignature="0NjPE3NgV25iZegv9j14uV4rYhiYWg/q2NDTQ23GjkS6esoG6BcRSl2W08L4Sct0OzDZxk3ilhlmZjXzWtydBQ=="
-                length="16849430"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.2.2.dmg" sparkle:edSignature="0NjPE3NgV25iZegv9j14uV4rYhiYWg/q2NDTQ23GjkS6esoG6BcRSl2W08L4Sct0OzDZxk3ilhlmZjXzWtydBQ==" length="16849430" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -166,11 +134,7 @@
             <sparkle:version>5</sparkle:version>
             <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.2.1.dmg"
-                sparkle:edSignature="eU9s2uTWUerx8CzJLQSes1ojA2LiyG8TlSoZnPdplCJIaEfKQ1JNYdIot3426AM3gqgP47i4Smeu+81WDPMVCg=="
-                length="16797776"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.2.1.dmg" sparkle:edSignature="eU9s2uTWUerx8CzJLQSes1ojA2LiyG8TlSoZnPdplCJIaEfKQ1JNYdIot3426AM3gqgP47i4Smeu+81WDPMVCg==" length="16797776" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -180,11 +144,7 @@
             <sparkle:version>4</sparkle:version>
             <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.2.dmg"
-                sparkle:edSignature="9KcLjmD7sNtdF5qkFg+RbYdbOcvRTxo/ENb1jPPkXSFvu6k5lyHPM46IC0er4fUMjEybQ7nutDdh67YDTd0qDw=="
-                length="16796116"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.2.dmg" sparkle:edSignature="9KcLjmD7sNtdF5qkFg+RbYdbOcvRTxo/ENb1jPPkXSFvu6k5lyHPM46IC0er4fUMjEybQ7nutDdh67YDTd0qDw==" length="16796116" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -194,11 +154,7 @@
             <sparkle:version>3</sparkle:version>
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.1.dmg"
-                sparkle:edSignature="nG3eFiGOqKqWnzepbshG2JMgaSuoY2E8r4ut9hFHBBcgtRSdnYSLayZdzGYEN7cOAmslczuPZyX0hl0wEDRbDg=="
-                length="16308414"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.1.dmg" sparkle:edSignature="nG3eFiGOqKqWnzepbshG2JMgaSuoY2E8r4ut9hFHBBcgtRSdnYSLayZdzGYEN7cOAmslczuPZyX0hl0wEDRbDg==" length="16308414" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -208,11 +164,7 @@
             <sparkle:version>2</sparkle:version>
             <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.0.1.dmg"
-                sparkle:edSignature="Up3m/46NgNYUr2yL1ogP/3leLfFOKo4Yjsg/nXDZS3E5FfL+PM+0ah1wQURK8K2ISkR7/tfIrifmmUOaAJjVAQ=="
-                length="14477217"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.0.1.dmg" sparkle:edSignature="Up3m/46NgNYUr2yL1ogP/3leLfFOKo4Yjsg/nXDZS3E5FfL+PM+0ah1wQURK8K2ISkR7/tfIrifmmUOaAJjVAQ==" length="14477217" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -222,14 +174,13 @@
             <sparkle:version>1</sparkle:version>
             <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Specula-1.0.dmg"
-                sparkle:edSignature="Csgp5/QDsHVs2cBUSdvfAo5EhyQ9Wd49pZ6f4Rj0Uejq74N2+iULoG/3+3F05blEgHm7d65yUQPIiHQfkT00BQ=="
-                length="14471230"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Specula-1.0.dmg" sparkle:edSignature="Csgp5/QDsHVs2cBUSdvfAo5EhyQ9Wd49pZ6f4Rj0Uejq74N2+iULoG/3+3F05blEgHm7d65yUQPIiHQfkT00BQ==" length="14471230" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- Add newer <item> entries above this line, in reverse-chronological order. -->
 
     </channel>
-</rss>
+</rss><!-- sparkle-signatures:
+edSignature: Pjo13TS7hf+FfamkIHhv0S8+NyH0v67B84SAd34IsEzV97/9WWkCGenL01zydJulV1fARgw3LDHpkAf6tmhIDw==
+length: 28550
+-->
