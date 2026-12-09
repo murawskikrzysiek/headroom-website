@@ -1,5 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><!--
   Audita appcast - host this file at:
   https://headroomstudio.dev/audita/appcast.xml
 
@@ -16,14 +17,26 @@
      (this prints the edSignature value)
   5. Add a new <item> block at the top (keep old items for reference)
   6. Push to GitHub Pages - Sparkle clients re-fetch on their own schedule
--->
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"
-     xmlns:dc="http://purl.org/dc/elements/1.1/">
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
     <channel>
         <title>Audita</title>
         <link>https://headroomstudio.dev/audita</link>
         <description>Audita - SPL meter for monitoring discipline and hearing dose tracking</description>
         <language>en</language>
+
+        <!-- release-cut 2026-12-07: edSignature and length from sign_update on
+             Audita.dmg (1.7.2, build 12; 13,130,356 bytes), to upload as Audita-1.7.2.dmg.
+             No release notes link: 1.7.2 requires a signed feed, so the notes ride in
+             the description, which the feed signature covers. -->
+        <item>
+            <title>Version 1.7.2 - Headroom's own license server</title>
+            <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Audita now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev. Audita says what its readings are: an estimate from your microphone, not a certified sound level meter or a medical device. The lowest dose state is now Low, and Safe Streak is now Low-Dose Streak. The menu bar window shows Uncalibrated while no level calibration is set. Dose notifications give the time left before the daily limit. Audita accepts only a signed update feed and checks each update before unpacking it. Fixed: an unreadable session history is kept and no longer replaced.</description>
+            <pubDate>Wed, 09 Dec 2026 19:30:00 +0100</pubDate>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.7.2.dmg" sparkle:edSignature="kt4xKLfyO1os+oGvr0EIICFEu56e/2bBXnV9dagdq2aUs4xWqViqKiPSj8vOrrwx+bCLrdKe7yIEJ1sWjXWtDw==" length="13130356" type="application/octet-stream"></enclosure>
+        </item>
 
         <!-- release-cut 2026-11-07: edSignature and length from sign_update on
              Audita-1.7.1.dmg (1.7.1, build 11; 13,198,025 bytes; signature verified
@@ -35,12 +48,7 @@
             <sparkle:version>11</sparkle:version>
             <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.7.1.dmg"
-                sparkle:edSignature="FEGJEEmB2SRKzoUqyJucVlCFqwOommQV6CjXjIA21PyIzJ6nRcDnaQa0lsBN/UoamC0WpyY7ITS3dBec6cBqAg=="
-                length="13198025"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.7.1.dmg" sparkle:edSignature="FEGJEEmB2SRKzoUqyJucVlCFqwOommQV6CjXjIA21PyIzJ6nRcDnaQa0lsBN/UoamC0WpyY7ITS3dBec6cBqAg==" length="13198025" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut 2026-11-01: edSignature and length from sign_update on
@@ -52,12 +60,7 @@
             <sparkle:version>10</sparkle:version>
             <sparkle:shortVersionString>1.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.7.dmg"
-                sparkle:edSignature="gciZkwHjIC4gWH2hEND3YdwuFYlttu31A2qMEG3MgniMPKyV3yGiXLd9KKtxuI2SBfRW63dV1bmRXSSKW0IcAA=="
-                length="13818710"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.7.dmg" sparkle:edSignature="gciZkwHjIC4gWH2hEND3YdwuFYlttu31A2qMEG3MgniMPKyV3yGiXLd9KKtxuI2SBfRW63dV1bmRXSSKW0IcAA==" length="13818710" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut 2026-10-20: edSignature and length from sign_update on
@@ -69,12 +72,7 @@
             <sparkle:version>9</sparkle:version>
             <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.6.1.dmg"
-                sparkle:edSignature="NSJPZb1T7zXaxQ+L7HZPEQr05d3969QGSu8OpR9BMOTqqMmzvbgF9F3IyA5b1/FMDMOeAGIEFLpRGaoDTwqXBA=="
-                length="13397481"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.6.1.dmg" sparkle:edSignature="NSJPZb1T7zXaxQ+L7HZPEQr05d3969QGSu8OpR9BMOTqqMmzvbgF9F3IyA5b1/FMDMOeAGIEFLpRGaoDTwqXBA==" length="13397481" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut 2026-10-17: edSignature and length from sign_update on
@@ -82,16 +80,11 @@
         <item>
             <title>Version 1.6 - The menu bar window, the pinned panel, History as a log</title>
             <pubDate>Sat, 17 Oct 2026 20:30:00 +0200</pubDate>
-            <description>The menu bar window answers two questions: today's dose as a share of the daily budget, with the state and the next threshold in words, then the reference: the share of the session on target, the band and the preset, the live deviation, and the under / on / over bar. The level is one number; the dBC reading appears as an LF chip when the gap to dBA passes 6 dB. Leq and Ln, the session's readings and today's peak sit under Details. A calibration that needs attention is a banner with a Fix button that opens Settings, Calibration; once the rig has passed its self-check the footer reads Calibrated with the day. Check for Updates moved to Settings, General. Settings is a sidebar window with seven pages; the Audio tab's devices are the Devices page, and the Calibration page says where the chain stands in one line and four pills (Correction, Level, Monitor level, Verified) over four cards with the wizards inside. The pinned panel is one strip (the Bloom, the level, the verdict in words, today's dose) that expands in place; Settings, Panel is gone. The History window opens on three answers for the range (dose per day with the EU weekly level, the on-target share, the loudest moments), a day chart sized to the data, and one line per session with a chevron to the report. The session report's chart axis follows the readings. Fixed: the EU weekly level counted days without sessions as silent days; it now appears once five days have sessions. Fixed: decimals printed two ways on a comma region; every number now prints with a point. Fixed: an Auris import read the level as set by hand afterwards, even when the file carried no calibration.</description>
+            <description>The menu bar window answers two questions: today's dose as a share of the daily budget, with the state and the next threshold in words, then the reference: the share of the session on target, the band and the preset, the live deviation, and the under / on / over bar. The level is one number; the dBC reading appears as an LF chip when the gap to dBA passes 6 dB. Leq and Ln, the session's readings and today's peak sit under Details. A calibration that needs attention is a banner with a Fix button that opens Settings, Calibration; once the rig has passed its self-check the footer reads Calibrated with the day. Check for Updates moved to Settings, General. Settings is a sidebar window with seven pages; the Audio tab's devices are the Devices page, and the Calibration page says where the chain stands in one line and four pills (Correction, Level, Monitor level, Verified) over four cards with the wizards inside. The pinned panel is one strip (the Bloom, the level, the verdict in words, today's dose) that expands in place; Settings, Panel is gone. The History window opens on three answers for the range (dose per day with the EU weekly level, the on-target share, the loudest moments), a day chart sized to the data, and one line per session with a chevron to the report. The session report's chart axis follows the readings. Fixed: the EU weekly level counted days without sessions as silent days; it now appears once five days have sessions. Fixed: decimals printed two ways on a comma region; every number now prints with a point.</description>
             <sparkle:version>8</sparkle:version>
             <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.6.dmg"
-                sparkle:edSignature="pe5ceESUJvVBYvKNJs5bMBMbtVqvRY6d8DaiGrtqSvU32ZVLNrPqaM0gERNzKqOSm3Dp/dhCcvTzt4L/DTi1BA=="
-                length="13428910"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.6.dmg" sparkle:edSignature="pe5ceESUJvVBYvKNJs5bMBMbtVqvRY6d8DaiGrtqSvU32ZVLNrPqaM0gERNzKqOSm3Dp/dhCcvTzt4L/DTi1BA==" length="13428910" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut 2026-09-16: edSignature and length from sign_update on
@@ -103,12 +96,7 @@
             <sparkle:version>7</sparkle:version>
             <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.5.1.dmg"
-                sparkle:edSignature="q/Q3A2Zeztwdn9rYJKq+0JdElb8/Lo/wRoEV79bzgivdN4ew6oxQy0ew3pcUAmgDk4pKEuTG13OCcYJXsBN4CA=="
-                length="13286518"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.5.1.dmg" sparkle:edSignature="q/Q3A2Zeztwdn9rYJKq+0JdElb8/Lo/wRoEV79bzgivdN4ew6oxQy0ew3pcUAmgDk4pKEuTG13OCcYJXsBN4CA==" length="13286518" type="application/octet-stream"></enclosure>
         </item>
 
         <!-- release-cut: edSignature and length are from Audita-1.5.dmg rebuilt
@@ -120,12 +108,7 @@
             <sparkle:version>6</sparkle:version>
             <sparkle:shortVersionString>1.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.5.dmg"
-                sparkle:edSignature="W3zh0sEhRsJuTUAyEdi0f5KEWMQjFqZZPP6+d2fqz9jLmfEhGyc5YZPwM9vbutd0AXfwfmdRWrFz6PwycALZCg=="
-                length="13285062"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.5.dmg" sparkle:edSignature="W3zh0sEhRsJuTUAyEdi0f5KEWMQjFqZZPP6+d2fqz9jLmfEhGyc5YZPwM9vbutd0AXfwfmdRWrFz6PwycALZCg==" length="13285062" type="application/octet-stream"></enclosure>
         </item>
 
         <!--
@@ -143,12 +126,7 @@
             <sparkle:version>5</sparkle:version>
             <sparkle:shortVersionString>1.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.4.dmg"
-                sparkle:edSignature="gDAk8KVc8lTgMjpDSYWNg6R1d9XICsO8LSeqa0Pl6u+3Jw4NEMUZIjPm+BiKM3VcR1pr1hXR+OmV40+6uDQlCQ=="
-                length="9896071"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.4.dmg" sparkle:edSignature="gDAk8KVc8lTgMjpDSYWNg6R1d9XICsO8LSeqa0Pl6u+3Jw4NEMUZIjPm+BiKM3VcR1pr1hXR+OmV40+6uDQlCQ==" length="9896071" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -157,12 +135,7 @@
             <sparkle:version>4</sparkle:version>
             <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.3.dmg"
-                sparkle:edSignature="nkXQSbtw32nQD3AKFvedGKimzAalTvBhMZie3xqbXd97XLWdL3KGHVdNz9JQJ3Acvi53S3Ayq9l+o/sYchcyCA=="
-                length="9200858"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.3.dmg" sparkle:edSignature="nkXQSbtw32nQD3AKFvedGKimzAalTvBhMZie3xqbXd97XLWdL3KGHVdNz9JQJ3Acvi53S3Ayq9l+o/sYchcyCA==" length="9200858" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -171,12 +144,7 @@
             <sparkle:version>3</sparkle:version>
             <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.2.dmg"
-                sparkle:edSignature="8I/S7tGHrA4K+0Dwid8uNxp7RVpr93kSHL5Q0uaD/JxxpcWx7sLSurwXrpJdTAcOBBxgpuaqgdZohAOV3uO9Dw=="
-                length="6981182"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.2.dmg" sparkle:edSignature="8I/S7tGHrA4K+0Dwid8uNxp7RVpr93kSHL5Q0uaD/JxxpcWx7sLSurwXrpJdTAcOBBxgpuaqgdZohAOV3uO9Dw==" length="6981182" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -185,12 +153,7 @@
             <sparkle:version>2</sparkle:version>
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.1.dmg"
-                sparkle:edSignature="lgivdGjrAUyISEi1ir2INfar1PcsNj7FZEOf+KvZHRr9/487y8Kn44RV777M367W9n4NiwriJzmoDe1yfOkhCg=="
-                length="5620010"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.1.dmg" sparkle:edSignature="lgivdGjrAUyISEi1ir2INfar1PcsNj7FZEOf+KvZHRr9/487y8Kn44RV777M367W9n4NiwriJzmoDe1yfOkhCg==" length="5620010" type="application/octet-stream"></enclosure>
         </item>
 
         <item>
@@ -199,13 +162,11 @@
             <sparkle:version>1</sparkle:version>
             <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://headroomstudio.dev/audita/releases.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://releases.headroomstudio.dev/Audita-1.0.dmg"
-                sparkle:edSignature="IFYterVTr1tLtoxub8Fb/KN36ApvLs2gNgclviaVuXUnEAN6jDgTO7FHUu+fyvfVolpFKdz2vESAzmf97J2XCA=="
-                length="5401947"
-                type="application/octet-stream" />
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.0.dmg" sparkle:edSignature="IFYterVTr1tLtoxub8Fb/KN36ApvLs2gNgclviaVuXUnEAN6jDgTO7FHUu+fyvfVolpFKdz2vESAzmf97J2XCA==" length="5401947" type="application/octet-stream"></enclosure>
         </item>
 
     </channel>
-</rss>
+</rss><!-- sparkle-signatures:
+edSignature: fgDPyxHfaFXKPZZtDDARkhmlkF2OQJInyxAoogI2ma6WAwB4+ulDKYLCoERbwr+JzfY8PrtDyMhMmFBv3UgpBw==
+length: 15435
+-->

@@ -42,6 +42,9 @@
     .app-icon img { width: 100%; height: 100%; display: block; }
     .app-name { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
     .app-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .prenote { padding: 14px 16px; background: #14141e; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 12.5px; color: #9c9cb8; line-height: 1.55; margin-bottom: 28px; }
+    .prenote strong { color: var(--text-2); }
     .release { margin-bottom: 28px; }
     .release + .release { padding-top: 18px; border-top: 1px solid var(--border-soft); }
     .release-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
@@ -80,8 +83,20 @@
     </div>
   </header>
 
+  <section class="release" id="v1.9.2">
+    <div class="release-header"><span class="version">Version 1.9.2</span><span class="date">December 2026</span><span class="badge-new">Latest</span></div>
+    <p class="prenote"><strong>Sales and licensing are moving.</strong> Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so over the coming months Headroom moves its sales and licensing onto its own systems. Your license keeps working with nothing to do. If anything about a license or a purchase looks wrong, write to <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> and we'll sort it out.</p>
+    <ul class="changes">
+      <li><span class="tag tag-new">New</span><span><strong>Headroom's own license server</strong> - Lyra checks its license with Headroom's license server instead of Lemon Squeezy's. License keys and activations carry over as they are. The <a href="privacy.html">privacy page</a> lists what a check sends.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Maximum level</strong> - a new Safety section in Settings sets the highest monitor level Lyra will ever set. Off by default. With it on, the keys, the menu slider, Reference Levels, <code>lyra://</code> links, Shortcuts, Focus filters and Audita all stop at that level. Your interface's own knob and UA Console are not limited. While it's on, the volume HUD shows a thin line at that level.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Gentler rises from automation</strong> - a level raised by a <code>lyra://</code> link, a Shortcut or a Focus filter now rises over about a third of a second instead of jumping. Lowering is still instant.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Turning down always works</strong> - Mute, DIM and volume down keep working after a trial ends or a license lapses, so you can always turn the monitors down from Lyra. Volume up, Reference Levels, Mono and speaker switching still need a license or the trial.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Better protected updates</strong> - Lyra checks that the update feed, release notes included, is signed by Headroom, and checks the update's signature before unpacking it.</span></li>
+    </ul>
+  </section>
+
   <section class="release" id="v1.9.1">
-    <div class="release-header"><span class="version">Version 1.9.1</span><span class="date">November 2026</span><span class="badge-new">Latest</span></div>
+    <div class="release-header"><span class="version">Version 1.9.1</span><span class="date">November 2026</span></div>
     <ul class="changes">
       <li><span class="tag tag-new">New</span><span><strong>Send Feedback</strong> - in the menu and in About Lyra: two short questions and an optional note, sent from inside Lyra. Anonymous unless an email is added and the reply box ticked. Without a connection, Lyra keeps the message and sends it later.</span></li>
       <li><span class="tag tag-new">New</span><span><strong>Two questions on the third day</strong> - during the trial, on the third day Lyra is used, a dot on the menu bar icon and <em>Two questions about Lyra</em> at the top of the menu ask what Lyra was opened for and whether it did that, with a field for anything else. Shown once; one click removes it for good.</span></li>
