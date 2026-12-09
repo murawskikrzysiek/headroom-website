@@ -34,7 +34,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
              From 2.0.2 the feed is signed: no release notes links, notes in the description. -->
         <item>
             <title>Version 2.0.2 - Headroom's own license server</title>
-            <description>Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so Headroom is moving its sales and licensing onto its own systems. Specula now checks its license with Headroom's own license server; license keys and activations carry over with nothing to enter again. If anything about a license or a purchase looks wrong, write to hello@headroomstudio.dev. Save over the original now moves the original to the Trash. The Takes card says that takes older than 7 days are deleted, and clicking a take opens it to play. Record no longer stops a take the moment it starts when the microphone and speakers are different devices, and Specula opens quickly again when the temporary folder is very full. Specula accepts only a signed update feed and checks each update before unpacking it.</description>
+            <description><![CDATA[<style>p{margin:0 0 10px}h4{margin:14px 0 4px}ul{margin:0;padding-left:20px}li{margin:0 0 6px}</style><p><strong>Sales and licensing are moving.</strong> Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so over the coming months Headroom moves its sales and licensing onto its own systems. Your license keeps working with nothing to do. If anything about a license or a purchase looks wrong, write to <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> and we'll sort it out.</p>
+<h4>New</h4>
+<ul>
+<li><strong>Headroom's own license server.</strong> Specula checks its license with Headroom's license server instead of Lemon Squeezy's. License keys and activations carry over as they are. The privacy page lists what a check sends.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li><strong>Save over the original goes through the Trash.</strong> The original moves to the Trash, named "(original)", so a save you regret can be put back from Finder. On a drive without a Trash it is deleted, as before. The command line's <code>edit --in-place</code> does the same.</li>
+<li><strong>Takes.</strong> The Takes card says plainly that takes older than 7 days are deleted when Specula starts, and that Save As keeps one.</li>
+<li><strong>Better protected updates.</strong> Specula accepts only an update feed signed with Headroom's key, and checks each update's signature before unpacking it.</li>
+<li><strong>Open a take with a click.</strong> Clicking a take in the Takes card opens it, so you can play it and see it in every view, and the Take view (called Last take before) shows it whole. Specula asks first if the audio in front has unsaved edits. Record › Open Selected Take does the same from the keyboard.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li><strong>Record with separate microphone and speakers.</strong> Record could stop a take the moment it started, and the room check never finished, when the microphone and the speakers are different devices (for example a Studio Display's microphone with its speakers). Specula took the system's routine notice about the pair for a change of input and kept restarting the recorder.</li>
+<li><strong>Faster start.</strong> Specula could take half a minute to open when the Mac's temporary folder holds a very large number of files left by other apps. It tidied that folder three times before showing the window; it now does it once, in the background.</li>
+</ul>]]></description>
             <pubDate>Wed, 09 Dec 2026 19:30:00 +0100</pubDate>
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>2.0.2</sparkle:shortVersionString>
@@ -181,6 +197,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: qpdh1tGehzBkACL2xNY0i8HJT1mPBBKOAB9nsc00nzSiiC2aIseQf9apqFYzjPdLVZUiKuTRMaa/BUwzhuiIBA==
-length: 28550
+edSignature: QXZSCIz3mIvrDtC+N8UDIQgG9rn7g3d6DDjIYSxS+7L/3UyZNvi8fp8o8eDDqzX+gxxz3u3zcrYvUbcRMiW0DQ==
+length: 30208
 -->
