@@ -623,7 +623,7 @@
         <p class="prose">"Licensed ✓", "Trial - N days left", "Trial: N days left (extended)" or "Trial expired". Hover for a tooltip.</p>
 
         <h3>Buy Lyra - $9.99</h3>
-        <p class="prose">Visible until you activate a license. Click to open the Lemon Squeezy checkout.</p>
+        <p class="prose">Visible until you activate a license. Click to open the checkout.</p>
 
         <h3>Enter License Key… / Manage License…</h3>
         <p class="prose">Opens the license window in entry or management mode depending on whether you're licensed.</p>
@@ -1133,7 +1133,7 @@ open "lyra://mute/toggle"</code></pre>
     <section class="guide-section" id="licensing">
         <h2>16. Trial &amp; licensing <a href="#licensing" class="anchor">#</a></h2>
 
-        <p class="prose">Lyra is <strong>$9.99</strong>, one-time purchase, via Lemon Squeezy.</p>
+        <p class="prose">Lyra is <strong>$9.99</strong>, one-time purchase, sold through Link (Stripe).</p>
 
         <h3>Trial</h3>
         <p class="prose">The first launch starts a <strong>7-day free trial</strong> with full functionality - every feature, no nags, no watermarks. The trial start date persists across reinstalls. After 7 days Lyra shows a hard-lock window and stops controlling the interface until you activate a license. Lyra checks once a minute, so a trial that runs out while Lyra is open locks without a restart.</p>
@@ -1144,7 +1144,7 @@ open "lyra://mute/toggle"</code></pre>
         <p class="prose">As of v1.6, if your trial has ended and you're testing a build before committing to buy (a fix you reported, a feature against your gear), the hard-lock window offers a <strong>Test for 5 minutes</strong> button. Click it and Lyra runs normally for five minutes, then locks again. You get <strong>two sessions per day</strong> - the counter resets at local midnight. The limit is intentionally narrow: it's a verification tool, not a workaround.</p>
 
         <h3>Buying</h3>
-        <p class="prose">Click <strong>Buy Lyra - $9.99</strong> in the menu (or the Buy button on <a href="/lyra/">the website</a>). Lemon Squeezy emails you the license key after checkout.</p>
+        <p class="prose">Click <strong>Buy Lyra - $9.99</strong> in the menu (or the Buy button on <a href="/lyra/">the website</a>). After checkout the license key is on the thank-you page, and it is emailed to you as well. The receipt comes from Link.</p>
 
         <h3>Activating</h3>
         <p class="prose"><strong>Menu → Enter License Key…</strong> opens the activation window. Paste your key and click <strong>Activate</strong>. Activation requires an internet connection. Once activated, Lyra works fully offline.</p>
@@ -1153,7 +1153,7 @@ open "lyra://mute/toggle"</code></pre>
         <p class="prose">Each license can be active on up to <strong>two Macs</strong>. To free a slot, open Lyra on the machine you want to release, <strong>Menu → Manage License… → Deactivate</strong>, then activate on the new Mac.</p>
 
         <h3>Lost your key?</h3>
-        <p class="prose">Check the Lemon Squeezy confirmation email. If you can't find it, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> with the address you used at checkout.</p>
+        <p class="prose">Enter the email address you bought with on <a href="https://licenses.headroomstudio.dev/find">the license lookup page</a>, and every key for that address is emailed to it, keys bought through Lemon Squeezy included. If nothing arrives, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> with the address you used at checkout.</p>
 
         <h3>Validation</h3>
         <p class="prose">Lyra silently re-validates your license on each launch. If activation has been revoked (refund, deactivation, abuse), the local credentials are cleared and the app drops to trial / expired state. Network failures are silently ignored - the offline case is benefit-of-the-doubt.</p>
@@ -1215,7 +1215,7 @@ open "lyra://mute/toggle"</code></pre>
         <p class="prose">Relaunch, then <strong>Menu → Check for Updates…</strong> to force a fresh check. This also resets other preferences (HUD setting, saved target device, etc.) to factory defaults.</p>
 
         <h3>License says invalid even though I just bought it</h3>
-        <p class="prose">Wait 30 seconds and try again - Lemon Squeezy occasionally needs a moment to propagate. If it still fails, double-check that there's no leading/trailing whitespace in the key you pasted (the activation field trims, but it's worth a look). Otherwise email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> with the key and order number.</p>
+        <p class="prose">Wait 30 seconds and try again. If it still fails, double-check that there's no leading/trailing whitespace in the key you pasted (the activation field trims, but it's worth a look). Otherwise email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> with the key and order number.</p>
 
         <h3>Trial says expired but I just installed</h3>
         <p class="prose">The trial start date persists across reinstalls, so reinstalling won't reset it. If you genuinely just installed Lyra for the first time and it's reading as expired, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a>.</p>
