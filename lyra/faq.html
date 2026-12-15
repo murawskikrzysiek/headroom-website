@@ -373,23 +373,25 @@
         <div class="faq-list">
 
             <div class="faq-item">
-                <p class="faq-q">Why does Lyra need Accessibility permission?</p>
-                <p class="faq-a">Lyra intercepts the F10, F11, and F12 keys globally - meaning it captures them before macOS passes them on to other apps. This requires <strong>Accessibility access</strong>, which is how macOS controls which apps are allowed to monitor and intercept system-wide input. Lyra only receives the media-key events for volume and mute, never the keys you type. From version 1.9.3 it listens only while it is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off.</p>
+                <p class="faq-q">Why does Lyra need Accessibility (or, on macOS 27.3, System &amp; App Protection Override)?</p>
+                <p class="faq-a">Lyra intercepts the F10, F11, and F12 keys globally - meaning it captures them before macOS passes them on to other apps. This requires <strong>Accessibility access</strong>, which macOS 27.3 renamed to <strong>System &amp; App Protection Override</strong>. It's how macOS controls which apps are allowed to monitor and intercept system-wide input. Lyra only receives the media-key events for volume and mute, never the keys you type. From version 1.9.3 it listens only while it is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off.</p>
             </div>
 
             <div class="faq-item">
-                <p class="faq-q">How do I grant Accessibility permission?</p>
+                <p class="faq-q">How do I give Lyra the permission?</p>
+                <p class="faq-a"><strong>macOS 27.3 and later:</strong></p>
+                <div class="steps">
+                    <div class="step"><span class="step-num">1</span>Click <strong>Open System Settings</strong> in Lyra's window, or open <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong></div>
+                    <div class="step"><span class="step-num">2</span>Select <strong>Lyra</strong> and click <strong>Override System Protections</strong></div>
+                    <div class="step"><span class="step-num">3</span>Click <strong>OK</strong> on each item of the warning, then <strong>Allow System &amp; App Protection Override</strong></div>
+                </div>
+                <p class="faq-a"><strong>Choose Apps</strong> doesn't work for Lyra, because the volume keys aren't tied to one app. The warning lists everything the permission could allow and is the same for every app; see <a href="#keyboard-access">Keyboard access &amp; privacy</a> for what Lyra does with it.</p>
+                <p class="faq-a"><strong>macOS 27.2 and earlier:</strong></p>
                 <div class="steps">
                     <div class="step"><span class="step-num">1</span>Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong></div>
-                    <div class="step"><span class="step-num">2</span>Click the <strong>+</strong> button at the bottom of the list</div>
-                    <div class="step"><span class="step-num">3</span>Navigate to your Applications folder and select <strong>Lyra</strong></div>
-                    <div class="step"><span class="step-num">4</span>Make sure the toggle next to Lyra is turned <strong>on</strong></div>
-                    <div class="step"><span class="step-num">5</span><strong>Relaunch Lyra</strong></div>
+                    <div class="step"><span class="step-num">2</span>Turn <strong>Lyra</strong> on. If it isn't in the list, click <strong>+</strong> and add it from your Applications folder</div>
                 </div>
-                <div class="notice">
-                    <span class="notice-icon">💡</span>
-                    <p>If Lyra doesn't appear in the list right after adding it, quit and reopen System Settings - it sometimes needs a refresh before the new entry shows up.</p>
-                </div>
+                <p class="faq-a">Lyra starts handling the keys as soon as you allow it. No relaunch needed.</p>
             </div>
 
             <div class="faq-item">
@@ -403,7 +405,7 @@
 
     <!-- ── Keyboard access & privacy ───────────────────────────────────── -->
 
-    <section class="faq-group">
+    <section class="faq-group" id="keyboard-access">
         <p class="group-label">Keyboard access &amp; privacy</p>
         <div class="faq-list">
 
@@ -431,7 +433,7 @@
 
             <div class="faq-item">
                 <p class="faq-q">Can I limit Lyra's keyboard access to certain apps?</p>
-                <p class="faq-a">No. macOS grants keyboard access to the whole system, not per app. Lyra needs it everywhere, because the volume keys should work whichever app is in front. If you don't want Lyra listening for a while, turn on <strong>Pass F-Keys to macOS</strong> in the menu. To remove access completely, turn Lyra off in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>. The menu, the slider, Shortcuts and <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">lyra://</code> links keep working without it. Only the F-keys stop.</p>
+                <p class="faq-a">No. macOS grants keyboard access to the whole system, not per app. Lyra needs it everywhere, because the volume keys should work whichever app is in front. If you don't want Lyra listening for a while, turn on <strong>Pass F-Keys to macOS</strong> in the menu. <strong>Choose Apps</strong> in macOS 27.3 doesn't help here either, for the same reason. To remove access completely, turn Lyra off in <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong> (on macOS 27.2 and earlier, <strong>Accessibility</strong>). The menu, the slider, Shortcuts and <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">lyra://</code> links keep working without it. Only the F-keys stop.</p>
             </div>
 
         </div>
@@ -736,7 +738,7 @@
 
             <div class="faq-item">
                 <p class="faq-q">The F-keys aren't working. What should I check?</p>
-                <p class="faq-a">First, confirm that Lyra has <strong>Accessibility permission</strong> in System Settings → Privacy &amp; Security → Accessibility - without it, the key intercept can't start. Next, check that your Apollo is connected and Mixer Engine is running; the Lyra menu should show <strong>"Connected: [device name]"</strong>. Lyra doesn't intercept the keys when Mixer Engine is unreachable, so the system keys behave normally until it connects.</p>
+                <p class="faq-a">First, confirm that Lyra has the permission: <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong> on macOS 27.3 and later, <strong>Accessibility</strong> on earlier versions. Without it, the key intercept can't start. Next, check that your Apollo is connected and Mixer Engine is running; the Lyra menu should show <strong>"Connected: [device name]"</strong>. Lyra doesn't intercept the keys when Mixer Engine is unreachable, so the system keys behave normally until it connects.</p>
                 <p class="faq-a">Also worth checking: depending on your keyboard settings, you may need to hold <strong>Fn</strong> to trigger the F-keys. You can change this in System Settings → Keyboard → <strong>Function Keys</strong>.</p>
             </div>
 
