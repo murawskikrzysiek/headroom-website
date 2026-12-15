@@ -393,15 +393,45 @@
             </div>
 
             <div class="faq-item">
-                <p class="faq-q">macOS shows Lyra as accessing the keyboard and mouse, with apps like Mail or Messages under it. Is Lyra reading those apps?</p>
-                <p class="faq-a">No. macOS shows a privacy indicator for every app that watches keyboard input, which is how Lyra receives F10/F11/F12. On macOS 27.3 and later the indicator also lists the apps that were in front while Lyra was listening. Lyra doesn't read those apps or what you type in them. It only acts on the volume and mute keys.</p>
-                <p class="faq-a">From version 1.9.3, Lyra listens only while it is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off. When Console isn't running, or you hand the keys back to macOS, Lyra drops off the indicator.</p>
-            </div>
-
-            <div class="faq-item">
                 <p class="faq-q">Where do I find Lyra's settings?</p>
                 <p class="faq-a">As of v1.6, press <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">Cmd+,</code> with Lyra focused, or pick <strong>Settings…</strong> from the menu bar menu. The window has two sections - <strong>Automation</strong> (the v1.6 auto-start / auto-quit toggles, plus their notification sub-toggles) and <strong>General</strong> (HUD overlay on/off, HUD style, volume step size). Both sections persist across launches and changes take effect immediately.</p>
                 <p class="faq-a">On v1.5 and earlier there's no in-app settings UI - those builds use sensible defaults and a couple of <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">defaults write</code> escape hatches. Update to v1.6 to flip toggles instead.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── Keyboard access & privacy ───────────────────────────────────── -->
+
+    <section class="faq-group">
+        <p class="group-label">Keyboard access &amp; privacy</p>
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <p class="faq-q">macOS shows Lyra as accessing the keyboard and mouse, with Claude, Mail or Messages listed under it. Is Lyra reading those apps?</p>
+                <p class="faq-a">No. Lyra doesn't read other apps, their windows, or what you type in them. Since macOS 27.3, the privacy indicator in the menu bar shows every app that watches keyboard input, and under each one it lists the apps that were in front while it was watching. Lyra watches for the volume keys all over the system, not inside one app, so whatever you had open at the time ends up in that list. The list says where you were, not what Lyra read.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">Why does Lyra need to watch the keyboard at all?</p>
+                <p class="faq-a">F10, F11 and F12 aren't ordinary keys. With the default keyboard settings they send volume and mute events, which macOS applies to the system output. Lyra has to catch those events before macOS does, so the key changes your Apollo's monitor level and the system volume stays where it is.</p>
+                <p class="faq-a">The other ways of getting keys don't work here. The macOS media controls that music players use handle play, pause and skip, but not volume. Registered shortcuts, which Lyra uses for <strong>Ctrl+Opt+1 / 2 / 3</strong> and need no permission, don't receive volume events. A read-only listener needs a lighter permission, but it can't stop macOS from changing the system volume and showing its own volume pill at the same time. So Lyra uses an event tap, the mechanism macOS itself offers for this, and that requires Accessibility permission.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">What exactly does Lyra receive?</p>
+                <p class="faq-a">Only the system's media-key events: volume up, volume down, mute, and the other media keys macOS sends the same way. Lyra acts on the three volume keys and the Shift, Option and Control state that comes with them. Every other media key, like play and pause, goes straight on to macOS unchanged. Lyra never receives the letters, numbers or other keys you type, and it doesn't record or send anything about your keyboard.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">When is Lyra listening?</p>
+                <p class="faq-a">From version 1.9.3, only while Lyra is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off in the menu. When Console or Mixer Engine isn't running, when your interface is off, or when you hand the keys back to macOS, Lyra stops listening and drops off the indicator. It starts again as soon as the connection comes back.</p>
+                <p class="faq-a">Before 1.9.3, Lyra kept listening for as long as it ran, even when it let every key through to macOS. That's why it could appear in the indicator while your interface was off.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">Can I limit Lyra's keyboard access to certain apps?</p>
+                <p class="faq-a">No. macOS grants keyboard access to the whole system, not per app. Lyra needs it everywhere, because the volume keys should work whichever app is in front. If you don't want Lyra listening for a while, turn on <strong>Pass F-Keys to macOS</strong> in the menu. To remove access completely, turn Lyra off in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>. The menu, the slider, Shortcuts and <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">lyra://</code> links keep working without it. Only the F-keys stop.</p>
             </div>
 
         </div>
