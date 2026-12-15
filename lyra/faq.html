@@ -236,6 +236,14 @@
             line-height: 1.6;
         }
 
+        /* Text after the number is one <span>, so inline <strong>s don't
+           become separate flex columns. */
+        .step > span:last-child { flex: 1; min-width: 0; }
+
+        .steps + .faq-a {
+            margin-top: 12px;
+        }
+
         .step-num {
             font-size: 0.72rem;
             font-weight: 700;
@@ -246,6 +254,9 @@
             margin-top: 2px;
             flex-shrink: 0;
             letter-spacing: 0.02em;
+            min-width: 1.9em;
+            text-align: center;
+            box-sizing: border-box;
         }
 
         /* ─── Notice box ─── */
@@ -381,15 +392,15 @@
                 <p class="faq-q">How do I give Lyra the permission?</p>
                 <p class="faq-a"><strong>macOS 27.3 and later:</strong></p>
                 <div class="steps">
-                    <div class="step"><span class="step-num">1</span>Click <strong>Open System Settings</strong> in Lyra's window, or open <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong></div>
-                    <div class="step"><span class="step-num">2</span>Select <strong>Lyra</strong> and click <strong>Override System Protections</strong></div>
-                    <div class="step"><span class="step-num">3</span>Click <strong>OK</strong> on each item of the warning, then <strong>Allow System &amp; App Protection Override</strong></div>
+                    <div class="step"><span class="step-num">1</span><span>Click <strong>Open System Settings</strong> in Lyra's window, or open <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong></span></div>
+                    <div class="step"><span class="step-num">2</span><span>Select <strong>Lyra</strong> and click <strong>Override System Protections</strong></span></div>
+                    <div class="step"><span class="step-num">3</span><span>Click <strong>OK</strong> on each item of the warning, then <strong>Allow System &amp; App Protection Override</strong></span></div>
                 </div>
                 <p class="faq-a"><strong>Choose Apps</strong> doesn't work for Lyra, because the volume keys aren't tied to one app. The warning lists everything the permission could allow and is the same for every app; see <a href="#keyboard-access">Keyboard access &amp; privacy</a> for what Lyra does with it.</p>
                 <p class="faq-a"><strong>macOS 27.2 and earlier:</strong></p>
                 <div class="steps">
-                    <div class="step"><span class="step-num">1</span>Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong></div>
-                    <div class="step"><span class="step-num">2</span>Turn <strong>Lyra</strong> on. If it isn't in the list, click <strong>+</strong> and add it from your Applications folder</div>
+                    <div class="step"><span class="step-num">1</span><span>Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong></span></div>
+                    <div class="step"><span class="step-num">2</span><span>Turn <strong>Lyra</strong> on. If it isn't in the list, click <strong>+</strong> and add it from your Applications folder</span></div>
                 </div>
                 <p class="faq-a">Lyra starts handling the keys as soon as you allow it. No relaunch needed.</p>
             </div>
@@ -710,9 +721,9 @@
             <div class="faq-item">
                 <p class="faq-q">How do I activate my license?</p>
                 <div class="steps">
-                    <div class="step"><span class="step-num">1</span>After purchasing, you'll receive a <strong>license key by email</strong></div>
-                    <div class="step"><span class="step-num">2</span>Open the Lyra menu bar menu and click <strong>"Enter License Key…"</strong></div>
-                    <div class="step"><span class="step-num">3</span>Paste your key and click <strong>Activate</strong></div>
+                    <div class="step"><span class="step-num">1</span><span>After purchasing, you'll receive a <strong>license key by email</strong></span></div>
+                    <div class="step"><span class="step-num">2</span><span>Open the Lyra menu bar menu and click <strong>"Enter License Key…"</strong></span></div>
+                    <div class="step"><span class="step-num">3</span><span>Paste your key and click <strong>Activate</strong></span></div>
                 </div>
                 <p class="faq-a" style="margin-top: 10px;">Activation requires an internet connection. Once activated, Lyra will work normally offline.</p>
             </div>
