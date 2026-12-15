@@ -18,6 +18,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <link>https://headroomstudio.dev/lyra</link>
         <description>Lyra - keyboard monitor volume for Universal Audio interfaces</description>
         <language>en</language>
+        <!-- release-cut 2026-12-15: edSignature and length from sign_update on
+             Lyra.dmg (1.9.3, build 14; 6,950,482 bytes; notarized, stapled), to upload as Lyra-1.9.3.dmg. -->
+        <item>
+            <title>Version 1.9.3 - Volume keys only when needed</title>
+            <description><![CDATA[<style>p{margin:0 0 10px}h4{margin:14px 0 4px}ul{margin:0;padding-left:20px}li{margin:0 0 6px}</style><h4>Improved</h4>
+<ul>
+<li><strong>Listens to the keys only when needed.</strong> Lyra listens to the volume keys only while it is connected to your interface (through UA Mixer Engine, or UA Mixer Helper for a Volt) and <strong>Pass F-Keys to macOS</strong> is off. The rest of the time it stops listening, so macOS no longer shows Lyra as using the keyboard. Lyra has only ever listened to the volume and mute keys, never to what you type.</li>
+<li><strong>Clearer keyboard permission on macOS 27.3.</strong> On macOS 27.3 and later, Lyra explains on first launch what it does with the keyboard permission and what it doesn't do, and walks through the new System &amp; App Protection Override setting. The old steps with a + button no longer apply there.</li>
+</ul>]]></description>
+            <pubDate>Tue, 15 Dec 2026 15:50:00 +0100</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.9.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://releases.headroomstudio.dev/Lyra-1.9.3.dmg" sparkle:edSignature="ZeZVm3p6zw+mjoMyH4xCg+hbASpg8n3OZJpw9klHGn8VPrFiPKI09rg7+7chQB6J5BtqvCXE55ajzOoCJKayCQ==" length="6950482" type="application/octet-stream"></enclosure>
+        </item>
+
         <!-- release-cut 2026-12-07: edSignature and length from sign_update on
              Lyra.dmg (1.9.2, build 13; 6,961,978 bytes), to upload as Lyra-1.9.2.dmg.
              From 1.9.2 the feed is signed: no release notes links, notes in the description. -->
