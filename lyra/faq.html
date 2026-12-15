@@ -374,7 +374,7 @@
 
             <div class="faq-item">
                 <p class="faq-q">Why does Lyra need Accessibility permission?</p>
-                <p class="faq-a">Lyra intercepts the F10, F11, and F12 keys globally - meaning it captures them before macOS passes them on to other apps. This requires <strong>Accessibility access</strong>, which is how macOS controls which apps are allowed to monitor and intercept system-wide input. No other input is read or recorded. Lyra only acts on those three keys, and only when your Apollo is connected.</p>
+                <p class="faq-a">Lyra intercepts the F10, F11, and F12 keys globally - meaning it captures them before macOS passes them on to other apps. This requires <strong>Accessibility access</strong>, which is how macOS controls which apps are allowed to monitor and intercept system-wide input. Lyra only receives the media-key events for volume and mute, never the keys you type. From version 1.9.3 it listens only while it is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off.</p>
             </div>
 
             <div class="faq-item">
@@ -393,8 +393,9 @@
             </div>
 
             <div class="faq-item">
-                <p class="faq-q">macOS showed a notification saying Lyra is monitoring keyboard input. Is that normal?</p>
-                <p class="faq-a">Yes, completely normal. When an app uses a global keyboard tap - which is how Lyra intercepts F10/F11/F12 - macOS displays a privacy notification to let you know. This is macOS being transparent, not an indication that anything unusual is happening. Lyra only acts on those three specific keys.</p>
+                <p class="faq-q">macOS shows Lyra as accessing the keyboard and mouse, with apps like Mail or Messages under it. Is Lyra reading those apps?</p>
+                <p class="faq-a">No. macOS shows a privacy indicator for every app that watches keyboard input, which is how Lyra receives F10/F11/F12. On macOS 27.3 and later the indicator also lists the apps that were in front while Lyra was listening. Lyra doesn't read those apps or what you type in them. It only acts on the volume and mute keys.</p>
+                <p class="faq-a">From version 1.9.3, Lyra listens only while it is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off. When Console isn't running, or you hand the keys back to macOS, Lyra drops off the indicator.</p>
             </div>
 
             <div class="faq-item">

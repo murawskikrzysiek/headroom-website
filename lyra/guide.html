@@ -575,6 +575,8 @@
 
         <p class="prose">Lyra polls the permission state in the background, so it will start the key handler the moment you grant access - no second relaunch required after the first.</p>
 
+        <p class="prose"><strong>What Lyra listens to.</strong> Lyra only listens for the media-key events macOS sends for volume and mute keys. It never receives the letters, numbers or other keys you type, and it doesn't read other apps. It listens only while it is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off. The rest of the time it stops listening, so macOS no longer shows Lyra as using the keyboard. On macOS 27.3 and later, the privacy list of apps that use the keyboard also shows which apps were in front while Lyra was listening. That doesn't mean Lyra reads those apps.</p>
+
         <h3>Resetting Accessibility for testing</h3>
         <p class="prose">If the system gets into a weird state (rare, but possible after reinstalls), clear the TCC entry:</p>
         <pre><code>tccutil reset Accessibility com.headroom.Lyra</code></pre>
