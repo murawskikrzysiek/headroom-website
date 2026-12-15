@@ -27,7 +27,7 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 <li><strong>Listens to the keys only when needed.</strong> Lyra listens to the volume keys only while it is connected to your interface (through UA Mixer Engine, or UA Mixer Helper for a Volt) and <strong>Pass F-Keys to macOS</strong> is off. The rest of the time it stops listening, so macOS no longer shows Lyra as using the keyboard. Lyra has only ever listened to the volume and mute keys, never to what you type.</li>
 <li><strong>Clearer keyboard permission on macOS 27.3.</strong> On macOS 27.3 and later, Lyra explains on first launch what it does with the keyboard permission and what it doesn't do, and walks through the new System &amp; App Protection Override setting. The old steps with a + button no longer apply there.</li>
 </ul>]]></description>
-            <pubDate>Tue, 15 Dec 2026 15:50:00 +0100</pubDate>
+            <pubDate>Wed, 16 Dec 2026 00:15:00 +0100</pubDate>
             <sparkle:version>14</sparkle:version>
             <sparkle:shortVersionString>1.9.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
@@ -168,6 +168,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: OKfrouSHwCAeBYVwLIq/2NwUvzyAg4fYkKfY0x0y/LlraMc168pNK5qAmvhEkFbxg2oxaiG1I0rkZKNwLGvcBA==
-length: 12831
+edSignature: WUqdwbGeuh2asoJdBALya12cBctmkfB6/7Yv7oV1UfxpLD3LlgBmC34tR1fx9QBE64OoUxC2YwRlBkCH73HvBg==
+length: 14565
 -->
