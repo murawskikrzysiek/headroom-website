@@ -563,17 +563,30 @@
     <section class="guide-section" id="first-launch">
         <h2>2. First launch &amp; Accessibility permission <a href="#first-launch" class="anchor">#</a></h2>
 
-        <p class="prose">Lyra intercepts F10 / F11 / F12 globally using a <code>CGEventTap</code>. This is the same mechanism macOS itself uses to handle media keys, and it requires <strong>Accessibility</strong> permission.</p>
+        <p class="prose">Lyra intercepts F10 / F11 / F12 globally using a <code>CGEventTap</code>, so it can catch the volume keys before macOS uses them for the system volume. On macOS 27.3 and later this needs <strong>System &amp; App Protection Override</strong>; on earlier versions it needs <strong>Accessibility</strong>.</p>
 
-        <p class="prose">On first launch:</p>
+        <p class="prose">On first launch Lyra explains what it does with the permission and what it doesn't do, then opens System Settings.</p>
+
+        <p class="prose"><strong>macOS 27.3 and later:</strong></p>
         <ol>
-            <li>Lyra shows the macOS system Accessibility dialog. Click <strong>Open System Settings</strong>.</li>
-            <li>In <strong>System Settings → Privacy &amp; Security → Accessibility</strong>, find <strong>Lyra</strong> in the list and toggle it on.</li>
-            <li>If Lyra isn't in the list yet, click <strong>+</strong> at the bottom and add it from <code>/Applications</code>.</li>
-            <li><strong>Relaunch Lyra</strong> after enabling the toggle.</li>
+            <li>Click <strong>Open System Settings</strong> in Lyra's window.</li>
+            <li>In <strong>System &amp; App Protection Override</strong>, select <strong>Lyra</strong> and click <strong>Override System Protections</strong>.</li>
+            <li>macOS shows a warning that lists everything this permission could allow. Click <strong>OK</strong> on each item, then <strong>Allow System &amp; App Protection Override</strong>.</li>
         </ol>
 
-        <p class="prose">Lyra polls the permission state in the background, so it will start the key handler the moment you grant access - no second relaunch required after the first.</p>
+        <p class="prose">The warning is the same for every app with this permission and doesn't describe what Lyra does. <strong>Choose Apps</strong> doesn't work for Lyra: the volume keys aren't tied to one app.</p>
+
+        <p class="prose"><strong>macOS 27.2 and earlier:</strong></p>
+        <ol>
+            <li>Click <strong>Open System Settings</strong> in Lyra's window.</li>
+            <li>In <strong>System Settings → Privacy &amp; Security → Accessibility</strong>, turn <strong>Lyra</strong> on. If it isn't in the list, click <strong>+</strong> and add it from <code>/Applications</code>.</li>
+        </ol>
+
+        <p class="prose">Without the permission, the menu, the slider, Shortcuts and <code>lyra://</code> links still work. Only the F-keys don't.</p>
+
+        <p class="prose">Lyra polls the permission state in the background, so it starts handling the keys the moment you grant access - no relaunch needed.</p>
+
+        <p class="prose"><strong>What Lyra listens to.</strong> Lyra only listens for the media-key events macOS sends for volume and mute keys. It never receives the letters, numbers or other keys you type, and it doesn't read other apps. It listens only while it is connected to your interface (through UA Mixer Engine, or UA Mixer Helper for a Volt) and <strong>Pass F-Keys to macOS</strong> is off. The rest of the time it stops listening, so macOS no longer shows Lyra as using the keyboard. On macOS 27.3 and later, the privacy list of apps that use the keyboard also shows which apps were in front while Lyra was listening. That doesn't mean Lyra reads those apps.</p>
 
         <h3>Resetting Accessibility for testing</h3>
         <p class="prose">If the system gets into a weird state (rare, but possible after reinstalls), clear the TCC entry:</p>
