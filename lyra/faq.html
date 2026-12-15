@@ -385,7 +385,7 @@
 
             <div class="faq-item">
                 <p class="faq-q">Why does Lyra need Accessibility (or, on macOS 27.3, System &amp; App Protection Override)?</p>
-                <p class="faq-a">Lyra intercepts the F10, F11, and F12 keys globally - meaning it captures them before macOS passes them on to other apps. This requires <strong>Accessibility access</strong>, which macOS 27.3 renamed to <strong>System &amp; App Protection Override</strong>. It's how macOS controls which apps are allowed to monitor and intercept system-wide input. Lyra only receives the media-key events for volume and mute, never the keys you type. From version 1.9.3 it listens only while it is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off.</p>
+                <p class="faq-a">Lyra intercepts the F10, F11, and F12 keys globally - meaning it captures them before macOS passes them on to other apps. This requires <strong>Accessibility access</strong>, which macOS 27.3 renamed to <strong>System &amp; App Protection Override</strong>. It's how macOS controls which apps are allowed to monitor and intercept system-wide input. Lyra only receives the media-key events for volume and mute, never the keys you type. From version 1.9.3 it listens only while it is connected to your interface (through UA Mixer Engine, or UA Mixer Helper for a Volt) and <strong>Pass F-Keys to macOS</strong> is off.</p>
             </div>
 
             <div class="faq-item">
@@ -438,7 +438,7 @@
 
             <div class="faq-item">
                 <p class="faq-q">When is Lyra listening?</p>
-                <p class="faq-a">From version 1.9.3, only while Lyra is connected to UA Mixer Engine and <strong>Pass F-Keys to macOS</strong> is off in the menu. When Console or Mixer Engine isn't running, when your interface is off, or when you hand the keys back to macOS, Lyra stops listening and drops off the indicator. It starts again as soon as the connection comes back.</p>
+                <p class="faq-a">From version 1.9.3, only while Lyra is connected to your interface (through UA Mixer Engine, or UA Mixer Helper for a Volt) and <strong>Pass F-Keys to macOS</strong> is off in the menu. When UA Mixer Engine (or UA Mixer Helper for a Volt) isn't running, when your interface is off, or when you hand the keys back to macOS, Lyra stops listening and drops off the indicator. It starts again as soon as the connection comes back.</p>
                 <p class="faq-a">Before 1.9.3, Lyra kept listening for as long as it ran, even when it let every key through to macOS. That's why it could appear in the indicator while your interface was off.</p>
             </div>
 
