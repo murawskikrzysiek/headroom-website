@@ -1597,7 +1597,7 @@
 
         <p class="prose"><kbd>⌘3</kbd>, or the Compare button. Load up to six files as slots A to F, switch between them while playing, match their loudness and listen to the difference between A and any other slot.</p>
         <p class="prose"><strong>Adding files.</strong> <strong>File › Add Files to Compare…</strong> (⇧⌘O), or the task bar's <strong>Add</strong>. Adding a second file from Inspect or Record switches to Compare. Several files added together fill the slots in the Finder's file-name order. Each slot is measured when it loads.</p>
-        <p class="prose"><strong>Switching.</strong> Press <kbd>1</kbd> to <kbd>6</kbd>, click a slot's chip, or click <strong>Listen</strong> over its column in the matrix; playback carries on from the same position. A file at another sample rate is resampled to slot A's rate once, when it is added: switching to it is instant, and its residual and Align work. Its readings and reports describe the file itself, at its own rate, and the inspector reads, for example, <em>44.1 kHz, plays at 48.0 kHz</em>. Left alone after the others are removed, it loads again at its own rate. Switching to a slot with another channel count rebuilds the audio graph, with a short pause.</p>
+        <p class="prose"><strong>Switching.</strong> Press <kbd>1</kbd> to <kbd>6</kbd>, click a slot's chip, or click <strong>Listen</strong> over its column in the matrix; playback carries on from the same position, and a switch while playing crossfades over 10 ms, so it does not click mid-phrase. To compare one passage, select it, turn on <strong>Loop</strong> (<kbd>L</kbd>) and switch while it plays: every slot loops the same passage, also after <strong>Align</strong>, since the playhead and the selection follow each slot's offset. A file at another sample rate is resampled to slot A's rate once, when it is added: switching to it is instant, and its residual and Align work. Its readings and reports describe the file itself, at its own rate, and the inspector reads, for example, <em>44.1 kHz, plays at 48.0 kHz</em>. Left alone after the others are removed, it loads again at its own rate. Switching to a slot with another channel count rebuilds the audio graph, with a short pause.</p>
         <h3 id="the-matrix">The matrix</h3>
         <p class="prose">The Compare task opens on the metrics matrix over the waveform. Each slot has a column: its letter and name, a <strong>Listen (n)</strong> button naming its key, and its readings: Integrated, True peak, Sample peak, LRA, DR, Max momentary, Max short-term, Duration, and Dialogue when a slot holds speech or the primary target judges it. Each value shows its difference from A, worked out from the printed values (<em>= A</em> when both print the same). A <strong>Residual (dBFS)</strong> row shows the peak and RMS of A minus each slot once a residual exists.</p>
         <figure class="shot">
@@ -1632,13 +1632,23 @@
         <p class="prose">While a residual plays, the inspector shows its own <strong>Peak</strong> and <strong>RMS</strong> (over the stretch where both files have audio) in place of the delivery card, with only the Channels group below, and <em>The two files null: their difference is digital silence.</em> when they do. A residual gets no loudness reading or verdict. Press D again to hear the slot. <strong>File › Export Residual Audio…</strong> (⌃⌘E), the task bar's Export Residual… and the export sheet's Residual audio write the residual in front, and are unavailable when it has none.</p>
         <h3 id="a-new-reference">A new reference</h3>
         <p class="prose">Moving a file into slot A, or removing slot A, rebases every offset onto the new A, computes the residuals again and names the new reference: <em>&lt;name&gt; is the reference now. Alignments follow it.</em></p>
+        <h3 id="blind-test">Blind test</h3>
+        <p class="prose">A blind test hides which file is which until you have picked the version you prefer, so the name cannot sway the ear. Load the files, select the passage you want to judge and turn on <strong>Loop</strong> (<kbd>L</kbd>), then choose <strong>Blind Test</strong> in the task bar (or <strong>Compare › Start Blind Test</strong>) with 1, 5 or 10 rounds. Every slot takes part; remove one first to leave it out. The test can start once every slot is measured.</p>
+        <ul>
+        <li>The slots get new numbers, <strong>Version 1</strong> to <strong>Version n</strong>, in a random order. Press <kbd>1</kbd> to <kbd>n</kbd>, or click a version, to switch; playback keeps the position and the loop, as any switch does.</li>
+        <li>The names, the slot letters, the readings, the matrix, the lanes, the residual and the exports are hidden until the last pick. The canvas shows the reference's waveform (slot A's), fixed for the whole test, so it looks the same whichever version plays. Click it to jump, drag across it to loop a passage (Loop turns on); a second lane shows the loop up close, so you can see where in it the transient sits. The playhead and the loop are drawn on the reference's time and stay put when you switch, even between versions at different Align offsets. <kbd>←</kbd> and <kbd>→</kbd> skip as usual.</li>
+        <li><strong>Level match</strong> is on for the whole test, since the louder version wins a blind test almost every time; it goes back to how it was when the test ends.</li>
+        <li>Click <strong>Prefer Version n</strong> under a version, or <strong>Prefer</strong> in the task bar for the one playing. With several rounds the numbers are drawn again after every pick, so a position tells nothing.</li>
+        <li>After the last round the result names the files: <em>You preferred B · master_v3.</em>, and with several rounds how often each was preferred and whether the favourite's lead is more than chance (a binomial test: 9 of 10 between two versions is <em>Unlikely to be chance (p = 0.02).</em>).</li>
+        <li><kbd>Esc</kbd>, <strong>End Test</strong>, leaving Compare, opening a file or changing the slots ends the test without revealing it.</li>
+        </ul>
         <h3 id="everything-else-in-compare">Everything else in Compare</h3>
         <ul>
         <li>The delivery card, the groups and the reports describe the slot in front, all of it.</li>
         <li>The fixes offer only Hear while Compare holds more than one file.</li>
         <li>Hold play start makes the offset nudges go back to where Play started.</li>
         <li><strong>Hear the encode in Compare</strong> (the codec check) adds Apple Music's AAC encode as a slot beside the master; its residual is what the encoder removed.</li>
-        <li>The <strong>Compare</strong> menu holds Slot 1 to 6, Auto-Align to A, Level Match, Show A Behind Other Slots, and for the slot in front Invert Polarity, Make the Reference, Move Left, Move Right and Remove.</li>
+        <li>The <strong>Compare</strong> menu holds Slot 1 to 6, Auto-Align to A, Level Match, Show A Behind Other Slots, for the slot in front Invert Polarity, Make the Reference, Move Left, Move Right and Remove, and the blind test's rounds and Start Blind Test. During a blind test it holds the versions, Prefer and End Blind Test.</li>
         </ul>
     </section>
 
@@ -2362,12 +2372,12 @@ specula report mix.wav --mode broadcast --no-curve
         </tr>
         <tr>
         <td><kbd>1</kbd> to <kbd>6</kbd></td>
-        <td>Bring a compare slot to the front</td>
+        <td>Bring a compare slot to the front; in a blind test, play a version</td>
         <td>Compare</td>
         </tr>
         <tr>
         <td><kbd>D</kbd></td>
-        <td>Listen to the residual, or the slot again</td>
+        <td>Listen to the residual, or the slot again (not in a blind test)</td>
         <td>Compare</td>
         </tr>
         </tbody>
