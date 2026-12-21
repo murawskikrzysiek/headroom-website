@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Specula Release Notes - Version History &amp; Changelog</title>
   <link rel="canonical" href="https://headroomstudio.dev/specula/releases.html">
-  <meta name="description" content="Version history for Specula, the audio analysis and EBU R128 loudness metering app for macOS.">
+  <meta name="description" content="Specula 2.1 for macOS adds guided tutorials, a blind listening test and phrase levelling. Read the changes and fixes for each version.">
   <meta property="og:title" content="Specula Release Notes">
   <meta property="og:description" content="Version history for Specula, the macOS audio analyser and EBU R128 / BS.1770-4 loudness meter.">
   <meta property="og:image" content="https://headroomstudio.dev/specula/og.png">
@@ -67,16 +67,24 @@
     <div class="app-icon"><img src="icon.png" alt="Specula"></div>
     <div>
       <div class="app-name">Specula</div>
-      <div class="app-sub">Audio analysis &amp; loudness metering for macOS</div>
+      <div class="app-sub">Spectral repair and audio analysis for macOS</div>
     </div>
   </header>
 
   <section class="release" id="v2.1">
     <div class="release-header"><span class="version">Version 2.1</span><span class="date">December 2026</span><span class="badge-new">Latest</span></div>
     <ul class="changes">
-      <li><span class="tag tag-new">New</span><span><strong>Blind test in Compare.</strong> The files get numbers in a random order and their names and readings stay hidden until you have picked the one you prefer. The test shows the reference's waveform, the same whichever version plays, to jump around and loop a passage. One round, or 5 or 10 with the numbers drawn again each time and a tally that says whether your favourite's lead is more than chance. Level match is on for the test. See <a href="guide.html#blind-test">Blind test</a> in the user guide.</span></li>
-      <li><span class="tag tag-impr">Impr</span><span><strong>Smooth slot switches.</strong> Switching Compare slots while playing crossfades over 10 ms instead of cutting, so a switch in the middle of a phrase no longer clicks.</span></li>
-      <li><span class="tag tag-fix">Fix</span><span><strong>Loops after Align.</strong> With an Align offset, a looped selection played a different passage in each slot. The loop now follows each slot's offset, so every slot repeats the same few seconds.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Explore Specula.</strong> Open Help › Explore Specula or choose All examples on the start screen. Each of the seven tasks has a guided tutorial. Six use recordings included with the app. Record checks your live input and room noise. <a href="guide.html#explore-specula">See all seven exercises</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Spectral repair.</strong> Use the Wand to select a chair squeak over an acoustic guitar, then add its harmonics. On your own recording, select a passage in Inspect or Edit and choose Repair in Spectral. <a href="repair.html#watch">Watch the repair (0:54)</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Audition a repair.</strong> Loop Original, Result or Removed with up to half a second on either side. Solo isolates your selection. Removed plays the difference between Original and Result, including the fades. Compare a short repair after Apply or undo it from the panel.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Blind test in Compare.</strong> Listen at matched loudness with the file names and readings hidden. Specula shows the same reference waveform for every take. Pick a favourite once or run 5 or 10 rounds. The choices get new numbers each round. The tally shows how often you picked each file. <a href="guide.html#blind-test">How the blind test works</a></span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Level Dialogue.</strong> Speech and Edit now raise quiet phrases by default, even within a single speech region. You can set an overall dialogue target separately. Turn both options off to reduce room tone alone.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Compare.</strong> A 10 ms crossfade smooths playback when you switch files. The waveform and slot controls stay in place even if only one file has song sections. The matrix fits the window and shows source levels.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Review a delivery.</strong> In Check a Folder, filter by Needs attention and open a file from its row. In Chapters, jump to the first chapter that fails ACX. Speech and Record show the ACX noise floor check for audiobooks. The Options menu lists fixes for each additional target. Export separates audio files from reports.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Save and Save As.</strong> Specula warns when saving would drop common metadata. If the volume has no Trash, the original stays beside the edit. The command line requires <code>--allow-metadata-loss</code> to replace a flagged file in place.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Delivery checks.</strong> Spotify Normal limits upward gain to the available peak headroom for individual tracks. Apple Podcasts checks overall episode loudness. An ACX check with missing measurements can no longer pass.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Loops after Align.</strong> A loop in Compare now follows each file’s alignment offset so every take repeats the same passage.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Command line.</strong> The helper reports the installed app version when launched through a symbolic link. With <code>--no-vad</code>, dialogue loudness and noise floor stay unavailable.</span></li>
     </ul>
   </section>
 

@@ -60,7 +60,7 @@
 <div class="container">
   <header class="home-hero">
     <h1 class="display home-hero__title">Mac apps for audio work.</h1>
-    <p class="home-hero__line">Three apps: Lyra for the monitor level, Audita for target monitoring and hearing dose, Specula for audio inspection, analysis, editing and delivery checks.</p>
+    <p class="home-hero__line">Three apps: Lyra for the monitor level, Audita for target monitoring and hearing dose, Specula for spectral repair and delivery checks.</p>
   </header>
 
   <!-- Black Friday 2026: shown by sale.js from 27 Nov to 30 Nov (Pacific). -->
@@ -127,8 +127,8 @@
   <section class="tile-app" id="specula-tile" data-app="specula" aria-labelledby="tile-specula-h">
     <div class="tile-app__head">
       <a class="tile-app__iconlink" href="specula/"><img class="tile-app__icon" src="specula/icon.png" alt=""></a>
-      <h2 id="tile-specula-h"><a href="specula/">Specula</a> <span class="app-row__ver">2.0</span></h2>
-      <p class="tile-app__line">Audio inspection, analysis and editing for macOS: loudness to ITU-R BS.1770-4 and speech-gated LUFS, spectral repair down to a squeak's overtones, compare, audiobook chapters, Audio Unit plugins, and the verdict against the platform the file is going to.</p>
+      <h2 id="tile-specula-h"><a href="specula/">Specula</a> <span class="app-row__ver">2.1</span></h2>
+      <p class="tile-app__line">Remove a squeak from a recording and check the finished file against your delivery spec. <a href="specula/#listen" style="color: var(--accent-soft)">Hear the edit</a></p>
       <p class="tile-app__actions"><a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a><a class="btn btn-learn" href="specula/">Details</a><span class="tile-app__price"><span data-sale-price="specula">$99.99</span>, macOS 14 and later</span></p>
     </div>
     <div class="tile-app__stage">
@@ -144,9 +144,9 @@
     </div>
     <ul class="tile-app__facts">
       <li>Every file judged against where it is going: Spotify, Apple Podcasts, ACX, Netflix, EBU R128 or a spec of your own, with the fix named next to each failed check.</li>
-      <li>Spectral repair on the spectrogram with a brush, a wand or a lasso. Include harmonics takes the overtones with the fundamental, and Erase leaves the voice around them as it was.</li>
-      <li>Compare up to six versions level-matched, down to the residual. Audiobook chapters judged against ACX and levelled together. Speech regions with dialogue-gated loudness.</li>
-      <li>Editing with Audio Unit plugins, recording, Check a Folder for a whole delivery with a report per file, and a command-line tool for the same checks. <strong>New in 2.0:</strong> Deliver to, Check a Folder, the Apple Music encode check.</li>
+      <li>Paint the squeak’s lowest line on the spectrogram. Include harmonics follows its overtones as the pitch changes.</li>
+      <li>Compare up to six versions at matched levels. A blind test hides the names and readings until you pick a favourite.</li>
+      <li>Check audiobook chapters for level differences or run a whole folder through the same checks, with a report per file.</li>
     </ul>
   </section>
 </div>
@@ -171,7 +171,7 @@
       </a>
       <a class="apps-summary__app" href="specula/">
         <img src="specula/icon.png" alt="">
-        <h3>Specula <span class="app-row__ver">2.0</span></h3>
+        <h3>Specula <span class="app-row__ver">2.1</span></h3>
         <p>Audio inspection, analysis and editing: loudness and true peak against the platform the file is going to, spectral repair, six-version compare, audiobook chapters, speech, Audio Unit plugins and recording.</p>
         <p class="apps-summary__meta"><span class="app-row__price" data-sale-price="specula">$99.99</span><span>macOS 14 and later</span></p>
       </a>
@@ -182,9 +182,9 @@
     <div class="latest">
       <h2 class="section-title">Latest</h2>
       <ul class="latest__list">
+        <li><a href="specula/releases.html#v2.1"><strong>Specula 2.1</strong>, December 2026. Try a guided tutorial in each of the seven tasks, compare mixes in a blind test and bring up quiet phrases in a recording.</a></li>
         <li><a href="audita/releases.html#v1.7"><strong>Audita 1.7</strong>, 1 Nov 2026. Sessions drawn as a dial in History, the session report and the menu bar window, and a PDF report for any selection.</a></li>
         <li><a href="lyra/releases.html#v1.9"><strong>Lyra 1.9</strong>, 20 Oct 2026. Second-generation Volt interfaces, an Interface picker for an Apollo and a Volt together, and ALT speakers with three Reference Levels per pair.</a></li>
-        <li><a href="specula/releases.html#v2.0"><strong>Specula 2.0</strong>, 4 Oct 2026. One window with seven tasks, Deliver to with a verdict per target, Check a Folder, and the Apple Music AAC encode check. Free for every 1.x license.</a></li>
       </ul>
     </div>  </section>
 
@@ -216,6 +216,14 @@
     <!-- Populated by activity-feed.js from appcasts + blog index; these rows
          are the fallback shown if the fetches fail (e.g. offline). -->
     <div class="feed" data-feed data-feed-apps="lyra,audita,specula" data-feed-blog="/blog/" data-feed-limit="5">
+      <a class="feed-row" href="specula/releases.html#v2.1">
+        <img class="feed-row__icon" src="specula/icon.png" alt="">
+        <div>
+          <p class="feed-row__title">Specula 2.1</p>
+          <p class="feed-row__summary">Try a guided tutorial in each of the seven tasks, compare mixes in a blind test and bring up quiet phrases in a recording.</p>
+        </div>
+        <div class="feed-row__meta"><p class="feed-row__date">Dec 2026</p></div>
+      </a>
       <a class="feed-row" href="audita/releases.html#v1.7">
         <img class="feed-row__icon" src="audita/icon.png" alt="">
         <div>

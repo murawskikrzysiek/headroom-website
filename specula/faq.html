@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Specula FAQ - Delivery Checks, Tasks, Scripting and Songs</title>
   <link rel="canonical" href="https://headroomstudio.dev/specula/faq.html">
-  <meta name="description" content="Answers about Specula 2.0: Deliver to and the verdicts, ACX, the codec check, the seven tasks, plugins, Check a Folder, the command line and Shortcuts, songs, privacy and the license.">
+  <meta name="description" content="Answers about Specula 2.1 for Mac, from guided tutorials and spectral repair to loudness checks, export and licensing.">
   <meta property="og:title" content="Specula FAQ">
   <meta property="og:description" content="Deliver to and the verdicts, ACX, the codec check, the tasks, Check a Folder, the command line, songs, privacy and the license.">
   <meta property="og:image" content="https://headroomstudio.dev/specula/og.png">
@@ -29,8 +29,8 @@
       "url": "https://headroomstudio.dev/specula/faq.html",
       "isPartOf": { "@type": "WebSite", "name": "Headroom Studio", "url": "https://headroomstudio.dev/" },
       "mainEntity": [
-          { "@type": "Question", "name": "Is Specula 2.0 a free update?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes, for every Specula license. Specula updates itself through Check for Updates… in the app menu, and 2.0 keeps the settings 1.x had." } },
+          { "@type": "Question", "name": "Is Specula 2.1 a free update?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. If you have a Specula license, choose Check for Updates… in the Specula menu." } },
           { "@type": "Question", "name": "Do I have to analyse a selection to get the verdict?",
             "acceptedAnswer": { "@type": "Answer", "text": "No. The delivery card judges the whole file as soon as it has loaded, and the reports read the same pass. ⌘Return measures a selection into a card of its own when a part of the file is what you need." } },
           { "@type": "Question", "name": "Can Specula check a whole folder?",
@@ -87,6 +87,26 @@
             <div class="faq-a"><p><strong>Hear at Spotify's level</strong> is playback only: the file plays with the platform's gain, through a true-peak limiter at its ceiling, and the file itself is not changed. <strong>Normalize to −14 LUFS</strong> commits: it opens the Edit task with the Normalize panel filled in, shifts the whole file by one gain, holds the ceiling with a two-pass true-peak limiter where the gain raises the level, and lands in the edit history. Both appear only where the target changes the level. ACX gets neither; its fix is <strong>Limit peaks to −3.1 dBTP</strong>.</p></div>
         </div>
 
+        <div class="faq-item" id="spotify-headroom">
+            <div class="faq-item__q"><h3 class="faq-q">Why does Spotify raise a quiet master by less than the gap to −14 LUFS?</h3></div>
+            <div class="faq-a"><p>Specula estimates playback of a single track at Spotify’s Normal setting, leaving 1 dB of headroom. A −20 LUFS master at −5 dBTP has room for a 4 dB lift. <a href="mastering.html">Mastering</a></p></div>
+        </div>
+
+        <div class="faq-item" id="save-metadata">
+            <div class="faq-item__q"><h3 class="faq-q">Will my BWF metadata and markers survive a save?</h3></div>
+            <div class="faq-a"><p>Save and Save As write audio without the original metadata chunks. Keep the source if you need its markers, bext or iXML. Specula warns when it finds common chunks. For automation, use <code>--out</code> for a copy. Flagged files require <code>--allow-metadata-loss</code> for an in-place edit.</p></div>
+        </div>
+
+        <div class="faq-item" id="podcast-loudness">
+            <div class="faq-item__q"><h3 class="faq-q">Does the Apple Podcasts check use only speech?</h3></div>
+            <div class="faq-a"><p>It uses the whole episode, including music, against −16 LKFS ±1 and a −1 dBTP ceiling. The <a href="podcast.html">Speech task</a> shows the dialogue reading separately.</p></div>
+        </div>
+
+        <div class="faq-item" id="acx-measurements">
+            <div class="faq-item__q"><h3 class="faq-q">Why is my ACX check incomplete?</h3></div>
+            <div class="faq-a"><p>Specula needs readings for RMS, peak and noise floor to report a pass. If the floor is missing, check the speech map for gaps with room tone. The chapter readings cover each chapter separately.</p></div>
+        </div>
+
         <div class="faq-item" id="acx-limits">
             <div class="faq-item__q"><h3 class="faq-q">Why does a true peak of exactly −3 dBTP fail ACX?</h3></div>
             <div class="faq-a"><p>ACX asks for peaks less than −3 dB and a noise floor less than −60 dB RMS, so a reading exactly on either limit fails, and Specula judges it so on the delivery card, in the chapter table, in the room check and in the reports. Limit peaks for ACX limits to −3.1 dBTP, and Level chapters starts there. Every other target's ceiling is a maximum the limit itself meets.</p></div>
@@ -94,7 +114,7 @@
 
         <div class="faq-item" id="acx-fixes">
             <div class="faq-item__q"><h3 class="faq-q">Can Specula fix my ACX noise floor, or level my chapters?</h3></div>
-            <div class="faq-a"><p>Within limits. <strong>Level dialogue</strong>, in the Speech task, drops the room tone between phrases before any makeup gain, so the floor ends up lower, and it predicts the floor before Apply. It is a gate, not a denoiser: the floor has to be close to passing already. For chapter-to-chapter consistency, <strong>Level chapters</strong> in the Chapters task levels the whole book in one move. See the <a href="audiobook.html">audiobook</a> and <a href="podcast.html">podcast</a> workflows.</p></div>
+            <div class="faq-a"><p>Within limits. <strong>Level dialogue</strong>, in the Speech task, can lower the room tone between phrases. Turn both checkboxes off to adjust only the pauses and check the predicted floor before Apply. This leaves noise under the voice in place. For chapter-to-chapter consistency, <strong>Level chapters</strong> in the Chapters task levels the whole book in one move. See the <a href="audiobook.html">audiobook</a> and <a href="podcast.html">podcast</a> workflows.</p></div>
         </div>
 
         <div class="faq-item" id="codec-check">
@@ -105,6 +125,16 @@
 
     <section class="faq-group">
         <div class="faq-group__head"><h2 class="label group-label">Tasks and editing</h2></div>
+
+        <div class="faq-item" id="explore">
+            <div class="faq-item__q"><h3 class="faq-q">Can I try Specula before opening my own audio?</h3></div>
+            <div class="faq-a"><p>Yes. Choose <strong>Help › Explore Specula</strong>. Six tasks use temporary copies of bundled recordings. Record uses your microphone for a live input check. Start with <a href="repair.html#watch">the guitar repair</a> or <a href="guide.html#explore-specula">choose another exercise</a>.</p></div>
+        </div>
+
+        <div class="faq-item" id="solo-removed">
+            <div class="faq-item__q"><h3 class="faq-q">Why do Solo and Removed sometimes sound alike?</h3></div>
+            <div class="faq-a"><p>Solo plays the selection. Removed plays Original minus Result. A deep erase can take out most of the selected sound. Reduce the depth and listen again before applying the edit. Removed changes with the depth. Solo stays the same.</p></div>
+        </div>
 
         <div class="faq-item" id="coming-from-1-4">
             <div class="faq-item__q"><h3 class="faq-q">Where did the Mode, Dialogue mode and Chapter mode go?</h3></div>
@@ -128,7 +158,7 @@
 
         <div class="faq-item" id="spectral">
             <div class="faq-item__q"><h3 class="faq-q">Can Specula remove a cough or a chair squeak from a recording?</h3></div>
-            <div class="faq-a"><p>Yes, in the Spectral task (<kbd>⌘6</kbd>): draw around the blemish on the zoomable spectrogram with the rectangle, lasso, brush or wand, then <strong>Attenuate</strong>, <strong>Erase</strong> or <strong>Repair</strong> it. <strong>Include harmonics</strong> adds a squeak's overtones to the selection, where they ring. Space, <kbd>⇧Space</kbd> and <kbd>⌥Space</kbd> audition the span, the selection alone and the result before Apply, and everything outside the selection stays bit for bit. See the <a href="repair.html">spectral repair workflow</a>.</p></div>
+            <div class="faq-a"><p><a href="repair.html#listen">Hear a squeak before and after Erase.</a> Results depend on how much the sounds overlap. In the Spectral task (<kbd>⌘6</kbd>) draw around the blemish on the zoomable spectrogram with the rectangle, lasso, brush or wand, then <strong>Attenuate</strong>, <strong>Erase</strong> or <strong>Repair</strong> it. <strong>Include harmonics</strong> adds a squeak's overtones to the selection, where they ring. Space, <kbd>⇧Space</kbd> and <kbd>⌥Space</kbd> audition the span, the selection alone and the result before Apply, and everything outside the selection stays bit for bit. See the <a href="repair.html">spectral repair workflow</a>.</p></div>
         </div>
 
         <div class="faq-item" id="save-over">
@@ -228,8 +258,8 @@
         <div class="faq-group__head"><h2 class="label group-label">License</h2></div>
 
         <div class="faq-item" id="free-update">
-            <div class="faq-item__q"><h3 class="faq-q">Is Specula 2.0 a free update?</h3></div>
-            <div class="faq-a"><p>Yes, for every Specula license. Specula updates itself through <strong>Check for Updates…</strong> in the app menu, and 2.0 keeps the settings 1.x had.</p></div>
+            <div class="faq-item__q"><h3 class="faq-q">Is Specula 2.1 a free update?</h3></div>
+            <div class="faq-a"><p>Yes. If you have a Specula license, choose <strong>Check for Updates…</strong> in the Specula menu.</p></div>
         </div>
 
         <div class="faq-item" id="license">

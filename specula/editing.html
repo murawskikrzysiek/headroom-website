@@ -32,7 +32,7 @@
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -72,8 +72,8 @@
                 A trim. A cut out of the middle. A fade. A LUFS normalize before upload. The Edit task runs jobs this size on the open file, from the keyboard or its task bar, keeps every edit in a history by name, and measures the file again after each one. Save As writes a new file; writing over the original is a setting.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#edit">Read the Edit guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#edit">Read the Edit guide</a>
             </div>
             <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tasks this workflow uses">
@@ -161,11 +161,11 @@
     <!-- Level the dialogue -->
     <section class="section section--bordered">
         <div class="section__grid">
-            <h2 class="label">Level the dialogue without raising the floor</h2>
+            <h2 class="label">Bring a quiet phrase back up</h2>
             <div style="max-width: 640px;">
-                <p class="prose-lead"><strong>Level Dialogue</strong> is the edit for spoken word. It is a downward expander keyed to the speech regions Specula detects and the Speech task corrects: it ducks the room tone <em>between</em> phrases with a fast attack and a slow release, so word onsets and tails stay clean.</p>
-                <p class="prose-lead" style="margin-top: 14px;">With <strong>Lift dialogue to a target</strong> on, it also brings the speech to a loudness target in the same pass, capping inter-sample peaks at a true-peak ceiling. The silence is gated first and the makeup gain goes on after, so the noise floor ends up lower, not higher, which is what makes it the fix for a room-tone floor sitting just over ACX's line.</p>
-                <p class="prose-lead" style="margin-top: 14px;"><strong>It is a gate, not a denoiser.</strong> It rescues a marginal floor, not a hissy recording. Its main home is the Speech task's sidebar, where the Level dialogue panel predicts the dialogue loudness and the floor before Apply; the Edit task's Loudness menu opens the same edit. See the <a href="podcast.html">podcast</a> and <a href="audiobook.html">audiobook</a> workflows for where it fits.</p>
+                <p class="prose-lead">A speaker turns away from the mic for a sentence. <strong>Level Dialogue</strong> follows the voice inside each speech region. <strong>Balance quiet phrases</strong> raises softer passages by up to 12 dB. It starts on and works even when the detector marks the entire take as one region.</p>
+                <p class="prose-lead" style="margin-top: 14px;">Use <strong>Set overall dialogue level</strong> to bring the recording to a dialogue target after balancing. Both options share a true-peak ceiling. Turn both off to duck room tone between phrases alone. Noise under the voice stays in the recording.</p>
+                <p class="prose-lead" style="margin-top: 14px;">Find Level Dialogue in the Edit task’s Loudness menu or the Speech sidebar. In Speech you can adjust the regions and see the predicted dialogue loudness and noise floor before Apply. See the <a href="podcast.html">podcast</a> and <a href="audiobook.html">audiobook</a> workflows.</p>
             </div>
         </div>
     </section>
@@ -235,7 +235,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead">The Edit task is for the jobs that do not earn a DAW session, most of them one key. It runs them on the open file, lists every edit in its history, and writes a new file on Save As, or over the original once that is allowed.</p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#edit" class="btn btn-primary">Read the Edit guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>

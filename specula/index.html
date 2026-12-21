@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Specula - Audio Analysis and Delivery Checks for macOS</title>
+    <title>Specula for Mac | Spectral repair and audio delivery checks</title>
     <link rel="canonical" href="https://headroomstudio.dev/specula/">
-    <meta name="description" content="Audio analysis and repair for macOS, judged against where the file is going: Spotify, Apple Podcasts, ACX, Netflix, EBU R128 or your own spec, with the verdict in a sentence and the fix that changes it. Seven tasks: inspect, edit, compare six versions down to the residual, audiobook chapters against ACX, speech regions, spectral repair, recording. Check a whole folder at once.">
+    <meta name="description" content="Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
     <meta property="og:title" content="Specula">
-    <meta property="og:description" content="Audio analysis and repair for macOS, judged against where the file is going, with the verdict in a sentence and the fix that changes it. Seven tasks, from inspecting a master to repairing it in the spectrogram.">
+    <meta property="og:description" content="Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
     <meta property="og:image" content="https://headroomstudio.dev/specula/og.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Specula">
-    <meta name="twitter:description" content="Audio analysis and repair for macOS: 22 delivery targets with verdicts in words, six-version compare, audiobook chapters against ACX, spectral repair, recording.">
+    <meta name="twitter:description" content="Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
     <meta name="twitter:image" content="https://headroomstudio.dev/specula/og.png">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/headroom-mark.svg" type="image/svg+xml">
@@ -21,6 +21,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="../headroom.css?v=b596d917">
 
+    <link rel="stylesheet" href="repair-demo.css?v=737664c2">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -28,8 +29,8 @@
         "name": "Specula",
         "operatingSystem": "macOS 14.0 or later",
         "applicationCategory": "MultimediaApplication",
-        "description": "Audio analysis and repair for macOS, judged against where the file is going: 22 delivery targets in five categories, verdicts and fixes in words, six-version compare with residuals, audiobook chapters against ACX, speech regions, spectral repair, recording and folder checks.",
-        "softwareVersion": "2.0",
+        "description": "Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.",
+        "softwareVersion": "2.1",
         "url": "https://headroomstudio.dev/specula/",
         "image": "https://headroomstudio.dev/specula/og.png",
         "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
@@ -65,17 +66,19 @@
             <p class="eyebrow">Version 2.1</p>
             <h1 class="display">Specula</h1>
             <p class="app-hero__desc">
-                Audio analysis and repair for macOS. Specula judges a file against where it is going: Spotify, Apple Podcasts, ACX, Netflix, EBU R128 or a spec of your own, with the verdict in a sentence and the fix that would change it. Seven tasks cover the rest of the work: inspect the file, edit it, compare up to six versions down to the residual, check audiobook chapters, correct speech regions, repair in the spectrogram with a squeak's overtones included, and record.
+                Repair a sound inside a recording on your Mac. Select a squeak in the spectrogram, listen to what the edit removes and check the finished file against your delivery spec.
             </p>
             <div class="app-hero__cta">
                 <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                 <a class="btn btn-outline" data-sale-buy href="https://licenses.headroomstudio.dev/buy/specula">Buy <span data-sale-price="specula">$99.99</span></a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, free update for every 1.x license, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, free update for existing licenses, macOS 14 and later</p>
             <!-- Black Friday 2026: shown by sale.js from 27 Nov to 30 Nov (Pacific). -->
             <p class="app-hero__meta sale-note" data-sale-show hidden>Black Friday: 30% off until midnight Pacific time on 30 November, $69.99 with code HEADROOMBF26, applied by the Buy button. Lowest price in the 30 days before this reduction: $99.99.</p>
             <div class="app-hero__doclinks">
-                <a href="guide.html" class="primary">User guide</a>
+                <a href="#listen" class="primary">Hear a repair</a>
+                <a href="#watch">Watch the repair (0:54)</a>
+                <a href="guide.html">User guide</a>
                 <a href="faq.html">FAQ</a>
                 <a href="releases.html">Release notes</a>
             </div>
@@ -86,6 +89,62 @@
 
 <div class="container">
 
+    <section class="repair" id="listen" data-repair data-view="before" aria-labelledby="repair-title">
+        <div class="repair__panel">
+            <h2 id="repair-title">Hear the edit on acoustic guitar</h2>
+            <p>A chair squeaks about a second into this guitar take. Switch between <strong>Before</strong> and <strong>After</strong> as it loops. The white outlines show what the Wand selected, including the overtones.</p>
+            <p>Choose <strong>Removed</strong> to hear what the edit took out. Listen for the attack of the strings.</p>
+            <div data-controls hidden>
+                <div class="repair__bar" role="group" aria-label="Audio version">
+                    <button type="button" data-view="before" data-take="repair-before.wav" aria-pressed="true">Before</button>
+                    <button type="button" data-view="after" data-take="repair-after.wav" aria-pressed="false">After</button>
+                    <button type="button" data-view="removed" data-take="repair-removed.wav" aria-pressed="false">Removed</button>
+                </div>
+                <div class="repair__time" role="group" aria-label="Playback">
+                    <button type="button" data-play aria-label="Play">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                            <path class="repair__play" d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/>
+                            <path class="repair__pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+                        </svg>
+                    </button>
+                    <span data-time aria-hidden="true">0.00 s</span>
+                    <input type="range" min="0" max="3" value="0" step="0.01" data-seek aria-label="Playback position">
+                    <label><input type="checkbox" checked data-loop>Loop</label>
+                </div>
+            </div>
+            <p role="status"></p>
+        </div>
+        <div class="repair__frame" role="img" aria-label="Detail from Specula. The chair squeak appears as short bursts near 3.4 and 5.8 kHz above the guitar notes. Before shows the selection, After shows the edit, and Removed shows the difference.">
+            <img src="repair-before.webp" width="1520" height="880" alt="" fetchpriority="high">
+            <img src="repair-after.webp" width="1520" height="880" alt="">
+            <img src="repair-removed.webp" width="1520" height="880" alt="">
+            <span class="repair__head" hidden></span>
+        </div>
+        <div class="repair__links">
+            WAV files <a href="repair-before.wav" download>Before</a><a href="repair-after.wav" download>After</a><a href="repair-removed.wav" download>Removed</a>
+        </div>
+    </section>
+
+
+    <section class="repair-film" id="watch" aria-labelledby="film-title">
+        <div class="repair-film__heading">
+            <h2 id="film-title">Watch the repair in Specula</h2>
+            <a href="guide.html#try-a-repair">Follow the steps in the guide</a>
+        </div>
+        <div class="repair-film__screen">
+            <video width="1920" height="1080" controls playsinline preload="none" poster="wand-repair.webp" aria-labelledby="film-title">
+                <source src="wand-repair.mp4" type="video/mp4">
+                <track kind="captions" src="wand-repair.vtt" srclang="en" label="English">
+                <a href="wand-repair.mp4">Watch the spectral repair (MP4, 54 seconds)</a>
+            </video>
+            <button type="button" class="repair-film__play" hidden aria-label="Play the spectral repair video, 54 seconds">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                Watch <span>0:54</span>
+            </button>
+        </div>
+        <p>Try it on the same recording in <strong>Help › Explore Specula › Try a spectral repair</strong>. Choose <strong>Guided tutorial</strong> and follow the highlights, or use <strong>Show me</strong> to select all nine spots.</p>
+    </section>
+
     <!-- Hero shot -->
     <section class="shots shots--tight">
         <!-- The workflows, in the app's own captures: one frame, pinned, and a
@@ -95,9 +154,7 @@
           <div class="scrolly__stage">
             <figure class="walk">
               <div class="walk__frame" data-walk data-state="inspect">
-                <img data-key="inspect" src="specula-inspect.webp" alt="Specula's window in the Inspect task on a song: the Spotify delivery card with its verdict and fixes in the sidebar, the waveform, the loudness view with Spotify's target as a dashed line, and the spectrogram." decoding="async" fetchpriority="high">
-                <img data-key="repair-before" src="specula-harmonics-before.webp" alt="The squeak under the interview selected on its lowest line, with its overtones outlined above it by Include harmonics, before Apply." loading="lazy">
-                <img data-key="repair-after" src="specula-harmonics-after.webp" alt="The same view after Erase, with the squeak and all its overtones gone and the voice around them unchanged." loading="lazy">
+                <img data-key="inspect" src="specula-inspect.webp" alt="Specula's window in the Inspect task on a song: the Spotify delivery card with its verdict and fixes in the sidebar, the waveform, the loudness view with Spotify's target as a dashed line, and the spectrogram." decoding="async">
                 <img data-key="chapters-before" src="specula-chapters-task.webp" alt="The Chapters task on an audiobook: the chapter map over the chapter table with its ACX, Consistency and Details columns, one chapter failing in red, and the ACX summary and Level chapters in the sidebar." loading="lazy">
                 <img data-key="chapters-after" src="specula-chapters-leveled.webp" alt="The same audiobook after Level chapters, with every chapter's ACX cells green." loading="lazy">
                 <img data-key="compare-before" src="specula-compare-task.webp" alt="The Compare task with four versions of a song: the metrics matrix with each slot's readings and its difference from A, the waveform under it, and the slot in front's offset, level match and trim in the sidebar." loading="lazy">
@@ -111,13 +168,11 @@
           </div>
           <div class="scrolly__steps">
             <div class="step" data-state="inspect" data-cap="<strong>Inspect, delivering to Spotify.</strong> The whole file's verdict and fixes in the sidebar, the loudness with the target's line, the spectrogram."><h3>The delivery check</h3><p>Open a file and name where it is going. The delivery card says what that platform will do to it, in a sentence, with the integrated loudness and true peak under it and the fix that would change the verdict as a button.</p></div>
-            <div class="step" data-state="repair-before" data-cap="<strong>Spectral, before.</strong> The squeak's lowest line selected, its overtones outlined above it by Include harmonics."><h3>A squeak under the interview</h3><p>In the Spectral task a brush stroke along the squeak's lowest line selects it. Include harmonics outlines its overtones from 2× up in parallel, so the whole sound is one selection.</p></div>
-            <div class="step" data-state="repair-after" data-cap="<strong>Spectral, after Erase.</strong> The squeak and its overtones gone, the voice around them unchanged."><h3>After Erase</h3><p>Erase takes the selection out and leaves the voice around it as it was. The spectrogram shows the gap where the squeak was and nothing else different.</p></div>
             <div class="step" data-state="chapters-before" data-cap="<strong>Chapters, before.</strong> The chapter map over the table, one chapter failing ACX in red."><h3>An audiobook, chapter by chapter</h3><p>The Chapters task reads the chapter marks and judges each chapter against ACX: RMS, peak, noise floor and consistency across the set. One chapter fails, and the table says which cell.</p></div>
             <div class="step" data-state="chapters-after" data-cap="<strong>Chapters, after Level chapters.</strong> Every chapter's ACX cells green."><h3>Level chapters</h3><p>Level chapters brings every chapter into the ACX window and into line with the others. The same table, every cell green, before the files go out.</p></div>
             <div class="step" data-state="compare-before" data-cap="<strong>Compare, four versions.</strong> The metrics matrix with each slot's difference from A, the waveform under it."><h3>Four versions of a song</h3><p>Compare holds up to six versions, level-matched and aligned to the sample. The matrix shows each slot's readings and its difference from A, and one key switches which one plays.</p></div>
             <div class="step" data-state="compare-after" data-cap="<strong>Compare, the residual.</strong> Slot B minus A playing, with the residual's own peak and RMS."><h3>Down to the residual</h3><p>Play the residual and you hear only what differs between two versions, with the residual's own peak and RMS in the sidebar. If the two are identical, the residual is silent.</p></div>
-            <div class="step" data-state="speech" data-cap="<strong>Speech.</strong> Detected and corrected speech regions over the waveform, Level dialogue's prediction in the sidebar."><h3>Speech regions</h3><p>The Speech task finds where people talk, lets you correct the regions, and measures dialogue on its own. Level dialogue predicts the result before it applies.</p></div>
+            <div class="step" data-state="speech" data-cap="<strong>Speech.</strong> Detected and corrected speech regions over the waveform, Level dialogue's prediction in the sidebar."><h3>Speech regions</h3><p>The Speech task finds where people talk, lets you correct the regions, and measures dialogue on its own. Level Dialogue brings quiet phrases closer to the rest of the take.</p></div>
             <div class="step" data-state="folder" data-cap="<strong>Check a Folder.</strong> One row per file with its verdict, integrated loudness, true peak, LRA and Speech %."><h3>A folder at a time</h3><p>Check a Folder runs the delivery check over every file in a folder and writes one row per file, with a report per file and a CSV of the rows.</p></div>
             <div class="step" data-state="songs" data-cap="<strong>Songs.</strong> Key and tempo, the section band shaded by loudness under the bars ruler, the Stems view."><h3>A song's sections and stems</h3><p>On macOS 27 the music analysis reads a song's key, tempo and sections, and splits it into vocal, drums, bass and other. Each section's loudness sits under the ruler in bars, and the vocal is measured against the bed.</p></div>
           </div>
@@ -207,9 +262,9 @@
                 <p class="display" style="font-size: 1.45rem; font-weight: 650; color: var(--text); letter-spacing: -0.02em; line-height: 1.3;">
                     Every file is judged against where it is going, in a sentence, with the fix that would change it.
                 </p>
-                <p class="prose-lead" style="margin-top: 22px;">Monitors won't flag what delivery QC will: integrated loudness half a dB over Spotify's target, a dialogue mix four LU under Netflix's speech-gated level, one channel with its polarity flipped that nobody caught on headphones. Those numbers are already in the file.</p>
-                <p class="prose-lead" style="margin-top: 14px;"><strong>Deliver to</strong> names where the file is going, Music streaming, Podcast, Audiobook, Film and TV or Broadcast, and the targets checked there, one of them primary. The delivery card under it gives the primary target's verdict as a sentence, such as "Spotify turns this down by 5.0 dB." or "Apple Podcasts plays this as recorded, 8.7 dB under its −16 LKFS reference.", with the reading in the target's own terms: integrated loudness, dialogue loudness, or ACX's RMS and noise floor. The card judges the whole file as soon as it has loaded.</p>
-                <p class="prose-lead" style="margin-top: 14px;"><strong>Fixes in words.</strong> The primary target's fixes are buttons that say what they do, such as Limit peaks to −1.0 dBTP, Normalize to −14 LUFS and Hear at Spotify's level, offered only where they change something. Every other checked target keeps its fixes in a Fix menu.</p>
+                <p class="prose-lead" style="margin-top: 22px;">A track at −20 LUFS with a true peak of −5 dBTP is 6 dB below Spotify’s Normal reference. The <a href="mastering.html">playback estimate</a> is only +4 dB, leaving 1 dB of headroom.</p>
+                <p class="prose-lead" style="margin-top: 14px;"><strong>Deliver to</strong> sets the main target and the other checks shown below it. The measurement depends on the destination. Apple Podcasts uses loudness over the whole episode, Netflix uses dialogue loudness and ACX checks RMS, peaks and the noise floor.</p>
+                <p class="prose-lead" style="margin-top: 14px;"><strong>Fixes in words.</strong> The primary target's fixes are buttons that say what they do, such as Limit peaks to −1.0 dBTP, Normalize to −14 LUFS and Hear at Spotify's level, offered only where they change something. Every other checked target keeps its fixes in an Options menu.</p>
                 <p class="prose-lead" style="margin-top: 14px;"><strong>Two checks for streaming.</strong> Under Music streaming the card also says whether a stereo master folds to mono, such as "Mono-compatible. Correlation +0.62 over the file.", and what Apple Music's AAC encode does to it: the true peak and the samples over full scale after the encode, with Limit peaks set to leave room for it.</p>
                 <p class="prose-lead" style="margin-top: 14px;"><strong>ACX in its own words.</strong> A volume between −23 and −18 dB RMS, peaks less than −3 dB and a noise floor less than −60 dB RMS: a reading exactly on a limit fails, as ACX states it, and Limit peaks for ACX aims at −3.1 dBTP.</p>
 
@@ -233,7 +288,7 @@
                                 <p class="vcard__target">Spotify</p>
                                 <p class="vcard__ref">-14 LUFS · ≤ -1 dBTP</p>
                             </div>
-                            <p class="vcard__verdict tone--warning">Spotify turns this down by 5.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling.</p>
+                            <p class="vcard__verdict tone--warning">Spotify turns this down by 5.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling. Spotify recommends peaks below −2 dBTP for loud masters.</p>
                             <div class="vcard__readings">
                                 <p class="vcard__reading"><span class="vcard__rlabel">Integrated</span><span class="vcard__rvalue tone--warning">-8.7</span><span class="vcard__runit">LUFS</span></p>
                                 <p class="vcard__reading"><span class="vcard__rlabel">True peak</span><span class="vcard__rvalue tone--warning">0.4</span><span class="vcard__runit">dBTP</span></p>
@@ -241,9 +296,9 @@
                             <div class="vcard__fixes"><span class="vcard__fix">Limit peaks to -1.0 dBTP</span><span class="vcard__fix">Normalize to -14 LUFS</span><span class="vcard__fix">Hear at Spotify&#x27;s level</span></div>
                             <p class="vcard__also-label">Also checked</p>
                             <ul class="vcard__also">
-                                <li title="Apple Music turns this down by 7.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling."><span class="vcard__also-name">Apple Music</span><span class="vcard__also-short tone--warning">-7.3 dB</span><span class="vcard__also-fix">Fix</span></li>
-                                <li title="YouTube turns this down by 5.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling."><span class="vcard__also-name">YouTube</span><span class="vcard__also-short tone--warning">-5.3 dB</span><span class="vcard__also-fix">Fix</span></li>
-                                <li title="Tidal turns this down by 5.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling."><span class="vcard__also-name">Tidal</span><span class="vcard__also-short tone--warning">-5.3 dB</span><span class="vcard__also-fix">Fix</span></li>
+                                <li title="Apple Music turns this down by 7.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling."><span class="vcard__also-name">Apple Music</span><span class="vcard__also-short tone--warning">-7.3 dB</span><span class="vcard__also-fix">Options</span></li>
+                                <li title="YouTube turns this down by 5.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling."><span class="vcard__also-name">YouTube</span><span class="vcard__also-short tone--warning">-5.3 dB</span><span class="vcard__also-fix">Options</span></li>
+                                <li title="Tidal turns this down by 5.3 dB. True peak 0.4 dBTP is over its -1 dBTP ceiling."><span class="vcard__also-name">Tidal</span><span class="vcard__also-short tone--warning">-5.3 dB</span><span class="vcard__also-fix">Options</span></li>
                             </ul>
                         </div>
                         <!-- /verdict-demo:card -->
@@ -270,9 +325,9 @@
             <h2 class="label">Seven tasks</h2>
             <div style="max-width: 640px;">
                 <p class="display" style="font-size: 1.45rem; font-weight: 650; color: var(--text); letter-spacing: -0.02em; line-height: 1.3;">
-                    One task at a time, each with its own tools, its own views and its own part of the sidebar.
+                    Try each task in Explore Specula.
                 </p>
-                <p class="prose-lead" style="margin-top: 22px;">The task switcher sits in the top bar, ⌘1 to ⌘7 reach the tasks, and Esc, with nothing left to clear, returns to Inspect. The file, its zoom and its scroll stay as they were from task to task.</p>
+                <p class="prose-lead" style="margin-top: 22px;">Choose <strong>All examples</strong> on the start screen. Follow the highlighted controls or explore on your own. Compare two guitar mixes in a blind test or find the quiet chapter in a reading. Six exercises use recordings that come with Specula. The seventh checks your live input and room noise. <a href="guide.html#explore-specula">See all seven examples</a></p>
             </div>
         </div>
 
@@ -314,7 +369,7 @@
             <div class="section__grid">
                 <div><h3 class="taskblock__name">Compare</h3><p class="taskblock__key"><kbd>⌘3</kbd></p></div>
                 <div style="max-width: 640px;">
-                    <p class="prose-lead">Up to six versions of a mix or a master sit in a matrix of their readings, each with its difference from A. Level match, sample-accurate Align, and the residual: everything that differs between A and a slot, playable with D and measured on its own. A file at another sample rate switches in without a pause, and Apple Music's encode of the master can take a slot of its own.</p>
+                    <p class="prose-lead">Align up to six versions, match their levels and compare the readings against A. Listen to the difference with <kbd>D</kbd>. New in 2.1, a <strong>blind test</strong> hides the names and meters until you pick a favourite.</p>
                     <p class="taskblock__links"><a href="compare.html">Reference compare</a></p>
                 </div>
             </div>
@@ -342,7 +397,7 @@
             <div class="section__grid">
                 <div><h3 class="taskblock__name">Speech</h3><p class="taskblock__key"><kbd>⌘5</kbd></p></div>
                 <div style="max-width: 640px;">
-                    <p class="prose-lead">Silero's speech regions, corrected by hand: add, split, mark in and out, delete. The dialogue loudness and the speech percentage follow the corrected regions. Level dialogue predicts the dialogue loudness and the noise floor before it is applied, and judges the floor against ACX.</p>
+                    <p class="prose-lead">Silero's speech regions, corrected by hand: add, split, mark in and out, delete. The dialogue loudness and the speech percentage follow the corrected regions. Level Dialogue raises softer phrases within each region, ducks the gaps and predicts the result before Apply.</p>
                     <p class="taskblock__links"><a href="podcast.html">Podcast</a></p>
                 </div>
             </div>
@@ -356,7 +411,7 @@
             <div class="section__grid">
                 <div><h3 class="taskblock__name">Spectral</h3><p class="taskblock__key"><kbd>⌘6</kbd></p></div>
                 <div style="max-width: 640px;">
-                    <p class="prose-lead">The spectrogram at full resolution, with a rectangle, lasso, brush or wand to select a cough, a squeak or a hum. <strong>Include harmonics</strong> adds the selection's tone at 2×, 3× and up, where it rings, so one stroke on a squeak's lowest line takes its overtones too, following the squeak as it glides. Attenuate it, erase it to the noise floor around it, or repair it from the audio either side; Solo plays the selection and Hear Result plays the edit before Apply. Audio beyond the selection and its feather stays bit for bit.</p>
+                    <p class="prose-lead">The spectrogram at full resolution, with a rectangle, lasso, brush or wand to select a cough, a squeak or a hum. <strong>Include harmonics</strong> adds the selection's tone at 2×, 3× and up, where it rings, so one stroke on a squeak's lowest line takes its overtones too, following the squeak as it glides. Attenuate it, erase it to the noise floor around it, or repair it from the audio either side; Solo isolates the selection. Compare Original and Result or listen to Removed before Apply. Audio beyond the selection and its feather stays bit for bit.</p>
                     <p class="taskblock__links"><a href="repair.html">Spectral repair</a></p>
                 </div>
             </div>
@@ -512,7 +567,7 @@
             </a>
             <a class="tile" href="podcast.html">
                 <div class="tile__glyph">◉</div><h4>Podcast</h4>
-                <p>Dialogue-gated loudness on speech regions you can correct, and Level dialogue's prediction.</p><p class="tile__tasks">Speech, Inspect</p>
+                <p>Check the whole episode for Apple Podcasts and measure the voice separately.</p><p class="tile__tasks">Speech, Inspect</p>
             </a>
             <a class="tile" href="audiobook.html">
                 <div class="tile__glyph">▤</div><h4>Audiobook / ACX</h4>
@@ -528,7 +583,7 @@
             </a>
             <a class="tile" href="repair.html">
                 <div class="tile__glyph">〰</div><h4>Spectral repair</h4>
-                <p>Rectangle, lasso, brush or wand around the blemish, a squeak's overtones included, then attenuate, erase or repair just that.</p><p class="tile__tasks">Spectral</p>
+                <p>Hear a squeak before and after Erase, and inspect its harmonics.</p><p class="tile__tasks">Spectral</p>
             </a>
             <a class="tile" href="songs.html">
                 <div class="tile__glyph">♪</div><h4>Songs</h4>
@@ -634,8 +689,8 @@
             <h2 class="label">FAQ</h2>
             <div>
                 <details class="faq-acc">
-                    <summary>Is Specula 2.0 a free update?</summary>
-                    <div class="faq-acc__a"><p>Yes, for every Specula license. Specula updates itself through <strong>Check for Updates…</strong> in the app menu, and 2.0 keeps the settings 1.x had.</p></div>
+                    <summary>Is Specula 2.1 a free update?</summary>
+                    <div class="faq-acc__a"><p>Yes. If you have a Specula license, choose <strong>Check for Updates…</strong> in the Specula menu.</p></div>
                 </details>
                 <details class="faq-acc">
                     <summary>Where did the Mode, Dialogue mode and Chapter mode go?</summary>
@@ -691,9 +746,10 @@
 <script src="../lightbox.js?v=90e23791"></script>
 <script src="../instruments.js?v=980bf1ff"></script>
 <script src="meter-demo.js?v=c11956fd"></script>
-<script src="verdict-demo-data.js?v=35373354"></script>
-<script src="verdict-demo.js?v=1520982f"></script>
+<script src="verdict-demo-data.js?v=85179e2d"></script>
+<script src="verdict-demo.js?v=a56904ad"></script>
 <script src="task-strip.js?v=dd3cf5a9"></script>
 <script src="../sale.js?v=acf18750"></script>
+<script src="repair-demo.js?v=15e8b49c"></script>
 </body>
 </html>

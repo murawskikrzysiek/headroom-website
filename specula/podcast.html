@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Specula for Podcast Production: dialogue-gated loudness QC on macOS</title>
+    <title>Specula for Mac | Podcast loudness and speech editing</title>
     <link rel="canonical" href="https://headroomstudio.dev/specula/podcast.html">
-    <meta name="description" content="Hit Apple Podcasts and Spotify targets on macOS: dialogue loudness from a neural speech detector you can correct by hand, the noise floor over the pauses, and the fix by name.">
+    <meta name="description" content="Check whole-episode loudness for Apple Podcasts. Measure dialogue separately, correct speech regions and hear how room tone changes between phrases.">
     <meta property="og:title" content="Specula for Podcast Production">
-    <meta property="og:description" content="Measure the talking, not the music bed. Dialogue loudness against Apple Podcasts and Spotify, with neural speech detection corrected by hand in the Speech task.">
+    <meta property="og:description" content="Check whole-episode loudness for Apple Podcasts. Measure dialogue separately, correct speech regions and hear how room tone changes between phrases.">
     <meta property="og:image" content="https://headroomstudio.dev/specula/og.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Specula for Podcast Production">
-    <meta name="twitter:description" content="Dialogue-gated podcast loudness QC on macOS: dialogue loudness, the noise floor over the pauses, and neural speech detection corrected by hand.">
+    <meta name="twitter:description" content="Check whole-episode loudness for Apple Podcasts. Measure dialogue separately, correct speech regions and hear how room tone changes between phrases.">
     <meta name="twitter:image" content="https://headroomstudio.dev/specula/og.png">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/headroom-mark.svg" type="image/svg+xml">
@@ -26,13 +26,13 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Specula for Podcast Production",
-        "description": "Dialogue-gated podcast loudness QC on macOS: dialogue loudness against Apple Podcasts and Spotify, the noise floor over the pauses, neural speech detection corrected by hand, and Level dialogue with its prediction.",
+        "description": "Check whole-episode loudness for Apple Podcasts. Measure dialogue separately, correct speech regions and hear how room tone changes between phrases.",
         "url": "https://headroomstudio.dev/specula/podcast.html",
         "isPartOf": { "@type": "WebSite", "name": "Headroom Studio", "url": "https://headroomstudio.dev/" },
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -67,13 +67,13 @@
         </div>
         <div>
             <p class="eyebrow">Workflow: Podcast</p>
-            <h1 class="display">Measure the talking, not the music bed.</h1>
+            <h1 class="display">How loud is the voice?</h1>
             <p class="app-hero__desc">
-                Podcast platforms judge dialogue loudness, not the whole file's. When an episode opens, Specula finds the speech with a neural speech detector, measures the loudness over those blocks and the noise floor over the rest, and judges the episode against Apple Podcasts and Spotify under Deliver to Podcast. Where the detector is wrong, the Speech task corrects the regions by hand, and every reading follows.
+                Specula checks the whole episode against Apple Podcasts’ loudness recommendation and measures the voice separately. The Speech task shows where the detector heard talking and lets you correct the boundaries.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#speech">Read the Speech guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#speech">Read the Speech guide</a>
             </div>
             <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tasks this workflow uses">
@@ -91,21 +91,21 @@
     <!-- Hero shot -->
     <section class="shots shots--tight">
         <figure class="shot">
-            <picture><source srcset="specula-speech-task.webp" type="image/webp"><img src="specula-speech-task.png" width="3200" height="2000" alt="Specula's Speech task on a podcast episode: detected and corrected speech regions on the waveform, the region tools in the task bar, and Level dialogue with its prediction in the sidebar." loading="lazy" decoding="async"></picture>
-            <figcaption><strong>The Speech task.</strong> Detected and corrected speech regions on the waveform, the region tools in the task bar, and Level dialogue with its prediction in the sidebar.</figcaption>
+            <picture><source srcset="specula-speech-lane.webp" type="image/webp"><img src="specula-speech-lane.png" width="2660" height="1008" alt="Speech regions on a spoken-word waveform in the Speech task, the corrected set saved beside the file." loading="lazy" decoding="async"></picture>
+            <figcaption><strong>Speech regions.</strong> Silero marks them when the file opens, offline; corrected regions are saved beside the file and come back with it.</figcaption>
         </figure>
     </section>
 
     <!-- The problem -->
     <section class="section section--bordered">
         <div class="section__grid">
-            <h2 class="label">Why whole-file LUFS is the wrong number</h2>
+            <h2 class="label">Two readings</h2>
             <div style="max-width: 640px;">
                 <p class="display" style="font-size: 1.45rem; font-weight: 650; color: var(--text); letter-spacing: -0.02em; line-height: 1.3;">
-                    Loudness over the whole episode mixes the voice with the bed, the stingers and the pauses, so podcast platforms judge dialogue loudness.
+                    The episode can meet its loudness target while the presenter sounds quiet.
                 </p>
-                <p class="prose-lead" style="margin-top: 22px;"><strong>An integrated reading over the entire episode averages the talking with everything that is not talking.</strong> A loud cold-open bed, a sponsor stinger and a long quiet pause land in the same average, so the file can read on target while the voice sits a couple of LU off. Specula measures the loudness <em>only</em> over the speech blocks, so the number checked against Apple Podcasts or Spotify is the dialogue's.</p>
-                <p class="prose-lead" style="margin-top: 14px;">The same separation matters at the quiet end. The room tone between phrases is invisible on a whole-file meter and inaudible on headphones, but the <strong>noise floor</strong> is measured over every block that is not speech, so a noisy capture shows up as a number before it ships.</p>
+                <p class="prose-lead" style="margin-top: 22px;">A loud intro or a sponsor sting can raise integrated loudness. The dialogue reading uses only blocks marked as speech. Background music under the voice still counts in those blocks.</p>
+                <p class="prose-lead" style="margin-top: 14px;">Specula estimates the <strong>noise floor</strong> from blocks outside the speech regions. Check those passages for music or effects before treating the number as room tone.</p>
 
                 <figure class="diagram" style="margin-top: 22px;">
                     <svg class="diagram__wide diagram__wide--s" viewBox="0 0 600 196" role="img" aria-label="One episode timeline with music, speech, and pauses: whole-file LUFS averages everything, while the dialogue-gated number is metered only on the speech blocks.">
@@ -128,7 +128,7 @@
                         <path class="dg-flow dg-flow--accent" d="M440 70v43m-5 -6 5 6 5-6"/>
                         <rect class="dg-box" x="60" y="120" width="220" height="58" rx="9"/>
                         <text class="dg-p" x="74" y="142">whole-file LUFS</text>
-                        <text class="dg-s" x="74" y="160">the bed drags the average</text>
+                        <text class="dg-s" x="74" y="160">includes music and speech</text>
                         <rect class="dg-box dg-box--accent" x="330" y="120" width="220" height="58" rx="9"/>
                         <text class="dg-t" x="344" y="143">dialogue-gated LKFS</text>
                         <text class="dg-s dg-s--a" x="344" y="161">metered on speech only</text>
@@ -145,7 +145,7 @@
                         <path class="dg-flow" d="M170 80H18V213h9m-6 -5 6 5-6 5"/>
                         <rect class="dg-box" x="36" y="104" width="268" height="54" rx="9"/>
                         <text class="dg-p" x="50" y="126">whole-file LUFS</text>
-                        <text class="dg-s" x="50" y="144">the bed drags the average</text>
+                        <text class="dg-s" x="50" y="144">includes music and speech</text>
                         <rect class="dg-box dg-box--accent" x="36" y="186" width="268" height="54" rx="9"/>
                         <text class="dg-t" x="50" y="209">dialogue-gated LKFS</text>
                         <text class="dg-s dg-s--a" x="50" y="227">metered on speech only</text>
@@ -154,12 +154,12 @@
                         <rect class="dg-box" x="140" y="258" width="10" height="10" rx="2"/>
                         <text class="dg-s" x="156" y="267">music &#183; pause</text>
                     </svg>
-                    <figcaption><strong>What the gate keeps.</strong> Whole-file LUFS averages the bed and the pauses in with the voice; the dialogue-gated number meters only the blocks marked as speech, and that is the figure the platforms judge.</figcaption>
+                    <figcaption><strong>One episode, two readings.</strong> Integrated loudness covers the programme. Dialogue loudness follows the marked speech regions.</figcaption>
                 </figure>
 
                 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px;">
-                    <div class="std-row"><span class="std-row__tag">Apple Podcasts</span><span class="std-row__desc">−16 LKFS dialogue-gated, true peak at or below −1 dBTP. Turns a loud episode down and plays a quiet one as recorded.</span></div>
-                    <div class="std-row"><span class="std-row__tag">Spotify (Podcast)</span><span class="std-row__desc">−14 LKFS dialogue-gated, true peak at or below −1 dBTP. Turns an episode up or down to its reference.</span></div>
+                    <div class="std-row"><span class="std-row__tag">Apple Podcasts</span><span class="std-row__desc"><a href="https://podcasters.apple.com/support/893-audio-requirements">Apple recommends</a> −16 LKFS ±1 over the whole episode and true peak at or below −1 dBTP before encoding.</span></div>
+                    <div class="std-row"><span class="std-row__tag">Spotify (Podcast)</span><span class="std-row__desc">Specula’s dialogue preset uses −14 LKFS over the speech regions and a −1 dBTP ceiling.</span></div>
                     <div class="std-row"><span class="std-row__tag">ACX</span><span class="std-row__desc">Between −23 and −18 dB RMS, peaks less than −3 dB and a noise floor less than −60 dB RMS, for audiobooks: it leads under Audiobook and can be checked under Podcast. See the <a href="audiobook.html">audiobook workflow</a>.</span></div>
                 </div>
             </div>
@@ -177,7 +177,7 @@
                 <div class="feature-row"><div class="feature-row__k">1. Deliver to Podcast</div><div class="feature-row__v">Open the episode. <strong>Deliver to Podcast</strong> judges it against Apple Podcasts and Spotify (Podcast), with one of them primary. A file that is mostly speech under another category gets a note under Deliver to, "This file is mostly speech.", with a switch to Podcast; the category changes only when the switch is pressed.</div></div>
                 <div class="feature-row"><div class="feature-row__k">2. Speech, found on load</div><div class="feature-row__v">The <strong>Silero neural speech detector</strong> runs when the file opens, on a 16 kHz mono copy, and classifies every 100 ms block as speech or not. The Speech group in the sidebar reads the <strong>Dialogue</strong> loudness in LKFS, <strong>Speech %</strong> and the <strong>Noise Floor</strong> over the whole file, and the loudness graph's Dialogue overlay shows where the speech is.</div></div>
                 <div class="feature-row"><div class="feature-row__k">3. Correct it in the Speech task</div><div class="feature-row__v">The <strong>Speech</strong> task (<kbd>⌘5</kbd>) puts the regions on the waveform: green as detected, amber where corrected, blue where added by hand. Drag a region to move it or its edges to resize it; <strong>Add</strong> (<kbd>A</kbd>), <strong>In</strong> and <strong>Out</strong> (<kbd>I</kbd> and <kbd>O</kbd>), <strong>Split</strong> at the playhead (<kbd>S</kbd>) and <strong>Delete</strong> (<kbd>⌫</kbd>) do the rest, with 50 steps of undo. The corrections are saved beside the file and come back when it reopens at the same length, Save As carries them to the new file, and <strong>Reset to Detected</strong> (<kbd>⌘R</kbd>) discards them and detects again.</div></div>
-                <div class="feature-row"><div class="feature-row__k">4. Read the verdict</div><div class="feature-row__v">A correction measures the file again, so the dialogue loudness, Speech % and noise floor, the verdicts, the fixes and the reports follow it. The card says what each platform does: "Apple Podcasts plays this as recorded, 8.7 dB under its −16 LKFS reference.", and "Spotify (Podcast) turns this up by 10.7 dB." With the <strong>TP threshold</strong> at −1 dBTP, every breach is marked on the waveform: an intro sting, a clipped laugh, a hot plosive.</div></div>
+                <div class="feature-row"><div class="feature-row__k">4. Read the verdict</div><div class="feature-row__v">Apple Podcasts uses integrated loudness. Correcting a speech boundary changes the dialogue reading, Speech % and estimated noise floor. The whole-episode reading stays the same until the audio changes.</div></div>
                 <div class="feature-row"><div class="feature-row__k">5. Export the receipt</div><div class="feature-row__v">File › Export… (<kbd>⌘E</kbd>) writes the PDF, HTML and JSON reports into one folder, and they say whether speech was detected or came from corrected regions; <kbd>⇧⌘E</kbd> and <kbd>⌥⌘E</kbd> open the sheet with the JSON or the PDF ticked. A season goes through File › Check a Folder… in one run.</div></div>
             </div>
         </div>
@@ -200,8 +200,9 @@
         <div class="section__grid">
             <h2 class="label">Then fix the level</h2>
             <div style="max-width: 640px;">
-                <p class="prose-lead"><strong>Level dialogue</strong>, in the Speech task's sidebar and in the Edit task's Loudness menu, works off the same speech regions as the measurement. It ducks the room tone between phrases by the amount set and can lift the dialogue to a target in the same pass, so an episode comes up in level while the pauses stay quiet. Before Apply it shows the dialogue loudness and the noise floor now and predicted after leveling, with the floor against ACX's limit; after Apply, the file's own readings. It buys a few dB on a borderline floor; hiss from the room or the preamp needs fixing at the source. It is offered once detection has finished, on files with 10 % speech or more.</p>
-                <p class="prose-lead" style="margin-top: 14px;">For a straight level move, the card's <strong>Normalize dialogue to −14 LKFS</strong> shifts the whole episode by the gain that lands its dialogue loudness on Spotify's reference. It is offered where the target changes the level: Apple Podcasts plays a quiet episode as recorded, so it offers no level fix. <strong>Limit peaks to −1.0 dBTP</strong> caps the peaks and leaves the loudness. Each is an edit in the Edit task's History, and Save or Save As writes the file. <a href="editing.html">Editing</a></p>
+                <p class="prose-lead">Open <strong>Explore Specula › Speech</strong> and play the narration from 12 to 20 seconds. The voice fades, then comes back loud. Leave <strong>Balance quiet phrases</strong> on, click Apply and play those seconds again. Press <kbd>⌘Z</kbd> to compare.</p>
+                <p class="prose-lead" style="margin-top: 14px;">On your episode, check the speech regions first. Level Dialogue raises quiet phrases inside them and ducks room tone between them. The Speech sidebar predicts the loudness and floor before peak limiting, then shows the measured result. The optional overall dialogue target adjusts the whole recording after balancing.</p>
+                <p class="prose-lead" style="margin-top: 14px;">For a straight level change, open Normalize from the delivery card. The Apple Podcasts target works on the whole programme. The Spotify (Podcast) preset uses dialogue loudness. Both change the audio across the entire episode. <a href="editing.html">Editing</a></p>
                 <p class="prose-lead" style="margin-top: 14px;"><strong>Before the take.</strong> The Record task's room check reads the room's floor over the last five seconds, measured the way the file's noise floor will be, against ACX's limit. <a href="recording.html">Recording</a></p>
             </div>
         </div>
@@ -213,20 +214,12 @@
             <h2 class="label">In practice</h2>
             <div class="shots shots--tight" style="padding-bottom: 0;">
                 <figure class="shot">
-                    <picture><source srcset="specula-speech-lane.webp" type="image/webp"><img src="specula-speech-lane.png" width="2660" height="1008" alt="Speech regions on a spoken-word waveform in the Speech task, the corrected set saved beside the file." loading="lazy" decoding="async"></picture>
-                    <figcaption><strong>Speech regions.</strong> Silero marks them when the file opens, offline; corrected regions are saved beside the file and come back with it.</figcaption>
-                </figure>
-                <figure class="shot">
-                    <picture><source srcset="specula-part-speech.webp" type="image/webp"><img src="specula-part-speech.png" width="496" height="480" alt="The Level dialogue panel in the Speech task's sidebar: the room tone duck, the lift to a target, and the dialogue loudness and noise floor now and predicted." loading="lazy" decoding="async"></picture>
+                    <picture><source srcset="specula-part-speech.webp" type="image/webp"><img src="specula-part-speech.png" width="496" height="556" alt="The Level Dialogue panel with Balance quiet phrases on and predicted dialogue loudness and noise floor." loading="lazy" decoding="async"></picture>
                     <figcaption><strong>Level dialogue.</strong> The dialogue loudness and the noise floor now and predicted, before Apply.</figcaption>
                 </figure>
                 <figure class="shot shot--narrow">
                     <picture><source srcset="specula-speech-group.webp" type="image/webp"><img src="specula-speech-group.png" width="476" height="200" alt="The sidebar's Speech group: dialogue loudness in LKFS, Speech % and the noise floor in dB RMS." loading="lazy" decoding="async"></picture>
                     <figcaption><strong>The Speech group.</strong> Dialogue loudness, Speech % and the noise floor, the floor measured over the pauses.</figcaption>
-                </figure>
-                <figure class="shot shot--narrow">
-                    <picture><source srcset="specula-card-podcast.webp" type="image/webp"><img src="specula-card-podcast.png" width="476" height="364" alt="The delivery card under Podcast: Apple Podcasts plays the episode as recorded, and Spotify (Podcast) turns it up." loading="lazy" decoding="async"></picture>
-                    <figcaption><strong>The Podcast card.</strong> Apple Podcasts plays a quiet episode as recorded; Spotify turns it up.</figcaption>
                 </figure>
             </div>
         </div>
@@ -237,9 +230,9 @@
         <div class="section__grid">
             <h2 class="label">Ship the episode on target</h2>
             <div style="max-width: 640px;">
-                <p class="prose-lead">The episode's number is the dialogue's: measured over the speech as corrected, judged against Apple's and Spotify's specs, and fixed in the same window. <strong>Level dialogue</strong> for the floor, <strong>Normalize dialogue</strong> for the target, <strong>Limit peaks</strong> for the peaks.</p>
+                <p class="prose-lead">After leveling the voice, check integrated loudness and true peak again on the final mix. Save As writes a new file.</p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#speech" class="btn btn-primary">Read the Speech guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>
