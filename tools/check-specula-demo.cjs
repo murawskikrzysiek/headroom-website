@@ -37,6 +37,20 @@ for (const [page, name] of [['compare', 'compare-mixes'], ['podcast', 'level-spe
     assert.ok(read(page + '.html').includes('src="film.js'));
 }
 
+const cleanup = read('repair.html').match(/<section class="cleanup".*?<\/section>/s)[0];
+for (const [id, name] of [['de-noise', 'reduce-noise'], ['de-hum', 'remove-hum'],
+    ['de-clip', 'rebuild-peaks'], ['de-click', 'remove-clicks']]) {
+    assert.ok(cleanup.includes('data-film="' + id + '"') && cleanup.includes('id="' + id + '"'));
+    for (const ext of ['mp4', 'webp', 'vtt']) {
+        assert.ok(cleanup.includes('"' + name + '.' + ext + '"'));
+        const bytes = fs.readFileSync(path.join(__dirname, '../specula', name + '.' + ext));
+        if (ext === 'mp4') assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
+        if (ext === 'vtt') assert.ok(bytes.toString().startsWith('WEBVTT'));
+    }
+}
+assert.equal(cleanup.match(/preload="none"/g).length, 4);
+assert.ok(read('repair.html').includes('src="cleanup-films.js'));
+
 const markup = demo(index);
 assert.equal(markup, demo(read('repair.html')), 'both demos use the same assets and controls');
 assert.match(markup, /class="repair__time"[^>]*>\s*<button [^>]*data-play aria-label="Play"/);

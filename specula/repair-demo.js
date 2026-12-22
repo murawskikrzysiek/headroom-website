@@ -193,6 +193,8 @@
         film?.pause();
         pause();
     }
+    // The clean-up films further down the page stop the loop too.
+    document.addEventListener('play', event => { if (event.target !== film) pause(); }, true);
     document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); });
     window.addEventListener('pagehide', pauseAll);
 })();
