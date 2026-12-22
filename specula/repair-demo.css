@@ -130,7 +130,7 @@
 .repair-film :focus-visible { outline: 2px solid white; outline-offset: 4px; }
 .repair-film video:focus-visible { outline-offset: -4px; }
 
-/* The four clean-up films, one shown at a time. */
+/* Several films, one shown at a time (film.js). */
 .cleanup { scroll-margin-top: 85px; padding: 32px 0; border-top: 1px solid var(--border); }
 .cleanup > h2 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.02em; }
 .cleanup > p { color: var(--text-2); font-size: 0.94rem; margin-top: 10px; max-width: 76ch; }
@@ -139,4 +139,5 @@
 .cleanup .repair__bar button:last-child { flex: 1; }
 .cleanup .repair__bar :focus-visible { outline: 2px solid white; outline-offset: 4px; }
 .cleanup .repair-film { padding: 22px 0 0; }
+.cleanup .repair-film + p { margin-top: 14px; }
 .cleanup .repair-film h3 { font-size: 1.15rem; line-height: 1.25; letter-spacing: -0.01em; }

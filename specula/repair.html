@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spectral audio repair in Specula for Mac | Before and after</title>
+    <title>Audio repair in Specula for Mac | De-noise, de-hum, de-clip, de-click</title>
     <link rel="canonical" href="https://headroomstudio.dev/specula/repair.html">
-    <meta name="description" content="Hear Erase on a chair squeak over acoustic guitar. Switch between the original recording and the edit, or listen to the difference while viewing the spectrogram in Specula.">
-    <meta property="og:title" content="Specula for Spectral Repair">
-    <meta property="og:description" content="Hear Erase on a chair squeak over acoustic guitar. Switch between the original recording and the edit, or listen to the difference while viewing the spectrogram in Specula.">
+    <meta name="description" content="Lower steady noise, take out mains hum, rebuild clipped peaks and remove clicks in Specula for Mac. Watch each repair, then hear a chair squeak taken out of an acoustic guitar.">
+    <meta property="og:title" content="Specula for Audio Repair">
+    <meta property="og:description" content="Lower steady noise, take out mains hum, rebuild clipped peaks and remove clicks in Specula for Mac. Watch each repair, then hear a chair squeak taken out of an acoustic guitar.">
     <meta property="og:image" content="https://headroomstudio.dev/specula/og.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Specula for Spectral Repair">
-    <meta name="twitter:description" content="Hear Erase on a chair squeak over acoustic guitar. Switch between the original recording and the edit, or listen to the difference while viewing the spectrogram in Specula.">
+    <meta name="twitter:title" content="Specula for Audio Repair">
+    <meta name="twitter:description" content="Lower steady noise, take out mains hum, rebuild clipped peaks and remove clicks in Specula for Mac. Watch each repair, then hear a chair squeak taken out of an acoustic guitar.">
     <meta name="twitter:image" content="https://headroomstudio.dev/specula/og.png">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/headroom-mark.svg" type="image/svg+xml">
@@ -21,13 +21,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="../headroom.css?v=b596d917">
 
-    <link rel="stylesheet" href="repair-demo.css?v=bdbb4fcf">
+    <link rel="stylesheet" href="repair-demo.css?v=333c589f">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Specula for Spectral Repair",
-        "description": "Hear Erase on a chair squeak over acoustic guitar. Switch between the original recording and the edit, or listen to the difference while viewing the spectrogram in Specula.",
+        "name": "Specula for Audio Repair",
+        "description": "Lower steady noise, take out mains hum, rebuild clipped peaks and remove clicks in Specula for Mac. Watch each repair, then hear a chair squeak taken out of an acoustic guitar.",
         "url": "https://headroomstudio.dev/specula/repair.html",
         "isPartOf": { "@type": "WebSite", "name": "Headroom Studio", "url": "https://headroomstudio.dev/" },
         "about": {
@@ -67,20 +67,19 @@
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">
         </div>
         <div>
-            <p class="eyebrow">Workflow: Spectral repair</p>
-            <h1 class="display">Spectral repair in Specula</h1>
+            <p class="eyebrow">Workflow: Audio repair</p>
+            <h1 class="display">Audio repair in Specula</h1>
             <p class="app-hero__desc">
-                Select a squeak with the Wand and include its overtones. Listen to the notes beneath it before you apply the edit.
+                Take noise, hum, clipping and clicks out of a recording, or select one sound on the spectrogram and edit only that. Listen to the result before you apply it.
             </p>
             <div class="app-hero__cta">
                 <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                 <a class="btn btn-learn" href="guide.html#spectral">Read the Spectral guide</a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, macOS 14 and later</p>
             <div class="app-hero__doclinks">
-                <a href="#listen" class="primary">Hear the edit</a>
-                <a href="#watch">Watch the repair (0:54)</a>
-                <a href="#clean-up">De-noise, de-hum, de-clip, de-click</a>
+                <a href="#clean-up" class="primary">Watch the four repairs</a>
+                <a href="#listen">Hear a squeak removed</a>
             </div>
             <nav class="taskstrip taskstrip--page" aria-label="Tasks this workflow uses">
                 <span class="taskstrip__label">Task</span>
@@ -93,6 +92,91 @@
 
 <div class="container">
 
+    <!-- Clean-up films -->
+    <section class="cleanup" id="clean-up" data-films aria-labelledby="cleanup-title">
+        <h2 id="cleanup-title">Clean up a whole recording</h2>
+        <p>Four functions in the Spectral sidebar work on the whole file or on a selected time span. Each film plays the fault, what Specula takes out or adds, and the result, then compares it with the original.</p>
+        <div class="repair__bar" role="group" aria-label="Clean-up film" hidden>
+            <button type="button" data-film="de-noise" aria-pressed="true">De-noise</button>
+            <button type="button" data-film="de-hum" aria-pressed="false">De-hum</button>
+            <button type="button" data-film="de-clip" aria-pressed="false">De-clip</button>
+            <button type="button" data-film="de-click" aria-pressed="false">De-click</button>
+        </div>
+        <div class="repair-film" id="de-noise">
+            <div class="repair-film__heading">
+                <h3 id="de-noise-title">De-noise: a fan behind a voice</h3>
+                <a href="guide.html#de-noise">De-noise in the guide</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="reduce-noise.webp" aria-labelledby="de-noise-title">
+                    <source src="reduce-noise.mp4" type="video/mp4">
+                    <track kind="captions" src="reduce-noise.vtt" srclang="en" label="English">
+                    <a href="reduce-noise.mp4">Watch the De-noise film (MP4, 60 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the De-noise video, 60 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>1:00</span>
+                </button>
+            </div>
+            <p>Select a second or two of the fan alone and press <strong>Learn</strong>. De-noise lowers it by up to 12 dB in the whole recording. Try it in <strong>Help › Explore Specula › Lower a fan behind a voice</strong>.</p>
+        </div>
+        <div class="repair-film" id="de-hum">
+            <div class="repair-film__heading">
+                <h3 id="de-hum-title">De-hum: mains hum on a guitar</h3>
+                <a href="guide.html#de-hum">De-hum in the guide</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="remove-hum.webp" aria-labelledby="de-hum-title">
+                    <source src="remove-hum.mp4" type="video/mp4">
+                    <track kind="captions" src="remove-hum.vtt" srclang="en" label="English">
+                    <a href="remove-hum.mp4">Watch the De-hum film (MP4, 52 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the De-hum video, 52 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:52</span>
+                </button>
+            </div>
+            <p><strong>Find Hum</strong> measures the frequency and outlines the harmonics it will take out. Try it in <strong>Help › Explore Specula › Take mains hum off a guitar</strong>.</p>
+        </div>
+        <div class="repair-film" id="de-clip">
+            <div class="repair-film__heading">
+                <h3 id="de-clip-title">De-clip: clipped peaks in a reading</h3>
+                <a href="guide.html#de-clip">De-clip in the guide</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="rebuild-peaks.webp" aria-labelledby="de-clip-title">
+                    <source src="rebuild-peaks.mp4" type="video/mp4">
+                    <track kind="captions" src="rebuild-peaks.vtt" srclang="en" label="English">
+                    <a href="rebuild-peaks.mp4">Watch the De-clip film (MP4, 57 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the De-clip video, 57 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:57</span>
+                </button>
+            </div>
+            <p><strong>Find Clipping</strong> finds peaks that were cut flat. Apply writes new samples there and changes no others. Try it in <strong>Help › Explore Specula › Rebuild clipped peaks</strong>.</p>
+        </div>
+        <div class="repair-film" id="de-click">
+            <div class="repair-film__heading">
+                <h3 id="de-click-title">De-click: clicks over a reading</h3>
+                <a href="guide.html#de-click">De-click in the guide</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="remove-clicks.webp" aria-labelledby="de-click-title">
+                    <source src="remove-clicks.mp4" type="video/mp4">
+                    <track kind="captions" src="remove-clicks.vtt" srclang="en" label="English">
+                    <a href="remove-clicks.mp4">Watch the De-click film (MP4, 57 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the De-click video, 57 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:57</span>
+                </button>
+            </div>
+            <p><strong>Find Clicks</strong> marks each click in the waveform. Apply writes new audio in its place. Try it in <strong>Help › Explore Specula › Remove clicks from a reading</strong>.</p>
+        </div>
+    </section>
+
+    <!-- One sound by hand -->
     <section class="repair" id="listen" data-repair data-view="before" aria-labelledby="repair-title">
         <div class="repair__panel">
             <h2 id="repair-title">Hear the edit on acoustic guitar</h2>
@@ -132,7 +216,7 @@
 
     <section class="repair-film" id="watch" aria-labelledby="film-title">
         <div class="repair-film__heading">
-            <h2 id="film-title">Watch the repair in Specula</h2>
+            <h2 id="film-title">Select the squeak with the Wand</h2>
             <a href="guide.html#try-a-repair">Follow the steps in the guide</a>
         </div>
         <div class="repair-film__screen">
@@ -147,86 +231,6 @@
             </button>
         </div>
         <p>Try it on the same recording in <strong>Help › Explore Specula › Try a spectral repair</strong>. Choose <strong>Guided tutorial</strong> and follow the highlights, or use <strong>Show me</strong> to select all nine spots.</p>
-    </section>
-
-    <!-- Clean-up films -->
-    <section class="cleanup" id="clean-up" data-cleanup aria-labelledby="cleanup-title">
-        <h2 id="cleanup-title">Clean up a whole recording</h2>
-        <p>Four functions in the Spectral sidebar work on the whole file or on a selected time span. Each film plays the fault, what Specula takes out or adds, and the result, then compares it with the original.</p>
-        <div class="repair__bar" role="group" aria-label="Clean-up film" hidden>
-            <button type="button" data-film="de-noise" aria-pressed="true">De-noise</button>
-            <button type="button" data-film="de-hum" aria-pressed="false">De-hum</button>
-            <button type="button" data-film="de-clip" aria-pressed="false">De-clip</button>
-            <button type="button" data-film="de-click" aria-pressed="false">De-click</button>
-        </div>
-        <div class="repair-film" id="de-noise">
-            <div class="repair-film__heading">
-                <h3 id="de-noise-title">De-noise: a fan behind a voice</h3>
-            </div>
-            <div class="repair-film__screen">
-                <video width="1920" height="1080" controls playsinline preload="none" poster="reduce-noise.webp" aria-labelledby="de-noise-title">
-                    <source src="reduce-noise.mp4" type="video/mp4">
-                    <track kind="captions" src="reduce-noise.vtt" srclang="en" label="English">
-                    <a href="reduce-noise.mp4">Watch the De-noise film (MP4, 60 seconds)</a>
-                </video>
-                <button type="button" class="repair-film__play" hidden aria-label="Play the De-noise video, 60 seconds">
-                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
-                    Watch <span>1:00</span>
-                </button>
-            </div>
-            <p>Select a second or two of the fan alone and press <strong>Learn</strong>. De-noise lowers it by up to 12 dB in the whole recording. Try it in <strong>Help › Explore Specula › Lower a fan behind a voice</strong>.</p>
-        </div>
-        <div class="repair-film" id="de-hum">
-            <div class="repair-film__heading">
-                <h3 id="de-hum-title">De-hum: mains hum on a guitar</h3>
-            </div>
-            <div class="repair-film__screen">
-                <video width="1920" height="1080" controls playsinline preload="none" poster="remove-hum.webp" aria-labelledby="de-hum-title">
-                    <source src="remove-hum.mp4" type="video/mp4">
-                    <track kind="captions" src="remove-hum.vtt" srclang="en" label="English">
-                    <a href="remove-hum.mp4">Watch the De-hum film (MP4, 52 seconds)</a>
-                </video>
-                <button type="button" class="repair-film__play" hidden aria-label="Play the De-hum video, 52 seconds">
-                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
-                    Watch <span>0:52</span>
-                </button>
-            </div>
-            <p><strong>Find Hum</strong> measures the frequency and outlines the harmonics it will take out. Try it in <strong>Help › Explore Specula › Take mains hum off a guitar</strong>.</p>
-        </div>
-        <div class="repair-film" id="de-clip">
-            <div class="repair-film__heading">
-                <h3 id="de-clip-title">De-clip: clipped peaks in a reading</h3>
-            </div>
-            <div class="repair-film__screen">
-                <video width="1920" height="1080" controls playsinline preload="none" poster="rebuild-peaks.webp" aria-labelledby="de-clip-title">
-                    <source src="rebuild-peaks.mp4" type="video/mp4">
-                    <track kind="captions" src="rebuild-peaks.vtt" srclang="en" label="English">
-                    <a href="rebuild-peaks.mp4">Watch the De-clip film (MP4, 57 seconds)</a>
-                </video>
-                <button type="button" class="repair-film__play" hidden aria-label="Play the De-clip video, 57 seconds">
-                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
-                    Watch <span>0:57</span>
-                </button>
-            </div>
-            <p><strong>Find Clipping</strong> finds peaks that were cut flat. Apply writes new samples there and changes no others. Try it in <strong>Help › Explore Specula › Rebuild clipped peaks</strong>.</p>
-        </div>
-        <div class="repair-film" id="de-click">
-            <div class="repair-film__heading">
-                <h3 id="de-click-title">De-click: clicks over a reading</h3>
-            </div>
-            <div class="repair-film__screen">
-                <video width="1920" height="1080" controls playsinline preload="none" poster="remove-clicks.webp" aria-labelledby="de-click-title">
-                    <source src="remove-clicks.mp4" type="video/mp4">
-                    <track kind="captions" src="remove-clicks.vtt" srclang="en" label="English">
-                    <a href="remove-clicks.mp4">Watch the De-click film (MP4, 57 seconds)</a>
-                </video>
-                <button type="button" class="repair-film__play" hidden aria-label="Play the De-click video, 57 seconds">
-                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
-                    Watch <span>0:57</span>
-                </button>
-            </div>
-            <p><strong>Find Clicks</strong> marks each click in the waveform. Apply writes new audio in its place. Try it in <strong>Help › Explore Specula › Remove clicks from a reading</strong>.</p>
-        </div>
     </section>
 
     <!-- Include harmonics -->
@@ -281,9 +285,9 @@
             <h2 class="label">The price</h2>
             <div style="max-width: 640px;">
                 <p class="display" style="font-size: 1.45rem; font-weight: 650; color: var(--text); letter-spacing: -0.02em; line-height: 1.3;">
-                    Spectral editing for $99.99, one time.
+                    Audio repair for $99.99, one time.
                 </p>
-                <p class="prose-lead" style="margin-top: 22px;">The same licence covers the loudness checks and reports. The seven-day trial includes every Spectral tool.</p>
+                <p class="prose-lead" style="margin-top: 22px;">The same licence covers the loudness checks and reports. The 14-day trial includes every repair tool.</p>
             </div>
         </div>
     </section>
@@ -292,7 +296,7 @@
     <section class="section section--bordered">
         <div class="section__grid">
             <div>
-                <h2 class="label">How it works</h2>
+                <h2 class="label">Repair by hand</h2>
                 <p style="font-size: 0.78rem; color: var(--text-3); margin-top: 12px; line-height: 1.55;">Select the blemish, pick an operation, audition before Apply. All of it on a zoomable, full-resolution spectrogram.</p>
             </div>
             <div>
@@ -362,7 +366,7 @@
 
 <script src="before-after.js?v=34016580"></script>
 <script src="../lightbox.js?v=90e23791"></script>
-<script src="repair-demo.js?v=5b25f207"></script>
-<script src="cleanup-films.js?v=40e65453"></script>
+<script src="repair-demo.js?v=a2f4bfb5"></script>
+<script src="film.js?v=cc7b7c90"></script>
 </body>
 </html>

@@ -44,29 +44,6 @@
         button.addEventListener('click', () => choose(index));
     });
     draw(0);
-    // Keep the native player usable with JavaScript off or Web Audio unavailable.
-    const film = document.querySelector('.repair-film video');
-    if (film) {
-        const watch = document.querySelector('.repair-film__play');
-        function showControls() {
-            watch.hidden = true;
-            film.controls = true;
-        }
-        film.addEventListener('play', () => {
-            showControls();
-            pause();
-        });
-        film.addEventListener('error', showControls);
-        if (!film.error && film.canPlayType('video/mp4')) {
-            film.controls = false;
-            watch.hidden = false;
-            watch.addEventListener('click', () => {
-                showControls();
-                film.focus({preventScroll: true});
-                film.play().catch(showControls);
-            });
-        }
-    }
     if (!Context) {
         status.textContent = 'Open the WAV files below to listen in your browser.';
         return;
@@ -129,7 +106,7 @@
     play.addEventListener('click', async () => {
         if (voices.length) return stop(position());
         if (loading) return;
-        film?.pause();
+        pauseFilms();
         const request = ++intent;
         const controller = loading = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
@@ -190,11 +167,14 @@
         stop(voices.length ? position() : offset);
     }
     function pauseAll() {
-        film?.pause();
+        pauseFilms();
         pause();
     }
-    // The clean-up films further down the page stop the loop too.
-    document.addEventListener('play', event => { if (event.target !== film) pause(); }, true);
+    function pauseFilms() {
+        document.querySelectorAll('video').forEach(film => film.pause());
+    }
+    // Starting a film stops the loop.
+    document.addEventListener('play', pause, true);
     document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); });
     window.addEventListener('pagehide', pauseAll);
 })();

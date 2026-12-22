@@ -13,43 +13,32 @@ for (const name of ['index', 'audiobook', 'automation', 'compare', 'compliance',
 }
 
 const demo = html => html.match(/<section class="repair".*?<\/section>/s)[0];
-const movie = html => html.match(/<section class="repair-film".*?<\/section>/s)[0];
-const filmHTML = movie(index);
-assert.equal(filmHTML, movie(read('repair.html')), 'both pages use the same video');
-assert.match(filmHTML, /controls playsinline preload="none"/);
-for (const asset of ['wand-repair.mp4', 'wand-repair.webp', 'wand-repair.vtt']) {
-    assert.ok(filmHTML.includes('"' + asset + '"'));
-    const bytes = fs.readFileSync(path.join(__dirname, '../specula', asset));
-    assert.ok(bytes.length > 100);
-    if (asset.endsWith('.mp4')) assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
-    if (asset.endsWith('.vtt')) assert.ok(bytes.toString().startsWith('WEBVTT'));
-}
-
-for (const [page, name] of [['compare', 'compare-mixes'], ['podcast', 'level-speech']]) {
-    const html = movie(read(page + '.html'));
-    assert.match(html, /controls playsinline preload="none"/);
-    for (const ext of ['mp4', 'webp', 'vtt']) {
-        assert.ok(html.includes('"' + name + '.' + ext + '"'));
-        const bytes = fs.readFileSync(path.join(__dirname, '../specula', name + '.' + ext));
-        if (ext === 'mp4') assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
-        if (ext === 'vtt') assert.ok(bytes.toString().startsWith('WEBVTT'));
-    }
-    assert.ok(read(page + '.html').includes('src="film.js'));
-}
-
-const cleanup = read('repair.html').match(/<section class="cleanup".*?<\/section>/s)[0];
-for (const [id, name] of [['de-noise', 'reduce-noise'], ['de-hum', 'remove-hum'],
-    ['de-clip', 'rebuild-peaks'], ['de-click', 'remove-clicks']]) {
-    assert.ok(cleanup.includes('data-film="' + id + '"') && cleanup.includes('id="' + id + '"'));
-    for (const ext of ['mp4', 'webp', 'vtt']) {
-        assert.ok(cleanup.includes('"' + name + '.' + ext + '"'));
-        const bytes = fs.readFileSync(path.join(__dirname, '../specula', name + '.' + ext));
-        if (ext === 'mp4') assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
-        if (ext === 'vtt') assert.ok(bytes.toString().startsWith('WEBVTT'));
+const films = {
+    index: ['reduce-noise', 'compare-mixes', 'level-speech'],
+    repair: ['reduce-noise', 'remove-hum', 'rebuild-peaks', 'remove-clicks', 'wand-repair'],
+    compare: ['compare-mixes'],
+    podcast: ['level-speech']
+};
+for (const [page, names] of Object.entries(films)) {
+    const html = read(page + '.html');
+    const videos = html.match(/<video.*?<\/video>/gs);
+    assert.deepEqual(videos.map(v => v.match(/src="([^"]+)\.mp4"/)[1]), names, page + ' films');
+    assert.ok(html.includes('src="film.js'), page + ' film.js');
+    assert.equal(html.match(/class="repair-film__play"/g).length, names.length);
+    videos.forEach((video, i) => {
+        assert.match(video, /controls playsinline preload="none"/);
+        for (const ext of ['mp4', 'webp', 'vtt']) {
+            assert.ok(video.includes('"' + names[i] + '.' + ext + '"'));
+            const bytes = fs.readFileSync(path.join(__dirname, '../specula', names[i] + '.' + ext));
+            assert.ok(bytes.length > 100);
+            if (ext === 'mp4') assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
+            if (ext === 'vtt') assert.ok(bytes.toString().startsWith('WEBVTT'));
+        }
+    });
+    for (const [, id] of html.matchAll(/data-film="([^"]+)"/g)) {
+        assert.ok(html.includes('<div class="repair-film" id="' + id + '">'), page + ' ' + id);
     }
 }
-assert.equal(cleanup.match(/preload="none"/g).length, 4);
-assert.ok(read('repair.html').includes('src="cleanup-films.js'));
 
 const markup = demo(index);
 assert.equal(markup, demo(read('repair.html')), 'both demos use the same assets and controls');
@@ -96,15 +85,7 @@ function fixture() {
     const choices = takes.map(([, view, take]) => ({...element(), dataset: {view, take}}));
     const find = key => nodes[key] ??= element();
     const root = find('[data-repair]');
-    const film = find('.repair-film video');
-    const watch = find('.repair-film__play');
-    const listeners = {};
-    Object.assign(film, {
-        paused: true, canPlayType: () => 'probably', focus() {},
-        addEventListener(event, fn) { listeners[event] = fn; },
-        pause() { this.paused = true; },
-        async play() { this.paused = false; listeners.play(); }
-    });
+    const film = {paused: true, pause() { this.paused = true; }};
     root.querySelector = find;
     root.querySelectorAll = () => choices;
     const seek = find('[data-seek]');
@@ -134,12 +115,12 @@ function fixture() {
     };
     const window = {...element(), matchMedia: () => ({}), AudioContext: function() { return context; }};
     const sandbox = {
-        window, document: {...element(), querySelector: find}, AbortController, setTimeout, clearTimeout,
+        window, document: {...element(), querySelector: find, querySelectorAll: () => [film]}, AbortController, setTimeout, clearTimeout,
         requestAnimationFrame(fn) { frame = fn; }, cancelAnimationFrame() { frame = null; },
         async fetch(url) { fetched.push(url); return {ok: true, arrayBuffer() {}}; }
     };
     vm.runInNewContext(read('repair-demo.js'), sandbox);
-    return {film, watch, choices, root, seek, loop, context, fetched, sources, window, sandbox,
+    return {film, startFilm() { film.paused = false; sandbox.document.play({target: film}); }, choices, root, seek, loop, context, fetched, sources, window, sandbox,
         frame: () => frame(), head: find('.repair__head'), play: find('[data-play]'), status: find('[role=status]')};
 }
 
@@ -183,14 +164,14 @@ function fixture() {
 
     const media = fixture();
     await media.play.click();
-    media.watch.click();
+    media.startFilm();
     assert.ok(media.sources.every(s => s.stopped), 'starting film stops the loop');
-    assert.ok(media.film.controls && !media.film.paused && media.watch.hidden);
+    assert.ok(!media.film.paused);
     await media.play.click();
     assert.ok(media.film.paused, 'starting the loop pauses the film');
     const loading = fixture();
     const waiting = loading.play.click();
-    loading.watch.click();
+    loading.startFilm();
     await waiting;
     assert.equal(loading.sources.length, 0, 'film cancels pending audio');
 

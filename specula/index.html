@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Specula for Mac | Spectral repair and audio delivery checks</title>
+    <title>Specula for Mac | Audio repair and delivery checks</title>
     <link rel="canonical" href="https://headroomstudio.dev/specula/">
-    <meta name="description" content="Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
+    <meta name="description" content="Repair noise, hum, clipping and clicks in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
     <meta property="og:title" content="Specula">
-    <meta property="og:description" content="Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
+    <meta property="og:description" content="Repair noise, hum, clipping and clicks in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
     <meta property="og:image" content="https://headroomstudio.dev/specula/og.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Specula">
-    <meta name="twitter:description" content="Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
+    <meta name="twitter:description" content="Repair noise, hum, clipping and clicks in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.">
     <meta name="twitter:image" content="https://headroomstudio.dev/specula/og.png">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/headroom-mark.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="../headroom.css?v=b596d917">
 
-    <link rel="stylesheet" href="repair-demo.css?v=bdbb4fcf">
+    <link rel="stylesheet" href="repair-demo.css?v=333c589f">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -29,7 +29,7 @@
         "name": "Specula",
         "operatingSystem": "macOS 14.0 or later",
         "applicationCategory": "MultimediaApplication",
-        "description": "Hear a spectral repair in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.",
+        "description": "Repair noise, hum, clipping and clicks in Specula for Mac. Compare mixes at matched loudness and check levels against Spotify, Apple Podcasts, ACX or a custom target.",
         "softwareVersion": "2.1",
         "url": "https://headroomstudio.dev/specula/",
         "image": "https://headroomstudio.dev/specula/og.png",
@@ -66,18 +66,18 @@
             <p class="eyebrow">Version 2.1</p>
             <h1 class="display">Specula</h1>
             <p class="app-hero__desc">
-                Repair a sound inside a recording on your Mac. Select a squeak in the spectrogram, listen to what the edit removes and check the finished file against your delivery spec.
+                Repair a recording on your Mac, compare mixes at matched loudness and check the finished file against your delivery spec. Listen to what an edit removes before you apply it.
             </p>
             <div class="app-hero__cta">
                 <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                 <a class="btn btn-outline" data-sale-buy href="https://licenses.headroomstudio.dev/buy/specula">Buy <span data-sale-price="specula">$99.99</span></a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, free update for existing licenses, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, free update for existing licenses, macOS 14 and later</p>
             <!-- Black Friday 2026: shown by sale.js from 27 Nov to 30 Nov (Pacific). -->
             <p class="app-hero__meta sale-note" data-sale-show hidden>Black Friday: 30% off until midnight Pacific time on 30 November, $69.99 with code HEADROOMBF26, applied by the Buy button. Lowest price in the 30 days before this reduction: $99.99.</p>
             <div class="app-hero__doclinks">
                 <a href="#listen" class="primary">Hear a repair</a>
-                <a href="#watch">Watch the repair (0:54)</a>
+                <a href="#watch">Watch Specula work</a>
                 <a href="guide.html">User guide</a>
                 <a href="faq.html">FAQ</a>
                 <a href="releases.html">Release notes</a>
@@ -126,23 +126,69 @@
     </section>
 
 
-    <section class="repair-film" id="watch" aria-labelledby="film-title">
-        <div class="repair-film__heading">
-            <h2 id="film-title">Watch the repair in Specula</h2>
-            <a href="guide.html#try-a-repair">Follow the steps in the guide</a>
+    <!-- Films -->
+    <section class="cleanup" id="watch" data-films aria-labelledby="films-title">
+        <h2 id="films-title">Watch Specula work</h2>
+        <div class="repair__bar" role="group" aria-label="Film" hidden>
+            <button type="button" data-film="watch-repair" aria-pressed="true">Repair a recording</button>
+            <button type="button" data-film="watch-compare" aria-pressed="false">Compare mixes</button>
+            <button type="button" data-film="watch-speech" aria-pressed="false">Level a voice</button>
         </div>
-        <div class="repair-film__screen">
-            <video width="1920" height="1080" controls playsinline preload="none" poster="wand-repair.webp" aria-labelledby="film-title">
-                <source src="wand-repair.mp4" type="video/mp4">
-                <track kind="captions" src="wand-repair.vtt" srclang="en" label="English">
-                <a href="wand-repair.mp4">Watch the spectral repair (MP4, 54 seconds)</a>
-            </video>
-            <button type="button" class="repair-film__play" hidden aria-label="Play the spectral repair video, 54 seconds">
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
-                Watch <span>0:54</span>
-            </button>
+        <div class="repair-film" id="watch-repair">
+            <div class="repair-film__heading">
+                <h3 id="watch-repair-title">A fan behind a voice</h3>
+                <a href="repair.html">All repairs</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="reduce-noise.webp" aria-labelledby="watch-repair-title">
+                    <source src="reduce-noise.mp4" type="video/mp4">
+                    <track kind="captions" src="reduce-noise.vtt" srclang="en" label="English">
+                    <a href="reduce-noise.mp4">Watch a fan lowered behind a voice (MP4, 60 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: a fan lowered behind a voice, 60 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>1:00</span>
+                </button>
+            </div>
+            <p>De-noise learns the fan from two seconds without speech, then lowers it in the whole recording. <a href="repair.html#de-hum">De-hum</a>, <a href="repair.html#de-clip">De-clip</a> and <a href="repair.html#de-click">De-click</a> have films of their own.</p>
         </div>
-        <p>Try it on the same recording in <strong>Help › Explore Specula › Try a spectral repair</strong>. Choose <strong>Guided tutorial</strong> and follow the highlights, or use <strong>Show me</strong> to select all nine spots.</p>
+        <div class="repair-film" id="watch-compare">
+            <div class="repair-film__heading">
+                <h3 id="watch-compare-title">Two mixes, matched and compared blind</h3>
+                <a href="compare.html">Reference compare</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="compare-mixes.webp" aria-labelledby="watch-compare-title">
+                    <source src="compare-mixes.mp4" type="video/mp4">
+                    <track kind="captions" src="compare-mixes.vtt" srclang="en" label="English">
+                    <a href="compare-mixes.mp4">Watch two mixes compared blind (MP4, 53 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: two mixes compared blind, 53 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:53</span>
+                </button>
+            </div>
+            <p>Match plays both at the same loudness. The blind test hides their names until you have picked one.</p>
+        </div>
+        <div class="repair-film" id="watch-speech">
+            <div class="repair-film__heading">
+                <h3 id="watch-speech-title">A quiet phrase, before and after Apply</h3>
+                <a href="podcast.html">Podcast</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="level-speech.webp" aria-labelledby="watch-speech-title">
+                    <source src="level-speech.mp4" type="video/mp4">
+                    <track kind="captions" src="level-speech.vtt" srclang="en" label="English">
+                    <a href="level-speech.mp4">Watch a quiet phrase leveled in Speech (MP4, 49 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: a quiet phrase leveled in Speech, 49 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:49</span>
+                </button>
+            </div>
+            <p>Level Dialogue brings up the phrase where the narrator drops away.</p>
+        </div>
+        <p>The recordings in all three films come with the app, in <strong>Help › Explore Specula</strong>.</p>
     </section>
 
     <!-- Hero shot -->
@@ -327,7 +373,7 @@
                 <p class="display" style="font-size: 1.45rem; font-weight: 650; color: var(--text); letter-spacing: -0.02em; line-height: 1.3;">
                     Try each task in Explore Specula.
                 </p>
-                <p class="prose-lead" style="margin-top: 22px;">Choose <strong>All examples</strong> on the start screen. Follow the highlighted controls or explore on your own. Compare two guitar mixes in a blind test or find the quiet chapter in a reading. Six exercises use recordings that come with Specula. The seventh checks your live input and room noise. <a href="guide.html#explore-specula">See all seven examples</a></p>
+                <p class="prose-lead" style="margin-top: 22px;">Choose <strong>All examples</strong> on the start screen. Follow the highlighted controls or explore on your own. Compare two guitar mixes in a blind test or find the quiet chapter in a reading. Four more exercises cover De-noise, De-hum, De-clip and De-click. All but Record use recordings that come with Specula. Record checks your live input and room noise. <a href="guide.html#explore-specula">See all the examples</a></p>
             </div>
         </div>
 
@@ -412,7 +458,8 @@
                 <div><h3 class="taskblock__name">Spectral</h3><p class="taskblock__key"><kbd>⌘6</kbd></p></div>
                 <div style="max-width: 640px;">
                     <p class="prose-lead">The spectrogram at full resolution, with a rectangle, lasso, brush or wand to select a cough, a squeak or a hum. <strong>Include harmonics</strong> adds the selection's tone at 2×, 3× and up, where it rings, so one stroke on a squeak's lowest line takes its overtones too, following the squeak as it glides. Attenuate it, erase it to the noise floor around it, or repair it from the audio either side; Solo isolates the selection. Compare Original and Result or listen to Removed before Apply. Audio beyond the selection and its feather stays bit for bit.</p>
-                    <p class="taskblock__links"><a href="repair.html">Spectral repair</a></p>
+                    <p class="prose-lead" style="margin-top: 14px;"><strong>De-noise</strong>, <strong>De-hum</strong>, <strong>De-clip</strong> and <strong>De-click</strong> sit below it in the sidebar and work on the whole file or on a time span.</p>
+                    <p class="taskblock__links"><a href="repair.html">Audio repair</a></p>
                 </div>
             </div>
             <figure class="shot">
@@ -582,8 +629,8 @@
                 <p>Cut, trim, fade, normalize and level, with a history of every edit and your Audio Unit plugins.</p><p class="tile__tasks">Edit</p>
             </a>
             <a class="tile" href="repair.html">
-                <div class="tile__glyph">〰</div><h4>Spectral repair</h4>
-                <p>Hear a squeak before and after Erase, and inspect its harmonics.</p><p class="tile__tasks">Spectral</p>
+                <div class="tile__glyph">〰</div><h4>Audio repair</h4>
+                <p>Lower noise, take out hum, clipping and clicks, or select one sound on the spectrogram.</p><p class="tile__tasks">Spectral</p>
             </a>
             <a class="tile" href="songs.html">
                 <div class="tile__glyph">♪</div><h4>Songs</h4>
@@ -626,6 +673,7 @@
                 <div class="spec"><p class="spec__k">Check a Folder</p><p class="spec__v">A folder against Deliver to, with a report per file and a CSV.</p></div>
                 <div class="spec"><p class="spec__k">Plugin chain</p><p class="spec__v">Audio Unit effects in Edit, rendered as one undoable edit.</p></div>
                 <div class="spec"><p class="spec__k">Spectral editing</p><p class="spec__v">Select in time and frequency, harmonics included; attenuate, erase or repair.</p></div>
+                <div class="spec"><p class="spec__k">Clean up</p><p class="spec__v">De-noise, De-hum, De-clip and De-click, on the whole file or a time span.</p></div>
                 <div class="spec"><p class="spec__k">Recording</p><p class="spec__v">New file, append, insert or punch, with a room check.</p></div>
                 <div class="spec"><p class="spec__k">Signal generator</p><p class="spec__v">Tones, noise, impulses and sweeps, stacked per channel.</p></div>
                 <div class="spec"><p class="spec__k">Channel routing</p><p class="spec__v">N to M output matrix, mixdown presets, render to file.</p></div>
@@ -750,6 +798,7 @@
 <script src="verdict-demo.js?v=a56904ad"></script>
 <script src="task-strip.js?v=dd3cf5a9"></script>
 <script src="../sale.js?v=acf18750"></script>
-<script src="repair-demo.js?v=5b25f207"></script>
+<script src="film.js?v=cc7b7c90"></script>
+<script src="repair-demo.js?v=a2f4bfb5"></script>
 </body>
 </html>
