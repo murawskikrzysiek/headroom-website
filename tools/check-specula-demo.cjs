@@ -25,6 +25,18 @@ for (const asset of ['wand-repair.mp4', 'wand-repair.webp', 'wand-repair.vtt']) 
     if (asset.endsWith('.vtt')) assert.ok(bytes.toString().startsWith('WEBVTT'));
 }
 
+for (const [page, name] of [['compare', 'compare-mixes'], ['podcast', 'level-speech']]) {
+    const html = movie(read(page + '.html'));
+    assert.match(html, /controls playsinline preload="none"/);
+    for (const ext of ['mp4', 'webp', 'vtt']) {
+        assert.ok(html.includes('"' + name + '.' + ext + '"'));
+        const bytes = fs.readFileSync(path.join(__dirname, '../specula', name + '.' + ext));
+        if (ext === 'mp4') assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
+        if (ext === 'vtt') assert.ok(bytes.toString().startsWith('WEBVTT'));
+    }
+    assert.ok(read(page + '.html').includes('src="film.js'));
+}
+
 const markup = demo(index);
 assert.equal(markup, demo(read('repair.html')), 'both demos use the same assets and controls');
 assert.match(markup, /class="repair__time"[^>]*>\s*<button [^>]*data-play aria-label="Play"/);

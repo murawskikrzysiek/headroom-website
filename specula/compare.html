@@ -20,6 +20,7 @@
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="repair-demo.css?v=737664c2">
 
     <script type="application/ld+json">
     {
@@ -106,6 +107,26 @@
                 <p class="prose-lead" style="margin-top: 22px;">Half a dB louder reads as better to the ear, every time, so a raw switch between rev 3 and rev 4 answers the wrong question. With the level out of the way, what is left is the change itself: the EQ move, the limiter, the new master chain. Compare matches the versions by integrated loudness first and lines them up to the sample, so the switch and the residual carry only that.</p>
             </div>
         </div>
+    </section>
+
+    <!-- Film -->
+    <section class="repair-film" id="watch" aria-labelledby="film-title">
+        <div class="repair-film__heading">
+            <h2 id="film-title">Two mixes, matched and compared blind</h2>
+            <a href="guide.html#blind-test">Blind test in the guide</a>
+        </div>
+        <div class="repair-film__screen">
+            <video width="1920" height="1080" controls playsinline preload="none" poster="compare-mixes.webp" aria-labelledby="film-title">
+                <source src="compare-mixes.mp4" type="video/mp4">
+                <track kind="captions" src="compare-mixes.vtt" srclang="en" label="English">
+                <a href="compare-mixes.mp4">Watch two mixes compared blind (MP4, 53 seconds)</a>
+            </video>
+            <button type="button" class="repair-film__play" hidden aria-label="Play the video of two mixes compared blind, 53 seconds">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                Watch <span>0:53</span>
+            </button>
+        </div>
+        <p>Both recordings come with the app, in <strong>Help › Explore Specula › Which mix sounds better?</strong></p>
     </section>
 
     <!-- The workflow -->
@@ -242,5 +263,6 @@
 </div>
 
 <script src="../lightbox.js?v=90e23791"></script>
+<script src="film.js?v=5174f0ee"></script>
 </body>
 </html>
