@@ -534,6 +534,7 @@
             <li><a href="#troubleshooting">16. Troubleshooting</a></li>
             <li><a href="#reporting-bugs">17. Reporting bugs</a></li>
             <li><a href="#widgets">18. Widgets</a></li>
+            <li><a href="#standards">19. The standards and the math</a></li>
         </ul>
     </nav>
 
@@ -578,7 +579,7 @@
 
         <p class="prose" style="margin-top: 12px;">The dose resets at midnight.</p>
 
-        <p class="prose">Audita is <strong>$19.99</strong>, one-time purchase, with a 7-day free trial. macOS 14 (Sonoma) or later.</p>
+        <p class="prose">Audita is <strong>$19.99</strong>, one-time purchase, with a 14-day free trial. macOS 14 (Sonoma) or later.</p>
     </section>
 
     <hr class="divider">
@@ -587,20 +588,23 @@
     <section class="guide-section" id="first-launch">
         <h2>2. First launch <a href="#first-launch" class="anchor">#</a></h2>
 
-        <p class="prose">On first launch:</p>
+        <p class="prose">On a Mac that never had Audita, the <strong>Set Up Audita</strong> window opens at the first launch. <a href="start.html">Start in 5 minutes</a> walks through it with pictures. The steps:</p>
         <ol>
-            <li>macOS asks for <strong>microphone access</strong>. Click <strong>OK</strong>. Audita needs microphone access to measure SPL; the measurement microphone you pick (see below) is the only audio source it reads.</li>
-            <li>The Audita icon appears in the menu bar. Click it to open the menu bar window.</li>
-            <li>Open <strong>Settings → Devices</strong> and select your <strong>measurement microphone</strong> from the input device picker. Defaults to the system default input. Any mic works (built-in, talkback, anything CoreAudio sees); for the most accurate readings we recommend a small condenser or omnidirectional measurement mic permanently mounted near the listening position.</li>
-            <li>Work through <a href="#calibration">Settings → Calibration</a>: the mic correction, the level, the monitor level, then the self-check. Without calibration, the SPL numbers Audita displays are not in real-world dB.</li>
+            <li><strong>Allow the microphone.</strong> Audita explains what it reads, then macOS asks for access. Audita stores levels and times; no audio is recorded.</li>
+            <li><strong>Choose the microphone.</strong> The picker lists every input macOS sees, with a channel picker for interfaces and a live level bar to check the choice. A small omnidirectional measurement mic near the listening position reads best.</li>
+            <li><strong>Set the level.</strong> Play the pink noise, read a sound level meter at the listening position and enter its number. A calibration file or a UMIK-1 goes through <a href="#calibration">Settings → Calibration</a>. This step can be left for later; until then levels are marked <em>Uncalibrated</em>.</li>
+            <li><strong>Start with your Mac.</strong> Open Audita at login, and start a session when a DAW opens.</li>
+            <li><strong>Take the first reading.</strong> Open a DAW, or press <strong>Start Session</strong>.</li>
         </ol>
+        <img src="images/screenshots/setup-calibration.png" alt="The Set Up Audita window on the Set the level step: the five steps on the left, Play Pink Noise with the level Audita reads, the field for the level a meter shows, and Import for a calibration file" class="screenshot-full">
+        <p class="prose">The window can be closed at any step. A <strong>Finish setting up</strong> row in the menu bar window names the next open step and opens it; its close button removes the row. Later, <strong>Set Up Audita…</strong> is in the menu bar window's More menu and in <strong>Settings → General</strong>. An update from an earlier version does not open the setup.</p>
 
         <p class="prose">Audita lives in the menu bar. While the History window, a session report or Settings is open, it also has a Dock icon and a place in the ⌘-Tab switcher; when the last window closes, only the menu bar icon remains. ⌘Q closes Audita's windows and measuring goes on in the menu bar; ⌥⌘Q, or Quit in the menu bar window, quits Audita. Settings → General → Keep measuring after ⌘Q turns this off.</p>
 
         <h3>DAW auto-detection</h3>
         <p class="prose">Audita watches for known DAWs to launch and quit, and automatically starts and ends sessions accordingly. Out of the box, 15 DAWs and Specula are tracked by bundle ID: Logic Pro, GarageBand, Pro Tools, LUNA, Ableton Live, REAPER, Cubase, Nuendo, Studio One, FL Studio, Bitwig Studio, Audacity, Adobe Audition, Final Cut Pro, DaVinci Resolve, Specula.</p>
 
-        <p class="prose">When the first tracked DAW launches, an Audita session starts. When the last one quits, the session ends and a recap notification fires. Multiple simultaneous DAWs are handled correctly - only the first launch and last quit trigger transitions.</p>
+        <p class="prose">When the first tracked DAW launches, an Audita session starts. A DAW that was already open when Audita starts counts too. When the last one quits, the session ends and a recap notification fires. Multiple simultaneous DAWs are handled correctly - only the first launch and last quit trigger transitions.</p>
 
         <p class="prose">To add a DAW that isn't in the built-in list, open <strong>Settings → DAWs → Add Custom DAW</strong> and enter its bundle ID and display name. Custom DAWs persist across launches.</p>
 
@@ -692,7 +696,7 @@
         <img src="images/screenshots/menubar-details-dial.png" alt="The Audita menu bar window with Details open during a session: the live session dial on a face that grows with the session, the latest reading as a bright tip, then Leq, the Ln percentiles and the session's readings" class="screenshot-full">
 
         <h3>The session row and the actions</h3>
-        <p class="prose">The actions are menu rows. A running session is one row, "Logic Pro · 1h 12m · +2.4%" (the DAW, the elapsed time, the dose this session added), with <strong>End Session</strong> at its end; without a session the row reads <strong>Start Session</strong>. Manual sessions cover work outside a tracked DAW (iZotope RX, Spotify, a reference track in QuickTime); they record like an auto-detected one, labelled <code>Manual</code>. Then <strong>Pause Monitoring</strong>, which reads <strong>Resume Monitoring</strong> while paused (see <a href="#pause-resume">Pause &amp; resume</a>), and <strong>More</strong>, which holds <strong>Share Last Session…</strong>, <strong>Reset Dose…</strong> and <strong>Send Feedback…</strong> (see <a href="#feedback">Feedback</a>). Reset asks before it zeroes the day.</p>
+        <p class="prose">The actions are menu rows. A running session is one row, "Logic Pro · 1h 12m · +2.4%" (the DAW, the elapsed time, the dose this session added), with <strong>End Session</strong> at its end; without a session the row reads <strong>Start Session</strong>. Manual sessions cover work outside a tracked DAW (iZotope RX, Spotify, a reference track in QuickTime); they record like an auto-detected one, labelled <code>Manual</code>. Then <strong>Pause Monitoring</strong>, which reads <strong>Resume Monitoring</strong> while paused (see <a href="#pause-resume">Pause &amp; resume</a>), and <strong>More</strong>, which holds <strong>Share Last Session…</strong>, <strong>Reset Dose…</strong>, <strong>Set Up Audita…</strong> and <strong>Send Feedback…</strong> (see <a href="#feedback">Feedback</a>). Reset Dose takes today back to 0% and deletes today's finished sessions from History; the question says how many before anything happens.</p>
 
         <h3>Two questions about Audita</h3>
         <p class="prose">Shown once during the trial, on the third day you use Audita, at the top of the window, together with a small dot on the menu bar icon. See <a href="#feedback">Feedback</a>.</p>
@@ -703,6 +707,9 @@
         <h3>The footer</h3>
         <p class="prose">The pin opens or closes the <a href="#floating-panel">pinned panel</a> (an outline pin when closed, a filled accent-tinted pin when open), then <strong>Settings</strong>, <strong>History</strong> (the <a href="#history">History window</a>) and <strong>Quit</strong>. Once the rig has passed its <a href="#calibration">self-check</a> on the current input and output, the footer reads <strong>Calibrated</strong> with the day. Check for Updates lives in <strong>Settings → General</strong>.</p>
 
+        <h3>The microphone banner</h3>
+        <p class="prose">Without microphone access a banner at the top says so, with <strong>Allow Microphone…</strong>, or <strong>Open System Settings</strong> once macOS has been told no. A session asked for in the meantime starts as soon as access is given.</p>
+
         <h3>The calibration banner</h3>
         <p class="prose">A calibration that needs attention is a banner at the top of the window, naming the item, with a <strong>Fix</strong> button that opens <strong>Settings → Calibration</strong>, where the <a href="#calibration">verdict line and the pills</a> name it. A healthy or merely unverified chain draws nothing there.</p>
 
@@ -712,7 +719,7 @@
         <img src="images/screenshots/menubar-window-at-rest.png" alt="The Audita menu bar window at rest: today's dose with its state, Not measuring with the day's on-target share and session count, the Details disclosure, the Start Session row, and the footer reading Calibrated with the day" class="screenshot-full">
 
         <h3>Settings…</h3>
-        <p class="prose">Opens the Settings window: a sidebar with seven pages, 820 by 600 points and resizable. <strong>General</strong> (menu bar display, launch at login, keep measuring after ⌘Q, notifications, storage, report appearance, updates), <strong>Devices</strong> (input and channel, output, mic location, the engine's state), <strong>Calibration</strong> (the chain, <a href="#calibration">section 6</a>), <strong>Reference</strong> (target dBA, tolerance, alerts), <strong>Safety</strong> (conservative dose, peak monitoring), <strong>DAWs</strong> (custom bundle IDs) and <strong>About</strong> (version, developer and contact details, <strong>Send Feedback…</strong>, license).</p>
+        <p class="prose">Opens the Settings window: a sidebar with seven pages, 820 by 600 points and resizable. <strong>General</strong> (launch at login, keep measuring after ⌘Q, setup, menu bar display, notifications, storage, report appearance, updates), <strong>Devices</strong> (input and channel, output, mic location, the engine's state), <strong>Calibration</strong> (the chain, <a href="#calibration">section 6</a>), <strong>Target Level</strong> (target dBA, tolerance, alerts), <strong>Safety</strong> (conservative dose, peak monitoring), <strong>DAWs</strong> (custom bundle IDs) and <strong>About</strong> (version, developer and contact details, <strong>Send Feedback…</strong>, license).</p>
     </section>
 
     <hr class="divider">
@@ -863,7 +870,7 @@
 
         <ol>
             <li><strong>Settings → Calibration → Monitor level → Calibrate…</strong> (<strong>Recalibrate…</strong> once a record exists). The wizard runs inside the card.</li>
-            <li>Pink noise starts playing through the selected output device. The live SPL is shown alongside your target dBA (set in <strong>Settings → Reference</strong>, defaulting to 79 dBA / K-14).</li>
+            <li>Pink noise starts playing through the selected output device. The live SPL is shown alongside your target dBA (set in <strong>Settings → Target Level</strong>, defaulting to 79 dBA / K-14).</li>
             <li>Adjust your physical monitor controller until the live SPL matches the target. Take your time - this is the moment that defines what "K-14" means on your rig.</li>
             <li>Click <strong>Capture position</strong>. Pink noise stops; the measured value is held so you can check it before saving.</li>
             <li>Type a short note describing the controller position (e.g. <em>"Apollo knob at 11 o'clock, monitors L+R at 0 dB on the desk panel"</em>).</li>
@@ -916,7 +923,7 @@
         </div>
 
         <h3>Reference targets</h3>
-        <p class="prose">Audita ships with four presets in <strong>Settings → Reference</strong>, plus a Custom option:</p>
+        <p class="prose">Audita ships with four presets in <strong>Settings → Target Level</strong>, plus a Custom option:</p>
 
         <table>
             <tbody><tr><th>Standard</th><th>Target</th><th>Where it's used</th></tr>
@@ -926,9 +933,9 @@
             <tr><td>K-20 / Dolby / SMPTE</td><td class="wrap-ok">85 dBA</td><td class="wrap-ok">Film, theatrical, reference-loudness mix stages</td></tr>
         </tbody></table>
 
-        <img src="images/screenshots/settings-reference-tab.png" alt="The Settings Reference page with the K-14, K-12, K-20 and mastering presets visible, the tolerance slider, and the on-target and off-target alert toggles" class="screenshot-full">
+        <img src="images/screenshots/settings-reference-tab.png" alt="The Settings Target Level page with the K-14, K-12, K-20 and mastering presets visible, the tolerance slider, and the on-target and off-target alert toggles" class="screenshot-full">
 
-        <p class="prose">The Reference page shows the monitor level captured for the selected output as one pill that opens the Calibration page, so the target and the knob position that produces it sit together. The standards and the preset explanations fold under <strong>Reference levels explained</strong>, with the controls first; the Safety page does the same with its thresholds.</p>
+        <p class="prose">The Target Level page shows the monitor level captured for the selected output as one pill that opens the Calibration page, so the target and the knob position that produces it sit together. The standards and the preset explanations fold under <strong>Reference levels explained</strong>, with the controls first.</p>
 
         <h3>On-target percentage</h3>
         <p class="prose">Every SPL tick (10 Hz) is classified into one of four zones:</p>
@@ -969,7 +976,7 @@
             <li>One-shot per session, with a 30-min snooze.</li>
         </ol>
 
-        <h3>Configurable in Settings → Reference → Alerts</h3>
+        <h3>Configurable in Settings → Target Level → Alerts</h3>
         <ul>
             <li><strong>Drift alert</strong> - on/off.</li>
             <li><strong>Off-target alert</strong> - on/off, plus window (5 / 10 / 15 / 30 / 60 min), tolerance (±3 / ±5 / ±10 dB), and direction (under-only, over-only, both).</li>
@@ -979,7 +986,7 @@
         <p class="prose">Snoozing a drift alert silences future drift alerts only - dose alerts still fire. Snoozing an off-target alert silences future off-target alerts only. Snoozing a dose / peak / sustained-SPL alert silences those collectively but leaves drift and off-target alone. A user who's mid-mastering at a level intentionally below K-14 can silence off-target alerts without losing the safety net of dose alerts.</p>
 
         <h3>When Monitoring Discipline is meaningful</h3>
-        <p class="prose">When you're working at a roughly stable level (mixing, mastering, music creation) on a calibrated output. If you're tracking, A/B-ing across levels, or the output device has changed since its monitor level was captured, disable Monitoring Discipline in <strong>Settings → Reference</strong>.</p>
+        <p class="prose">When you're working at a roughly stable level (mixing, mastering, music creation) on a calibrated output. If you're tracking, A/B-ing across levels, or the output device has changed since its monitor level was captured, disable Monitoring Discipline in <strong>Settings → Target Level</strong>.</p>
     </section>
 
     <hr class="divider">
@@ -988,32 +995,38 @@
     <section class="guide-section" id="sessions">
         <h2>8. Sessions &amp; the History window <a href="#sessions" class="anchor">#</a></h2>
 
-        <p class="prose">A <strong>session</strong> is a contiguous span of recorded measurement. Each session captures start and end time, the DAW that triggered it, average dBA, peak dBA and dBC, peak impulse counts, the dose accumulated during that session only, and sparse SPL readings taken every 10 seconds for the session chart.</p>
+        <p class="prose">A <strong>session</strong> is a contiguous span of recorded measurement. Each session captures start and end time, the DAW that triggered it, average dBA, peak dBA and dBC, peak impulse counts, the dose accumulated during that session only, and SPL readings taken every 10 seconds for the session chart.</p>
 
         <h3>How sessions start and end</h3>
         <ul>
             <li><strong>Auto.</strong> The first tracked DAW launch starts a session. The last tracked DAW quit ends it. Multiple simultaneous DAWs are correctly handled (only the first/last transitions trigger).</li>
             <li><strong>Manual.</strong> <strong>Menu → Start Session</strong> and <strong>End Session</strong>. Use when you're working outside a tracked DAW.</li>
+            <li><strong>Quitting.</strong> Quitting Audita, logging out or installing an update ends the session and files it. If the Mac loses power, the session is there at the next launch, up to its last minute.</li>
+            <li><strong>Sleep.</strong> After a nap of under ten minutes the session goes on. After a longer sleep it ended when the Mac fell asleep, and a new one starts if a tracked DAW is open.</li>
+            <li><strong>Midnight.</strong> A session running past midnight is filed in two parts, so each day keeps its own dose.</li>
             <li><strong>URL.</strong> <code>audita://session/start</code> and <code>audita://session/end</code>. See the <a href="api.html">URL scheme reference</a>.</li>
         </ul>
 
         <h3>Session recap notification</h3>
-        <p class="prose">When a session ends, Audita fires a recap notification: <em>"This session used X.X% of your daily dose. Running total: Y.Y% - Z.Z% remaining today."</em> Sessions with &lt; 0.1 % dose (mic wasn't meaningfully active) are skipped. No action buttons - informational only.</p>
+        <p class="prose">When a session ends, Audita fires a recap notification: <em>"Logic Pro, 1h 12m. 82% on your 79 dBA target. Average 78.4 dBA. Dose under 0.1% today."</em> The dose is given as a number once the session adds 0.1% or more. A session below that still gets its recap when at least five minutes of it were above the silence floor. <strong>Share Report</strong> on the notification opens the session report.</p>
+
+        <h3 id="weekly-summary">Weekly summary</h3>
+        <p class="prose">On Monday morning, or the next time Audita runs that week, one notification sums up the week before: sessions and hours measured, the average dose per day beside the week before, the highest day, and the share of time on target. Clicking it opens History on that week. A week without sessions sends nothing. <strong>Settings → General → Notifications → Weekly summary</strong> turns it off.</p>
 
         <h3>Session history</h3>
-        <p class="prose">Sessions persist to <code>~/Library/Containers/com.headroom.Audita/Data/Library/Application Support/Audita/sessions.json</code>. Retention is configurable in <strong>Settings → General → Storage</strong> - default is <strong>90 days</strong> for full session records and <strong>14 days</strong> for the detailed time-series within each session. See <a href="#session-reports">Session reports &amp; sharing</a> for the full retention model.</p>
+        <p class="prose">Sessions persist to <code>~/Library/Containers/com.headroom.Audita/Data/Library/Application Support/Audita/sessions.json</code>. Retention is configurable in <strong>Settings → General → Storage</strong> - default is <strong>10 years</strong> for sessions and <strong>14 days</strong> for the detailed readings within each session. See <a href="#session-reports">Session reports &amp; sharing</a> for the full retention model.</p>
 
         <h3 id="history">The History window</h3>
         <p class="prose">Open it from the <strong>History</strong> button in the menu bar window's footer. It is a standard macOS window, resizable and independent of the menu bar window: a calendar on the left, three answers for the selected range, the dials, and the log of sessions.</p>
 
         <img src="history.png" alt="The Audita History window with a full week selected: the calendar, the three answers (Dose per day with the EU weekly level, On target, Loudest), one small dial per day in a Monday to Sunday row, and the one-line session rows grouped by day" class="screenshot-full">
 
-        <p class="prose"><strong>Calendar and range.</strong> Days with sessions carry a dot in the day's dose colour. Click a day to start a range and a second day to complete it, or drag across days. A segmented control under the grid picks the last 7, 14 or 30 days, or this month. The first open shows the last 7 days.</p>
+        <p class="prose"><strong>Calendar and range.</strong> Days with sessions carry a dot in the day's dose colour. Click a day to start a range and a second day to complete it, or drag across days. A segmented control under the grid picks the last 7, 14 or 30 days, this month, or the last year. The first open shows the last 7 days. For a range of a week or more the header compares the average dose per day with the same number of days before it, when History goes back that far.</p>
 
         <p class="prose"><strong>Three answers.</strong></p>
         <table>
             <tbody><tr><th>Tile</th><th>What it shows</th><th>How to read it</th></tr>
-            <tr><td>Dose per day</td><td class="wrap-ok">The average daily dose over the range, with its band word and the total ("226% over 7 days")</td><td class="wrap-ok">Compare to 100%, the daily NIOSH limit; coloured by dose level. Under it, the EU weekly level <code>L_EX,w</code> (ISO 9612 / 2003/10/EC) in dBA with its verdict in words, shown only once five days of the range have sessions, because the formula averages a working week: under 80 dBA is under the lower action value, 80 to 85 is over it, 85 and up is over the limit.</td></tr>
+            <tr><td>Dose per day</td><td class="wrap-ok">The average daily dose over the range, with its band word and, for ranges up to six weeks, the total ("226% over 7 days")</td><td class="wrap-ok">Compare to 100%, the daily NIOSH limit; coloured by dose level. Under it, the EU weekly level <span>L<sub>EX,w</sub></span> (ISO 9612 / 2003/10/EC) in dBA with its verdict in words, shown only once five days of the range have sessions, because the formula averages a working week: under 80 dBA is under the lower action value, 80 to 85 is over it, 85 and up is over the limit.</td></tr>
             <tr><td>On target</td><td class="wrap-ok">The time-weighted share of the range's monitoring inside your reference band, with the monitored time, the band (when one band was used throughout) and the under and over shares</td><td class="wrap-ok">Green from 75%, yellow from 50%, orange below. Silent breaks are excluded. Needs 30 seconds of monitoring in the range.</td></tr>
             <tr><td>Loudest</td><td class="wrap-ok">The highest A-weighted measurement-interval level and the highest C-weighted peak in the range, the counts over 140 dBC (or 135 dBC) and 115 dBA, and the day they happened</td><td class="wrap-ok">Peak dBC is coloured against the EU values: orange from 135 dBC (action value), red from 140 dBC (limit). "No peaks over the limits" otherwise.</td></tr>
         </tbody></table>
@@ -1025,6 +1038,10 @@
         <img src="images/screenshots/history-day-dial.png" alt="The Audita History window with one day selected: the three answers for the day, and the day's dial with every session of the day on a face spanning its working hours, the day's dose on the ring and as the number in the centre, and the zone key beside it" class="screenshot-full">
 
         <p class="prose"><strong>One dial per day.</strong> With a range selected, the window shows one small dial per day in Monday to Sunday rows, above the session list. Every dial spans the same hours, from the earliest session start in the range to the latest session end (rounded out to whole hours, stated above the dials), so 14:00 sits in the same place on each. Each dial keeps the bars and the dose: the inner ring is the day's dose and the number inside it, coloured by the day's band ("&lt;1%" for a day that accrued less than half a percent). A day without sessions is an empty circle; today is labelled Today. Click a day to open its dial. A range with no sessions says so instead.</p>
+
+        <p class="prose"><strong>A longer range.</strong> Past six weeks the dials give way to one bar per week: its height is the average dose per day in that week, coloured by dose level. The dashed line is the daily limit, or a stated share of it when every week is far below. Click a bar to open that week.</p>
+
+        <img src="images/screenshots/history-year.png" alt="The Audita History window with the last year selected: the three answers, one bar per week with the average dose per day, month names under them, and the session list" class="screenshot-full">
 
         <p class="prose"><strong>One session.</strong> Click a session in the log to narrow the window to it. The header becomes a breadcrumb (the selection, then the session) with the session's time, length and its place in the day. The answers become the session's: <strong>Session dose</strong> with the day's running total before and after it, <strong>On target</strong> and <strong>Loudest</strong> for the session alone. The session's dial sits beside its level chart, and its row stays highlighted. Click the selection in the breadcrumb, or pick other days, to step back. The chevron at the end of a row opens the full session report; Export CSV exports the selected session alone.</p>
 
@@ -1043,7 +1060,7 @@
         <h3 id="selection-report">The Report</h3>
         <p class="prose"><strong>Report</strong> in the History window's header makes a PDF of what is selected:</p>
         <ul>
-            <li><strong>A range</strong>: the three answers, one dial per day, a day-by-day table (sessions, time, dose, on target, loudest, and the average per day), and every session with its sparkline, grouped by day, newest first.</li>
+            <li><strong>A range</strong>: the three answers, one dial per day (one bar per week past six weeks), a day-by-day table (sessions, time, dose, on target, loudest, and the average per day), and every session with its sparkline, grouped by day, newest first.</li>
             <li><strong>One day</strong>: the three answers, the day's dial, and the day's sessions.</li>
             <li><strong>One session</strong>: the <a href="#session-reports">session report</a>.</li>
         </ul>
@@ -1059,7 +1076,7 @@
             <li><strong>Behind the bars</strong> sit the reference band, faint green, and a dashed orange circle at 80 dBA, where the NIOSH dose starts to accrue. The bars past it glow.</li>
             <li><strong>Gaps</strong> are silence and breaks. A session recorded with Monitoring Discipline off, or before readings carried a zone, draws its bars in one neutral tone.</li>
         </ul>
-        <p class="prose">The dial appears in four places: the day's dial and the range's dials in the History window, the session's dial in History's session view and at the top of the session report, and the live dial under Details in the menu bar window and the expanded pinned panel. Older sessions keep a reading every 100 seconds instead of every 10 (<strong>Settings → General → Storage</strong>); their dials draw fewer, wider slices. VoiceOver reads the dose and the on-target, over and under shares.</p>
+        <p class="prose">The dial appears in four places: the day's dial and the range's dials in the History window, the session's dial in History's session view and at the top of the session report, and the live dial under Details in the menu bar window and the expanded pinned panel. Older sessions keep a reading every 100 seconds instead of every 10, and every 10 minutes after a year (<strong>Settings → General → Storage</strong>); their dials draw fewer, wider slices. VoiceOver reads the dose and the on-target, over and under shares.</p>
 
         <h3>Peak monitoring (EU 2003/10/EC)</h3>
         <p class="prose">Beyond cumulative dose, Audita monitors for dangerous peak impulses on the C-weighted path. Three thresholds per EU Directive 2003/10/EC:</p>
@@ -1117,19 +1134,14 @@
         <p class="prose">Leq is the legally-cited metric in ISO 9612 and EU Directive 2003/10/EC; the CSV is the place to extract it for compliance logs. Sessions that pre-date a feature (e.g. v1.1 sessions, which had no Monitoring Discipline buckets) leave those cells empty.</p>
 
         <h3>Retention settings</h3>
-        <p class="prose">Old sessions take up disk space, mainly through the per-session SPL time-series. <strong>Settings → General → Storage</strong> exposes two sliders that let you tune the trade-off between archive depth and disk footprint:</p>
+        <p class="prose"><strong>Settings → General → Storage</strong> has two settings:</p>
 
         <ul>
-            <li><strong>Keep detailed time-series for [N] days</strong> (default <strong>14</strong>). After the threshold passes, that session's chart downsamples to one sample per 100 seconds - still legible in the report chart, roughly 10x smaller on disk. The report still opens, the chart still draws, you just lose the fine grain.</li>
-            <li><strong>Keep sessions for [N] days</strong> (default <strong>90</strong>). Sessions older than this are deleted entirely. Replaces the v1.1 hard-coded 30-day prune, so by default you keep three times as much history as before.</li>
+            <li><strong>Keep the detailed readings for [N] days</strong> (default <strong>14</strong>). A session keeps a level reading every 10 seconds while it is detailed, then one every 100 seconds, and one every 10 minutes after a year. The dose, the averages, the peaks and the on-target share never change.</li>
+            <li><strong>Keep sessions for</strong> (default <strong>10 years</strong>). Older sessions are deleted at the next launch.</li>
         </ul>
 
-        <p class="prose">A live preview caption under the sliders shows how the current settings will affect existing data. If a slider drag would drop existing sessions, the caption turns orange and reads, for example, <em>"7 sessions older than 60 days will be deleted on next launch"</em> - so you can see what you're about to commit to.</p>
-
-        <div class="note">
-            <span class="note-icon">ⓘ</span>
-            <p><strong>Slider drag is non-destructive.</strong> Retention deletion runs at <strong>next launch only</strong>, never on slider drag. If you change a slider and then change your mind, just quit Audita without restarting - or move the slider back. The deletion pipeline never runs mid-session, so a session in progress is never affected by retention changes.</p>
-        </div>
+        <p class="prose">Ten years of working days take about 13 MB. If a shorter setting would delete sessions, the page says how many before the next launch does it; choosing a longer one again keeps them.</p>
     </section>
 
     <hr class="divider">
@@ -1268,7 +1280,7 @@
         <p class="prose">Audita is <strong>$19.99</strong>, one-time purchase, via Lemon Squeezy.</p>
 
         <h3>Trial</h3>
-        <p class="prose">The first launch starts a <strong>7-day free trial</strong> with full functionality - every feature, no nags, no watermarks. The trial start date persists across reinstalls. After 7 days Audita shows a hard-lock window on launch and refuses to run until you activate a license.</p>
+        <p class="prose">The first launch starts a <strong>14-day free trial</strong> with full functionality - every feature, no nags, no watermarks. The trial start date persists across reinstalls. After 14 days Audita shows a hard-lock window on launch and refuses to run until you activate a license.</p>
         <p class="prose">When the trial is over, Audita first offers one more week of trial for some feedback, at every launch until you take it or enter a license. See <a href="#trial-end">When the trial ends</a>.</p>
 
         <h3>Buying</h3>
@@ -1306,7 +1318,7 @@
         <ol>
             <li><strong>Microphone permission.</strong> Open <strong>System Settings → Privacy &amp; Security → Microphone</strong> and verify Audita is in the list and toggled on.</li>
             <li><strong>Input device selected.</strong> Open <strong>Settings → Devices</strong> and confirm the measurement microphone is selected. If you previously selected a device that has since been unplugged, Audita stops measuring gracefully - re-select an available device or plug the original back in.</li>
-            <li><strong>Audio engine status.</strong> With a dBA or dBC display mode, an icon without a number means the audio engine isn't running. After granting microphone permission for the first time, quit and relaunch Audita to re-initialise the engine.</li>
+            <li><strong>Audio engine status.</strong> With a dBA or dBC display mode, an icon without a number means the audio engine isn't running. Measuring runs inside a session: start one, or open a tracked DAW.</li>
         </ol>
 
         <h3>Readings are wildly off (off by 20+ dB)</h3>
@@ -1330,7 +1342,7 @@
         <p class="prose">The on-target share is suppressed until at least 30 seconds of non-silent monitoring time has been recorded. If you've been monitoring for longer and it still says "Warming up", check that the dBA is above the silent floor (50 dBA, or target − 30 dBA, whichever is higher).</p>
 
         <h3>Drift alert never fires</h3>
-        <p class="prose">The drift detector needs 10 minutes of baseline plus 5 minutes of sustained elevation. A 20-minute session is the earliest it can fire. If you're in a longer session and expected an alert, check that <strong>Settings → Reference → Alerts → Drift alert</strong> is enabled.</p>
+        <p class="prose">The drift detector needs 10 minutes of baseline plus 5 minutes of sustained elevation. A 20-minute session is the earliest it can fire. If you're in a longer session and expected an alert, check that <strong>Settings → Target Level → Alerts → Drift alert</strong> is enabled.</p>
 
         <h3>Trial says expired but I just installed</h3>
         <p class="prose">The trial start date persists across reinstalls and across a prior Auris install on the same Mac, so a reinstall won't reset it. If you genuinely just installed Audita for the first time and it's reading as expired, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a>.</p>
@@ -1372,13 +1384,41 @@
         <p class="prose"><strong>Low-Dose Streak (small, medium).</strong> Consecutive days, up to yesterday, your dose stayed under 50% of the daily limit. The same streak Audita reports through Shortcuts and Siri.</p>
         <img src="audita-streak.png" alt="Audita Low-Dose Streak widget (small and medium): consecutive days under 50% dose" class="screenshot-full">
 
-        <p class="prose"><strong>Weekly Exposure (medium, large).</strong> Your last 7 days of dose as a bar chart, with the EU weekly exposure level (L_EX,w, ISO 9612) against the 85 dBA criterion. The same figures as the History window's Dose per day answer.</p>
+        <p class="prose"><strong>Weekly Exposure (medium, large).</strong> Your last 7 days of dose as a bar chart, with the EU weekly exposure level (L<sub>EX,w</sub>, ISO 9612) against the 85 dBA criterion. The same figures as the History window's Dose per day answer.</p>
         <img src="audita-weekly-exposure.png" alt="Audita Weekly Exposure widget (medium and large): 7-day dose bar chart with the EU weekly L_EX,w level against the 85 dBA criterion" class="screenshot-full">
 
         <p class="prose"><strong>Today's Dose (small, medium)</strong> shows your accumulated NIOSH dose as a ring that fills and changes colour from green to red; the medium size adds your low-dose streak and EU weekly level. <strong>Overview (large)</strong> puts today's dose, latest SPL, your on-target state, your streak, and the weekly chart in one tile.</p>
         <img src="audita-dose-summary.png" alt="Audita Today's Dose ring (small and medium) and the large Overview tile combining dose, latest SPL, on-target, streak, and the weekly chart" class="screenshot-full">
 
         <p class="prose">Widgets refresh when your dose tier changes colour, when a session starts or ends, at midnight, and on a light schedule while you are measuring. The system limits how often a widget can redraw, so the numbers move about once a minute rather than in real time. For a live reading, use the menu bar or the pinned panel.</p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ─────── 19. Standards ─────── -->
+    <section class="guide-section" id="standards">
+        <h2>19. The standards and the math <a href="#standards" class="anchor">#</a></h2>
+
+        <h3 id="nioshdose">The NIOSH dose</h3>
+        <p class="prose">Audita follows the NIOSH Recommended Exposure Limit: 85 dBA for 8 hours is 100%, every 3 dB halves the allowed time, and levels below 80 dBA add nothing. <a href="#safe-duration">Allowed duration at different levels</a> has the table. The dose bands: Low up to 40%, caution to 70%, warning to 90%, danger above.</p>
+
+        <h3 id="peak-values">Peaks (EU 2003/10/EC)</h3>
+        <p class="prose">The directive sets C-weighted peak values at 135 dBC (lower action value), 137 dBC (upper action value) and 140 dBC (limit). <a href="#sessions">Peak monitoring</a> explains how Audita counts them.</p>
+
+        <h3 id="lex">EU weekly level, L<sub>EX,w</sub></h3>
+        <p class="prose">The A-weighted level averaged over a working week of five 8-hour days (ISO 9612, EU Directive 2003/10/EC). Each day's dose is turned back into an 8-hour level, the energy is summed and divided by five:</p>
+        <pre><code>L_EX,w = 10 · log₁₀( (1/5) · Σ 10^(L_day / 10) )</code></pre>
+        <p class="prose">Days without exposure add nothing. A range longer than a week is averaged over its weeks. Below 80 dBA is under the lower action value, 80 to 85 dBA is over it, and 85 dBA is the upper action value. History shows it once five days of the range have sessions.</p>
+
+        <h3 id="leq">Leq</h3>
+        <p class="prose">The steady level that carries the same A-weighted energy as the varying signal over the same time. Audita keeps it for the last 1, 10 and 30 minutes; each value appears once its window is full.</p>
+
+        <h3 id="ln">L10, L50, L90</h3>
+        <p class="prose">The level exceeded for 10%, 50% and 90% of the time, over up to the last 30 minutes. L10 follows the loud passages, L50 is the median, L90 the background. Less than 10 dB between L10 and L90 means a steady level.</p>
+
+        <h3 id="weighting">A and C weighting</h3>
+        <p class="prose">A-weighting (IEC 61672-1) turns low frequencies down the way hearing does at moderate levels, and is what the dose uses. C-weighting is nearly flat from 31.5 Hz to 8 kHz and is what the peak values use. When dBC reads 6 dB or more above dBA, there is low-frequency energy that the A-weighted number shows only in part; the LF chip marks it.</p>
+        <img src="weighting-curves.png" alt="IEC 61672-1 A-weighting and C-weighting frequency response curves: A-weighting falls steeply below 500 Hz, C-weighting stays nearly flat" class="screenshot-full">
     </section>
     </div><!-- /guide-main -->
 </div>
