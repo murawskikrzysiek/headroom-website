@@ -51,7 +51,7 @@
     var notif = root.parentNode.querySelector('.notif');
     var trig = root.parentNode.querySelector('.trig');
     var st = {};
-    var base = { level: 10, muted: false, dim: false, mono: false, gone: false, name: 'Apollo Twin X', note: 'on the monitor bus', notif: null, trig: null };
+    var base = { level: 10, muted: false, dim: false, mono: false, gone: false, cap: 0, name: 'Apollo Twin X', note: 'on the monitor bus', notif: null, trig: null };
     var states = {
       rest:  {},
       level: { level: 12 },
@@ -59,6 +59,8 @@
       dim:   { level: 12, dim: true },
       mono:  { level: 12, mono: true },
       ref:   { name: 'Mix · 79 dB SPL', note: 'recalled with ⌃F11' },
+      /* cap: the Maximum level, in segments. Keys and clicks stop there, as in the app. */
+      max:   { level: 11, cap: 11, note: 'at the maximum level' },
       alt:   { name: 'Apollo Twin X · ALT 1', note: 'on the ALT 1 pair' },
       volt:  { level: 9, name: 'Volt 4 Max', note: 'on the Volt' },
       spot:  { name: 'Mix · 79 dB SPL', note: 'from Spotlight', trig: ['spotlight', 'Switch to Reference Level'] },
@@ -70,11 +72,11 @@
     function db(l) { return (-(SEGS - l) * 3).toFixed(1); }
     function draw() {
       var kids = bar.children;
-      for (var i = 0; i < SEGS; i++) kids[i].className = 'hud__seg' + (i < st.level && !st.muted ? ' on' : '');
+      for (var i = 0; i < SEGS; i++) kids[i].className = 'hud__seg' + (i < st.level && !st.muted ? ' on' : '') + (i === st.cap - 1 ? ' cap' : '');
       root.className = 'hud' + (st.muted || st.gone ? ' is-muted' : '') + (st.dim ? ' is-dim' : '') + (st.mono ? ' is-mono' : '');
       name.textContent = st.name;
       if (read) read.innerHTML = st.gone ? 'No compatible device connected' : st.muted ? '<strong>Muted</strong>' :
-        '<strong>' + db(st.level) + ' dB</strong>' + (st.dim ? ', DIM 20 dB' : '') + (st.mono ? ', mono' : '') + (st.note ? ' ' + st.note : '');
+        '<strong>' + db(st.level) + ' dB</strong>' + (st.dim ? ', DIM 20 dB' : '') + (st.mono ? ', mono' : '') + (st.cap && st.level < st.cap ? ' below the maximum' : st.note ? ' ' + st.note : '');
       if (notif) {
         if (st.notif) { notif.querySelector('.notif__t').textContent = st.notif[0]; notif.querySelector('.notif__b').textContent = st.notif[1]; notif.classList.add('is-on'); }
         else notif.classList.remove('is-on');
@@ -85,7 +87,7 @@
     root.setAttribute('tabindex', '0');
     root.addEventListener('keydown', function (e) {
       var k = e.key;
-      if (k === 'ArrowUp' || k === 'F12') st.level = Math.min(SEGS, st.level + 1);
+      if (k === 'ArrowUp' || k === 'F12') st.level = Math.min(st.cap || SEGS, st.level + 1);
       else if (k === 'ArrowDown' || k === 'F11') st.level = Math.max(0, st.level - 1);
       else if (k === 'm' || k === 'M' || k === 'F10') st.muted = !st.muted;
       else if (k === 'd' || k === 'D') st.dim = !st.dim;
@@ -94,7 +96,7 @@
       e.preventDefault(); st.gone = false; st.notif = null; st.trig = null; draw();
     });
     bar.addEventListener('click', function (e) {
-      var r = bar.getBoundingClientRect(); st.level = Math.round((e.clientX - r.left) / r.width * SEGS); st.muted = false; draw();
+      var r = bar.getBoundingClientRect(); st.level = Math.min(st.cap || SEGS, Math.round((e.clientX - r.left) / r.width * SEGS)); st.muted = false; draw();
     });
     var initial = root.getAttribute('data-state') || 'rest';
     set(initial);
