@@ -1039,9 +1039,9 @@
 
         <p class="prose"><strong>One dial per day.</strong> With a range selected, the window shows one small dial per day in Monday to Sunday rows, above the session list. Every dial spans the same hours, from the earliest session start in the range to the latest session end (rounded out to whole hours, stated above the dials), so 14:00 sits in the same place on each. Each dial keeps the bars and the dose: the inner ring is the day's dose and the number inside it, coloured by the day's band ("&lt;1%" for a day that accrued less than half a percent). A day without sessions is an empty circle; today is labelled Today. Click a day to open its dial. A range with no sessions says so instead.</p>
 
-        <p class="prose"><strong>A longer range.</strong> Past six weeks the dials give way to one bar per week: its height is the average dose per day in that week, coloured by dose level. The dashed line is the daily limit, or a stated share of it when every week is far below. Click a bar to open that week.</p>
+        <p class="prose"><strong>A longer range.</strong> Past six weeks the whole range sits on one large dial with a bar per day: its length is the day's average level, its colour the zone that took the most time, and the number in the centre the average dose per day. Beside it, each month has a small dial of its own with its average dose per day inside. Point at a bar to read the day, click it to open that day, or click a month to see its days. Year selects twelve months, the current one included. Past two years the bars are weeks and each small dial is a year.</p>
 
-        <img src="images/screenshots/history-year.png" alt="The Audita History window with the last year selected: the three answers, one bar per week with the average dose per day, month names under them, and the session list" class="screenshot-full">
+        <img src="images/screenshots/history-year.png" alt="The Audita History window with the last year selected: the three answers, the year on one large dial with a bar per day and month names around it, and a small dial for each of the twelve months" class="screenshot-full">
 
         <p class="prose"><strong>One session.</strong> Click a session in the log to narrow the window to it. The header becomes a breadcrumb (the selection, then the session) with the session's time, length and its place in the day. The answers become the session's: <strong>Session dose</strong> with the day's running total before and after it, <strong>On target</strong> and <strong>Loudest</strong> for the session alone. The session's dial sits beside its level chart, and its row stays highlighted. Click the selection in the breadcrumb, or pick other days, to step back. The chevron at the end of a row opens the full session report; Export CSV exports the selected session alone.</p>
 
@@ -1060,7 +1060,7 @@
         <h3 id="selection-report">The Report</h3>
         <p class="prose"><strong>Report</strong> in the History window's header makes a PDF of what is selected:</p>
         <ul>
-            <li><strong>A range</strong>: the three answers, one dial per day (one bar per week past six weeks), a day-by-day table (sessions, time, dose, on target, loudest, and the average per day), and every session with its sparkline, grouped by day, newest first.</li>
+            <li><strong>A range</strong>: the three answers, one dial per day (one large dial and a dial per month past six weeks), a day-by-day table (sessions, time, dose, on target, loudest, and the average per day), and every session with its sparkline, grouped by day, newest first.</li>
             <li><strong>One day</strong>: the three answers, the day's dial, and the day's sessions.</li>
             <li><strong>One session</strong>: the <a href="#session-reports">session report</a>.</li>
         </ul>
