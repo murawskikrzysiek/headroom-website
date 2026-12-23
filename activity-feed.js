@@ -26,7 +26,14 @@
 
   function fmtDate(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
   function esc(s) { var n = document.createElement('div'); n.textContent = s == null ? '' : s; return n.innerHTML; }
-  function strip(html) { var n = document.createElement('div'); n.innerHTML = html || ''; return (n.textContent || '').replace(/\s+/g, ' ').trim(); }
+  /* Plain text of a release note. The notes carry a <style> block for Sparkle's
+     update window, and textContent would include its rules; section headings
+     (New, Improved, Fixed) mean nothing in a one-line summary. */
+  function strip(html) {
+    var body = new DOMParser().parseFromString('<body>' + (html || ''), 'text/html').body;
+    body.querySelectorAll('style, script, h1, h2, h3, h4').forEach(function (n) { n.remove(); });
+    return body.textContent.replace(/\s+/g, ' ').trim();
+  }
   function truncate(s, n) { return s.length > n ? s.slice(0, n - 1).trim() + '\u2026' : s; }
 
   function fetchText(url) {
