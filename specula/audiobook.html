@@ -20,6 +20,7 @@
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="repair-demo.css?v=772f8e02">
 
     <script type="application/ld+json">
     {
@@ -116,6 +117,26 @@
                 <p class="prose-lead" style="margin-top: 22px;">A missing noise floor leaves the ACX check incomplete. Check that the speech regions leave some room tone to measure. <strong>Deliver to Audiobook</strong> makes ACX the primary target and keeps it checked, with Apple Podcasts and Spotify (Podcast) beside it. The card words a failure in ACX's terms: "Fails ACX (Audiobook) on the noise floor: −58.2 dB RMS. ACX requires a noise floor less than −60 dB RMS." A long narration under another category gets a note under Deliver to, such as "This is long-form speech in 12 chapters.", with a switch to Audiobook.</p>
             </div>
         </div>
+    </section>
+
+    <!-- Film -->
+    <section class="repair-film" id="watch" aria-labelledby="film-title">
+        <div class="repair-film__heading">
+            <h2 id="film-title">A quiet chapter, brought to the level of the others</h2>
+            <a href="guide.html#acx-and-level-chapters">Level chapters in the guide</a>
+        </div>
+        <div class="repair-film__screen">
+            <video width="1920" height="1080" controls playsinline preload="none" poster="level-chapters.webp" aria-labelledby="film-title">
+                <source src="level-chapters.mp4" type="video/mp4">
+                <track kind="captions" src="level-chapters.vtt" srclang="en" label="English">
+                <a href="level-chapters.mp4">Watch a quiet chapter leveled (MP4, 43 seconds)</a>
+            </video>
+            <button type="button" class="repair-film__play" hidden aria-label="Play the video: a quiet chapter leveled, 43 seconds">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                Watch <span>0:43</span>
+            </button>
+        </div>
+        <p>The chapter table shows which one is low. Level chapters gives each chapter its own gain. Try it in <strong>Help › Explore Specula › Find the quiet chapter</strong>.</p>
     </section>
 
     <!-- The workflow -->
@@ -303,5 +324,6 @@
 </div>
 
 <script src="../lightbox.js?v=90e23791"></script>
+<script src="film.js?v=cc7b7c90"></script>
 </body>
 </html>

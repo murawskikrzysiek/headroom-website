@@ -14,10 +14,14 @@ for (const name of ['index', 'audiobook', 'automation', 'compare', 'compliance',
 
 const demo = html => html.match(/<section class="repair".*?<\/section>/s)[0];
 const films = {
-    index: ['reduce-noise', 'compare-mixes', 'level-speech'],
+    index: ['check-a-mix', 'fade-in', 'compare-mixes', 'level-chapters', 'level-speech', 'reduce-noise', 'check-input'],
     repair: ['reduce-noise', 'remove-hum', 'rebuild-peaks', 'remove-clicks', 'wand-repair'],
     compare: ['compare-mixes'],
-    podcast: ['level-speech']
+    podcast: ['level-speech'],
+    mastering: ['check-a-mix'],
+    editing: ['fade-in'],
+    audiobook: ['level-chapters'],
+    recording: ['check-input']
 };
 for (const [page, names] of Object.entries(films)) {
     const html = read(page + '.html');

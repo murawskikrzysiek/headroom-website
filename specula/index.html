@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="../headroom.css?v=b596d917">
 
-    <link rel="stylesheet" href="repair-demo.css?v=333c589f">
+    <link rel="stylesheet" href="repair-demo.css?v=772f8e02">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -130,27 +130,49 @@
     <section class="cleanup" id="watch" data-films aria-labelledby="films-title">
         <h2 id="films-title">Watch Specula work</h2>
         <div class="repair__bar" role="group" aria-label="Film" hidden>
-            <button type="button" data-film="watch-repair" aria-pressed="true">Repair a recording</button>
-            <button type="button" data-film="watch-compare" aria-pressed="false">Compare mixes</button>
-            <button type="button" data-film="watch-speech" aria-pressed="false">Level a voice</button>
+            <button type="button" data-film="watch-inspect" aria-pressed="true">Inspect</button>
+            <button type="button" data-film="watch-edit" aria-pressed="false">Edit</button>
+            <button type="button" data-film="watch-compare" aria-pressed="false">Compare</button>
+            <button type="button" data-film="watch-chapters" aria-pressed="false">Chapters</button>
+            <button type="button" data-film="watch-speech" aria-pressed="false">Speech</button>
+            <button type="button" data-film="watch-repair" aria-pressed="false">Repair</button>
+            <button type="button" data-film="watch-record" aria-pressed="false">Record</button>
         </div>
-        <div class="repair-film" id="watch-repair">
+        <div class="repair-film" id="watch-inspect">
             <div class="repair-film__heading">
-                <h3 id="watch-repair-title">A fan behind a voice</h3>
-                <a href="repair.html">All repairs</a>
+                <h3 id="watch-inspect-title">A mix checked for delivery</h3>
+                <a href="mastering.html">Mastering</a>
             </div>
             <div class="repair-film__screen">
-                <video width="1920" height="1080" controls playsinline preload="none" poster="reduce-noise.webp" aria-labelledby="watch-repair-title">
-                    <source src="reduce-noise.mp4" type="video/mp4">
-                    <track kind="captions" src="reduce-noise.vtt" srclang="en" label="English">
-                    <a href="reduce-noise.mp4">Watch a fan lowered behind a voice (MP4, 60 seconds)</a>
+                <video width="1920" height="1080" controls playsinline preload="none" poster="check-a-mix.webp" aria-labelledby="watch-inspect-title">
+                    <source src="check-a-mix.mp4" type="video/mp4">
+                    <track kind="captions" src="check-a-mix.vtt" srclang="en" label="English">
+                    <a href="check-a-mix.mp4">Watch a mix checked for delivery (MP4, 44 seconds)</a>
                 </video>
-                <button type="button" class="repair-film__play" hidden aria-label="Play the video: a fan lowered behind a voice, 60 seconds">
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: a mix checked for delivery, 44 seconds">
                     <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
-                    Watch <span>1:00</span>
+                    Watch <span>0:44</span>
                 </button>
             </div>
-            <p>De-noise learns the fan from two seconds without speech, then lowers it in the whole recording. <a href="repair.html#de-hum">De-hum</a>, <a href="repair.html#de-clip">De-clip</a> and <a href="repair.html#de-click">De-click</a> have films of their own.</p>
+            <p>The delivery card reads the loudness and the true peak against the target. Hold <kbd>⌘</kbd> and drag across the spectrum to hear one range on its own, or everything but that range.</p>
+        </div>
+        <div class="repair-film" id="watch-edit">
+            <div class="repair-film__heading">
+                <h3 id="watch-edit-title">A fade on the first note</h3>
+                <a href="editing.html">Editing</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="fade-in.webp" aria-labelledby="watch-edit-title">
+                    <source src="fade-in.mp4" type="video/mp4">
+                    <track kind="captions" src="fade-in.vtt" srclang="en" label="English">
+                    <a href="fade-in.mp4">Watch a fade on the first note of a guitar (MP4, 44 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: a fade on the first note of a guitar, 44 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:44</span>
+                </button>
+            </div>
+            <p>Select the first note, choose Fade In and a Linear curve, then compare it with the original.</p>
         </div>
         <div class="repair-film" id="watch-compare">
             <div class="repair-film__heading">
@@ -170,6 +192,24 @@
             </div>
             <p>Match plays both at the same loudness. The blind test hides their names until you have picked one.</p>
         </div>
+        <div class="repair-film" id="watch-chapters">
+            <div class="repair-film__heading">
+                <h3 id="watch-chapters-title">A quiet chapter, brought to the level of the others</h3>
+                <a href="audiobook.html">Audiobook</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="level-chapters.webp" aria-labelledby="watch-chapters-title">
+                    <source src="level-chapters.mp4" type="video/mp4">
+                    <track kind="captions" src="level-chapters.vtt" srclang="en" label="English">
+                    <a href="level-chapters.mp4">Watch a quiet chapter leveled (MP4, 43 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: a quiet chapter leveled, 43 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:43</span>
+                </button>
+            </div>
+            <p>The chapter table shows which one is low. Level chapters gives each chapter its own gain.</p>
+        </div>
         <div class="repair-film" id="watch-speech">
             <div class="repair-film__heading">
                 <h3 id="watch-speech-title">A quiet phrase, before and after Apply</h3>
@@ -188,7 +228,43 @@
             </div>
             <p>Level Dialogue brings up the phrase where the narrator drops away.</p>
         </div>
-        <p>The recordings in all three films come with the app, in <strong>Help › Explore Specula</strong>.</p>
+        <div class="repair-film" id="watch-repair">
+            <div class="repair-film__heading">
+                <h3 id="watch-repair-title">A fan behind a voice</h3>
+                <a href="repair.html">All repairs</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="reduce-noise.webp" aria-labelledby="watch-repair-title">
+                    <source src="reduce-noise.mp4" type="video/mp4">
+                    <track kind="captions" src="reduce-noise.vtt" srclang="en" label="English">
+                    <a href="reduce-noise.mp4">Watch a fan lowered behind a voice (MP4, 60 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: a fan lowered behind a voice, 60 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>1:00</span>
+                </button>
+            </div>
+            <p>De-noise learns the fan from two seconds without speech, then lowers it in the whole recording. <a href="repair.html#de-hum">De-hum</a>, <a href="repair.html#de-clip">De-clip</a> and <a href="repair.html#de-click">De-click</a> have films of their own.</p>
+        </div>
+        <div class="repair-film" id="watch-record">
+            <div class="repair-film__heading">
+                <h3 id="watch-record-title">The microphone and the room, before a take</h3>
+                <a href="recording.html">Recording</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="check-input.webp" aria-labelledby="watch-record-title">
+                    <source src="check-input.mp4" type="video/mp4">
+                    <track kind="captions" src="check-input.vtt" srclang="en" label="English">
+                    <a href="check-input.mp4">Watch the microphone and the room checked before a take (MP4, 33 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: the microphone and the room checked before a take, 33 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:33</span>
+                </button>
+            </div>
+            <p>The room check takes five quiet seconds. Then read a line and watch the peaks.</p>
+        </div>
+        <p>Try each one yourself in <strong>Help › Explore Specula</strong>. The recordings are included, and the Record guide uses your own microphone.</p>
     </section>
 
     <!-- Hero shot -->

@@ -134,9 +134,9 @@
 .cleanup { scroll-margin-top: 85px; padding: 32px 0; border-top: 1px solid var(--border); }
 .cleanup > h2 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.02em; }
 .cleanup > p { color: var(--text-2); font-size: 0.94rem; margin-top: 10px; max-width: 76ch; }
-.cleanup .repair__bar { max-width: 560px; }
+.cleanup .repair__bar { flex-wrap: wrap; max-width: 720px; }
 .cleanup .repair__bar[hidden], .cleanup .repair-film[hidden] { display: none; }
-.cleanup .repair__bar button:last-child { flex: 1; }
+.cleanup .repair__bar button { flex: 1 0 auto; padding-inline: 12px; }
 .cleanup .repair__bar :focus-visible { outline: 2px solid white; outline-offset: 4px; }
 .cleanup .repair-film { padding: 22px 0 0; }
 .cleanup .repair-film + p { margin-top: 14px; }
