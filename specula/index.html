@@ -131,6 +131,7 @@
         <h2 id="films-title">Watch Specula work</h2>
         <div class="repair__bar" role="group" aria-label="Film" hidden>
             <button type="button" data-film="watch-inspect" aria-pressed="true">Inspect</button>
+            <button type="button" data-film="watch-loudness" aria-pressed="false">Loudness</button>
             <button type="button" data-film="watch-edit" aria-pressed="false">Edit</button>
             <button type="button" data-film="watch-compare" aria-pressed="false">Compare</button>
             <button type="button" data-film="watch-chapters" aria-pressed="false">Chapters</button>
@@ -155,6 +156,24 @@
                 </button>
             </div>
             <p>The delivery card reads the loudness and the true peak against the target. Hold <kbd>⌘</kbd> and drag across the spectrum to hear one range on its own, or everything but that range.</p>
+        </div>
+        <div class="repair-film" id="watch-loudness">
+            <div class="repair-film__heading">
+                <h3 id="watch-loudness-title">Find where a recording goes over</h3>
+                <a href="compliance.html">Compliance</a>
+            </div>
+            <div class="repair-film__screen">
+                <video width="1920" height="1080" controls playsinline preload="none" poster="find-overshoots.webp" aria-labelledby="watch-loudness-title">
+                    <source src="find-overshoots.mp4" type="video/mp4">
+                    <track kind="captions" src="find-overshoots.vtt" srclang="en" label="English">
+                    <a href="find-overshoots.mp4">Watch the overshoots found in a recording (MP4, 50 seconds)</a>
+                </video>
+                <button type="button" class="repair-film__play" hidden aria-label="Play the video: finding where a recording goes over its limits, 50 seconds">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                    Watch <span>0:50</span>
+                </button>
+            </div>
+            <p>Type a true peak, short-term or momentary limit under the loudness graph. Specula marks every place over it on the waveform and counts them.</p>
         </div>
         <div class="repair-film" id="watch-edit">
             <div class="repair-film__heading">
@@ -264,7 +283,7 @@
             </div>
             <p>The room check takes five quiet seconds. Then read a line, watch the peaks and press the red button. The take draws as it records and opens as a new file.</p>
         </div>
-        <p>Try each one yourself in <strong>Help › Explore Specula</strong>. The recordings are included, and the Record guide uses your own microphone.</p>
+        <p>Every film here except Loudness has a guide to try in <strong>Help › Explore Specula</strong>. The recordings are included, and the Record guide uses your own microphone.</p>
     </section>
 
     <!-- Hero shot -->
