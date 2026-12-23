@@ -1243,7 +1243,7 @@ open "lyra://mute/toggle"</code></pre>
         <p class="prose">Out of scope, in case any of these are dealbreakers:</p>
 
         <ul>
-            <li><strong>Headphone (HP) volume.</strong> The HP LEVEL knob on Apollo Twin X is a <strong>hardware-only analog control</strong>. It produces no events on the UA Mixer Engine protocol; there's nothing to read or write. Lyra controls only the Monitor (speaker) output.</li>
+            <li><strong>Headphone (HP) volume.</strong> Lyra controls only the Monitor (speaker) output. Set the headphone level with the knob on the interface.</li>
             <li><strong>Per-app or system volume.</strong> Lyra changes the interface's monitor level, full stop. macOS's per-app volume and the CoreAudio output volume scalar are untouched.</li>
             <li><strong>Cue / line / aux outputs.</strong> Lyra controls the monitor output only. Cue outputs and aux faders aren't part of Lyra's scope.</li>
             <li><strong>Other brands.</strong> Lyra works with Universal Audio Apollo and Volt Gen 2 interfaces only. It does not work with RME TotalMix FX, MOTU CueMix, Focusrite Control, etc.</li>
