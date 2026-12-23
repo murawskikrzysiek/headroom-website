@@ -19,7 +19,8 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
+    <link rel="stylesheet" href="repair-demo.css?v=772f8e02">
 
     <script type="application/ld+json">
     {
@@ -32,7 +33,7 @@
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -61,6 +62,20 @@
 </div>
 
 <div class="container">
+    <nav class="wfnav" aria-label="Specula workflows">
+        <a class="chip" href="repair.html">Repair</a>
+        <a class="chip" href="editing.html">Editing</a>
+        <a class="chip" href="recording.html">Recording</a>
+        <a class="chip" href="podcast.html">Podcast</a>
+        <a class="chip" href="audiobook.html">Audiobook</a>
+        <a class="chip" href="mastering.html">Mastering</a>
+        <a class="chip" href="songs.html">Songs</a>
+        <a class="chip is-active" href="compare.html" aria-current="page">Compare</a>
+        <a class="chip" href="compliance.html">Compliance</a>
+        <a class="chip" href="automation.html">Batch</a>
+        <a class="chip" href="routing.html">Monitoring</a>
+    </nav>
+    <script>(n => { const c = n.querySelector('[aria-current]'); n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('.wfnav'));</script>
         <header class="app-hero">
         <div class="app-hero__iconwrap">
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">
@@ -72,10 +87,10 @@
                 Half a dB of level reads as better to the ear. The Compare task holds up to six versions of a mix or a master, level-matched by integrated loudness and aligned to the sample, with every reading in one matrix beside its difference from A. The residual, A minus a version, plays and draws what the two do not share.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#compare">Read the Compare guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#compare">Read the Compare guide</a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tasks this workflow uses">
                 <span class="taskstrip__label">Task</span>
                 <a class="chip" href="guide.html#compare">Compare <kbd>⌘3</kbd></a>
@@ -108,6 +123,26 @@
         </div>
     </section>
 
+    <!-- Film -->
+    <section class="repair-film" id="watch" aria-labelledby="film-title">
+        <div class="repair-film__heading">
+            <h2 id="film-title">Two mixes, matched and compared blind</h2>
+            <a href="guide.html#blind-test">Blind test in the guide</a>
+        </div>
+        <div class="repair-film__screen">
+            <video width="1920" height="1080" controls playsinline preload="none" poster="compare-mixes.webp" aria-labelledby="film-title">
+                <source src="compare-mixes.mp4" type="video/mp4">
+                <track kind="captions" src="compare-mixes.vtt" srclang="en" label="English">
+                <a href="compare-mixes.mp4">Watch two mixes compared blind (MP4, 53 seconds)</a>
+            </video>
+            <button type="button" class="repair-film__play" hidden aria-label="Play the video of two mixes compared blind, 53 seconds">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                Watch <span>0:53</span>
+            </button>
+        </div>
+        <p>Both recordings come with the app, in <strong>Help › Explore Specula › Which mix sounds better?</strong></p>
+    </section>
+
     <!-- The workflow -->
     <section class="section section--bordered">
         <div class="section__grid">
@@ -120,6 +155,7 @@
                 <div class="feature-row"><div class="feature-row__k">2. Match the level</div><div class="feature-row__v"><strong>Match</strong> in the task bar (Compare › Level Match) plays every slot at A's integrated loudness, and the residual subtracts at the same gain. The slot card in the sidebar shows the gain it applies, and <strong>Trim</strong> adds a hand offset, typed or in steps of 0.1 and 1 dB, up to ±24 dB.</div></div>
                 <div class="feature-row"><div class="feature-row__k">3. Align to the sample</div><div class="feature-row__v"><strong>Align</strong> (Compare › Auto-Align to A) cross-correlates the slot with A, first on a decimated signal to find the offset and then at the full rate to land on the sample, for takes that start within about 5 seconds of each other. The slot card's nudges move it by a sample or a millisecond, and its offset takes a typed value in samples. <strong>Invert polarity</strong> flips the slot.</div></div>
                 <div class="feature-row"><div class="feature-row__k">4. Listen to the residual</div><div class="feature-row__v"><strong>Residual</strong> in the task bar, or <kbd>D</kbd> (Playback › Listen to the Residual), swaps the slot in front for A minus that slot: it plays and draws the residual, and the sidebar shows the residual's own peak and RMS. With the level matched, two versions of the same master net out to near silence, and what stays above it is what changed. A change to the slot's offset, gain, polarity or level match, or an Align, computes the residual again. Export Residual… (<kbd>⌃⌘E</kbd>) writes it as a WAV, and the export sheet can write it beside the reports.</div></div>
+                <div class="feature-row"><div class="feature-row__k">5. Pick one blind</div><div class="feature-row__v">This tests preference. With two versions, even five matching picks out of five happen by chance 6.25% of the time. For a longer comparison choose ten rounds. Select the passage, turn on <strong>Loop</strong> (<kbd>L</kbd>) and switch while it plays: every slot repeats the same few seconds, also after Align, and a switch crossfades over 10 ms so it never clicks mid-phrase. <strong>Blind Test</strong> in the task bar numbers the versions in a random order and hides their names and readings until you pick one, with level match on, over 1, 5 or 10 rounds. With several rounds, the tally says whether your favourite's lead is more than chance. <a href="guide.html#blind-test">Blind test</a></div></div>
             </div>
         </div>
     </section>
@@ -134,7 +170,7 @@
                     <figcaption><strong>The residual.</strong> A minus B, level-matched, with its own peak and RMS in the sidebar.</figcaption>
                 </figure>
                 <figure class="shot">
-                    <picture><source srcset="specula-compare-matrix.webp" type="image/webp"><img src="specula-compare-matrix.png" width="1320" height="696" alt="The Compare matrix: a column per slot with integrated loudness, true peak, sample peak, LRA, DR and max momentary and short-term, each with its difference from A, and a Residual row." loading="lazy" decoding="async"></picture>
+                    <picture><source srcset="specula-compare-matrix.webp" type="image/webp"><img src="specula-compare-matrix.png" width="1640" height="692" alt="The Compare matrix: a column per slot with integrated loudness, true peak, sample peak, LRA, DR and max momentary and short-term, each with its difference from A, and a Residual row." loading="lazy" decoding="async"></picture>
                     <figcaption><strong>The matrix.</strong> A column per slot, each reading beside its difference from A, and a Residual row.</figcaption>
                 </figure>
                 <figure class="shot">
@@ -220,7 +256,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead">"Better or just louder?" has an answer that plays. With the versions level-matched and aligned, the residual is the change itself, on screen as a waveform and in the monitors as audio, and the matrix gives the numbers from the same comparison.</p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#compare" class="btn btn-primary">Read the Compare guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>
@@ -241,5 +277,6 @@
 </div>
 
 <script src="../lightbox.js?v=90e23791"></script>
+<script src="film.js?v=cc7b7c90"></script>
 </body>
 </html>

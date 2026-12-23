@@ -19,7 +19,8 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
+    <link rel="stylesheet" href="repair-demo.css?v=772f8e02">
 
     <script type="application/ld+json">
     {
@@ -32,7 +33,7 @@
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -61,6 +62,20 @@
 </div>
 
 <div class="container">
+    <nav class="wfnav" aria-label="Specula workflows">
+        <a class="chip" href="repair.html">Repair</a>
+        <a class="chip" href="editing.html">Editing</a>
+        <a class="chip" href="recording.html">Recording</a>
+        <a class="chip" href="podcast.html">Podcast</a>
+        <a class="chip is-active" href="audiobook.html" aria-current="page">Audiobook</a>
+        <a class="chip" href="mastering.html">Mastering</a>
+        <a class="chip" href="songs.html">Songs</a>
+        <a class="chip" href="compare.html">Compare</a>
+        <a class="chip" href="compliance.html">Compliance</a>
+        <a class="chip" href="automation.html">Batch</a>
+        <a class="chip" href="routing.html">Monitoring</a>
+    </nav>
+    <script>(n => { const c = n.querySelector('[aria-current]'); n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('.wfnav'));</script>
         <header class="app-hero">
         <div class="app-hero__iconwrap">
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">
@@ -72,10 +87,10 @@
                 ACX judges an audiobook chapter by chapter, so Specula does too. Under Deliver to Audiobook, ACX leads the verdict in its own words, and the Chapters task splits the book at its silences, measures every chapter's RMS, true peak and noise floor against ACX, and checks each against the book's own median loudness, which catches the one pickup that drifted.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#chapter">Read the Chapters guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#chapter">Read the Chapters guide</a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tasks this workflow uses">
                 <span class="taskstrip__label">Tasks</span>
                 <a class="chip" href="guide.html#chapter">Chapters <kbd>⌘4</kbd></a>
@@ -113,9 +128,29 @@
                     <div class="std-row"><span class="std-row__tag">ACX floor</span><span class="std-row__desc">A noise floor less than −60 dB RMS, measured over the blocks that are not speech.</span></div>
                 </div>
 
-                <p class="prose-lead" style="margin-top: 22px;"><strong>Deliver to Audiobook</strong> makes ACX the primary target and keeps it checked, with Apple Podcasts and Spotify (Podcast) beside it. The card words a failure in ACX's terms: "Fails ACX (Audiobook) on the noise floor: −58.2 dB RMS. ACX requires a noise floor less than −60 dB RMS." A long narration under another category gets a note under Deliver to, such as "This is long-form speech in 12 chapters.", with a switch to Audiobook.</p>
+                <p class="prose-lead" style="margin-top: 22px;">A missing noise floor leaves the ACX check incomplete. Check that the speech regions leave some room tone to measure. <strong>Deliver to Audiobook</strong> makes ACX the primary target and keeps it checked, with Apple Podcasts and Spotify (Podcast) beside it. The card words a failure in ACX's terms: "Fails ACX (Audiobook) on the noise floor: −58.2 dB RMS. ACX requires a noise floor less than −60 dB RMS." A long narration under another category gets a note under Deliver to, such as "This is long-form speech in 12 chapters.", with a switch to Audiobook.</p>
             </div>
         </div>
+    </section>
+
+    <!-- Film -->
+    <section class="repair-film" id="watch" aria-labelledby="film-title">
+        <div class="repair-film__heading">
+            <h2 id="film-title">A quiet chapter, brought to the level of the others</h2>
+            <a href="guide.html#acx-and-level-chapters">Level chapters in the guide</a>
+        </div>
+        <div class="repair-film__screen">
+            <video width="1920" height="1080" controls playsinline preload="none" poster="level-chapters.webp" aria-labelledby="film-title">
+                <source src="level-chapters.mp4" type="video/mp4">
+                <track kind="captions" src="level-chapters.vtt" srclang="en" label="English">
+                <a href="level-chapters.mp4">Watch a quiet chapter leveled (MP4, 43 seconds)</a>
+            </video>
+            <button type="button" class="repair-film__play" hidden aria-label="Play the video: a quiet chapter leveled, 43 seconds">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                Watch <span>0:43</span>
+            </button>
+        </div>
+        <p>The chapter table shows which one is low. Level chapters gives each chapter its own gain. Try it in <strong>Help › Explore Specula › Find the quiet chapter</strong>.</p>
     </section>
 
     <!-- The workflow -->
@@ -220,7 +255,7 @@
             <h2 class="label">Fix what's flagged, in the same app</h2>
             <div style="max-width: 640px;">
                 <p class="prose-lead">Each red cell points at its fix, and the two flags that bounce the most audiobooks each have one.</p>
-                <p class="prose-lead" style="margin-top: 14px;"><strong>A noise floor at or over −60 dB RMS</strong> is a common ACX rejection, and a uniform gain cannot fix it: raising the voice raises the room tone with it. <strong>Level dialogue</strong>, in the Speech task's sidebar, works from the other side. Using the corrected speech regions, it ducks the tone between phrases first and then lifts the voice to a target, so the floor lands lower while the narration comes up, and before Apply it predicts the dialogue loudness and the floor, with the floor against ACX. It covers a floor that just misses, a dB or two over the line; hiss in the capture needs a new take.</p>
+                <p class="prose-lead" style="margin-top: 14px;"><strong>A noise floor at or over −60 dB RMS</strong> is a common ACX rejection, and a uniform gain cannot fix it: raising the voice raises the room tone with it. <strong>Level dialogue</strong>, in the Speech task's sidebar, works from the other side. To lower only the room tone between phrases, turn off both checkboxes and check the predicted floor before Apply. To bring quiet words up too, leave <strong>Balance quiet phrases</strong> on and set the peak ceiling for your book. Check the measured result after Apply. Noise under the voice remains audible; <a href="repair.html#de-noise">De-noise</a> lowers a steady one.</p>
                 <p class="prose-lead" style="margin-top: 14px;"><strong>A chapter that drifts off the book's loudness</strong> is the consistency flag, and <strong>Level chapters</strong>, in the Chapters task's sidebar, is the one-move fix: each chapter's gain to the book's median or to a fixed target, in the metric the chapters are compared by (RMS, ACX's, or LUFS), shown chapter by chapter before Apply, with a true-peak ceiling that starts at −3.1 dBTP for ACX. Chapters › Level Chapters (<kbd>⇧⌘L</kbd>) applies it as one edit. A true peak at or over −3 dBTP takes the card's <strong>Limit peaks to −3.1 dBTP</strong>, which trims the overshoots and leaves the chapter levels. Every fix is an edit in the Edit task's History. <a href="editing.html">The editing workflow</a></p>
             </div>
         </div>
@@ -242,7 +277,7 @@
             <h2 class="label">In the app</h2>
             <div class="shots shots--tight" style="padding-bottom: 0;">
                 <figure class="shot">
-                    <picture><source srcset="specula-level-chapters-panel.webp" type="image/webp"><img src="specula-level-chapters-panel.png" width="496" height="732" alt="The Level chapters panel: the book's median or a fixed target, the true-peak ceiling, and each chapter's level now, its gain and its level after." loading="lazy" decoding="async"></picture>
+                    <picture><source srcset="specula-level-chapters-panel.webp" type="image/webp"><img src="specula-level-chapters-panel.png" width="496" height="724" alt="The Level chapters panel: the book's median or a fixed target, the true-peak ceiling, and each chapter's level now, its gain and its level after." loading="lazy" decoding="async"></picture>
                     <figcaption><strong>Even out the book.</strong> Each chapter's gain to the book's median or a fixed target, before Apply.</figcaption>
                 </figure>
                 <figure class="shot">
@@ -250,8 +285,8 @@
                     <figcaption><strong>After leveling.</strong> The same book with every chapter inside ACX's window.</figcaption>
                 </figure>
                 <figure class="shot">
-                    <picture><source srcset="specula-part-speech.webp" type="image/webp"><img src="specula-part-speech.png" width="496" height="480" alt="The Level dialogue panel: the room tone duck, the lift to a target, and the dialogue loudness and noise floor now and predicted, with the floor against ACX." loading="lazy" decoding="async"></picture>
-                    <figcaption><strong>Fix the noise floor.</strong> Level dialogue ducks the room tone between phrases, with its prediction against ACX.</figcaption>
+                    <picture><source srcset="specula-part-speech.webp" type="image/webp"><img src="specula-part-speech.png" width="496" height="568" alt="The Level Dialogue panel with Balance quiet phrases on and predicted dialogue loudness and noise floor." loading="lazy" decoding="async"></picture>
+                    <figcaption><strong>Fix the noise floor.</strong> Level dialogue predicts the room tone between phrases. Choose Audiobook for the ACX floor check.</figcaption>
                 </figure>
                 <figure class="shot shot--mid">
                     <picture><source srcset="specula-report-chapters.webp" type="image/webp"><img src="specula-report-chapters.png" width="2206" height="3348" alt="A Specula PDF report's chapter table: ACX, Consistency and Details columns, each ACX cell green or red." loading="lazy" decoding="async"></picture>
@@ -282,7 +317,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead">The chapter table says which chapters clear ACX and which do not, and the two flags that bounce the most books each have a one-move fix: <strong>Level dialogue</strong> for a marginal room-tone floor, <strong>Level chapters</strong> for the chapter that drifts off the book's loudness.</p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#chapter" class="btn btn-primary">Read the Chapters guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>
@@ -303,5 +338,6 @@
 </div>
 
 <script src="../lightbox.js?v=90e23791"></script>
+<script src="film.js?v=cc7b7c90"></script>
 </body>
 </html>

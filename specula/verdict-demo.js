@@ -117,7 +117,7 @@
         li.title = a.text;
         li.appendChild(el('span', 'vcard__also-name', a.name));
         li.appendChild(el('span', 'vcard__also-short tone--' + a.tone, a.short));
-        if (a.fixes.length) li.appendChild(el('span', 'vcard__also-fix', 'Fix'));
+        if (a.fixes.length) li.appendChild(el('span', 'vcard__also-fix', 'Options'));
         list.appendChild(li);
       });
       card.appendChild(list);

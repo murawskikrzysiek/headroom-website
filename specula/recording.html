@@ -19,7 +19,8 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
+    <link rel="stylesheet" href="repair-demo.css?v=772f8e02">
 
     <script type="application/ld+json">
     {
@@ -32,7 +33,7 @@
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -61,6 +62,20 @@
 </div>
 
 <div class="container">
+    <nav class="wfnav" aria-label="Specula workflows">
+        <a class="chip" href="repair.html">Repair</a>
+        <a class="chip" href="editing.html">Editing</a>
+        <a class="chip is-active" href="recording.html" aria-current="page">Recording</a>
+        <a class="chip" href="podcast.html">Podcast</a>
+        <a class="chip" href="audiobook.html">Audiobook</a>
+        <a class="chip" href="mastering.html">Mastering</a>
+        <a class="chip" href="songs.html">Songs</a>
+        <a class="chip" href="compare.html">Compare</a>
+        <a class="chip" href="compliance.html">Compliance</a>
+        <a class="chip" href="automation.html">Batch</a>
+        <a class="chip" href="routing.html">Monitoring</a>
+    </nav>
+    <script>(n => { const c = n.querySelector('[aria-current]'); n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('.wfnav'));</script>
         <header class="app-hero">
         <div class="app-hero__iconwrap">
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">
@@ -72,10 +87,10 @@
                 The Record task records from any input into a new file or into the open one: on the end, at the playhead, or punched in over a stretch. While the input is armed, a room check reads the room's floor the way the file's noise floor will be measured and judges it against ACX's limit, so a humming fridge or a laptop fan shows before a chapter is recorded.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#record">Read the Record guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#record">Read the Record guide</a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tasks this workflow uses">
                 <span class="taskstrip__label">Task</span>
                 <a class="chip" href="guide.html#record">Record <kbd>⌘7</kbd></a>
@@ -103,7 +118,7 @@
                 <p class="display" style="font-size: 1.45rem; font-weight: 650; color: var(--text); letter-spacing: -0.02em; line-height: 1.3;">
                     ACX wants a noise floor less than −60 dB RMS, and the floor is set in the room, before the first word.
                 </p>
-                <p class="prose-lead" style="margin-top: 22px;">Level dialogue buys a few dB on a floor that just misses. Hiss, a fridge, a fan or traffic in the room cannot be leveled out of a narration. The <strong>room check</strong> reads that floor while the input is armed and nothing is recording, measured as the finished file's noise floor will be: the mono mix of the last five seconds, the 90th percentile of its 100 ms blocks. It reads <strong>Quiet enough for ACX</strong> or <strong>Too loud for ACX</strong>, and an input that delivers digital silence, such as a microphone without permission, reads <strong>No input signal</strong> instead of passing.</p>
+                <p class="prose-lead" style="margin-top: 22px;">Level dialogue buys a few dB on a floor that just misses. Hiss, a fridge, a fan or traffic in the room cannot be leveled out of a narration. <a href="repair.html#de-noise">De-noise</a> can lower a steady hiss or fan after the take, but traffic stays. The <strong>room check</strong> reads that floor while the input is armed and nothing is recording, measured as the finished file's noise floor will be: the mono mix of the last five seconds, the 90th percentile of its 100 ms blocks. It reads <strong>Quiet enough for ACX</strong> or <strong>Too loud for ACX</strong>, and an input that delivers digital silence, such as a microphone without permission, reads <strong>No input signal</strong> instead of passing.</p>
 
                 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px;">
                     <div class="std-row"><span class="std-row__tag">Meters</span><span class="std-row__desc">Each input channel's level and peak, the momentary loudness and the true peak, on Specula's own BS.1770 meter.</span></div>
@@ -113,6 +128,26 @@
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- Film -->
+    <section class="repair-film" id="watch" aria-labelledby="film-title">
+        <div class="repair-film__heading">
+            <h2 id="film-title">Check the microphone and the room, then record</h2>
+            <a href="guide.html#record">Record in the guide</a>
+        </div>
+        <div class="repair-film__screen">
+            <video width="1920" height="1080" controls playsinline preload="none" poster="check-input.webp" aria-labelledby="film-title">
+                <source src="check-input.mp4" type="video/mp4">
+                <track kind="captions" src="check-input.vtt" srclang="en" label="English">
+                <a href="check-input.mp4">Watch a microphone check, a room check and a recorded take (MP4, 57 seconds)</a>
+            </video>
+            <button type="button" class="repair-film__play" hidden aria-label="Play the video: a microphone check, a room check and a recorded take, 57 seconds">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                Watch <span>0:57</span>
+            </button>
+        </div>
+        <p>The room check takes five quiet seconds. Then read a line, watch the peaks and press the red button. The take draws as it records and opens as a new file. Try it in <strong>Help › Explore Specula › Check your live input</strong>.</p>
     </section>
 
     <!-- The workflow -->
@@ -149,7 +184,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead">The Record task checks the room against ACX's floor, keeps every take for a week, and punches a correction in without moving the rest of the file.</p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#record" class="btn btn-primary">Read the Record guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>
@@ -170,5 +205,6 @@
 </div>
 
 <script src="../lightbox.js?v=90e23791"></script>
+<script src="film.js?v=cc7b7c90"></script>
 </body>
 </html>

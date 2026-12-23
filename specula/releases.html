@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Specula Release Notes - Version History &amp; Changelog</title>
   <link rel="canonical" href="https://headroomstudio.dev/specula/releases.html">
-  <meta name="description" content="Version history for Specula, the audio analysis and EBU R128 loudness metering app for macOS.">
+  <meta name="description" content="Specula 2.1 for macOS adds guided tutorials, a blind listening test and phrase levelling. Read the changes and fixes for each version.">
   <meta property="og:title" content="Specula Release Notes">
   <meta property="og:description" content="Version history for Specula, the macOS audio analyser and EBU R128 / BS.1770-4 loudness meter.">
   <meta property="og:image" content="https://headroomstudio.dev/specula/og.png">
@@ -67,12 +67,46 @@
     <div class="app-icon"><img src="icon.png" alt="Specula"></div>
     <div>
       <div class="app-name">Specula</div>
-      <div class="app-sub">Audio analysis &amp; loudness metering for macOS</div>
+      <div class="app-sub">Audio repair and analysis for macOS</div>
     </div>
   </header>
 
+  <section class="release" id="v2.1">
+    <div class="release-header"><span class="version">Version 2.1</span><span class="date">December 2026</span><span class="badge-new">Latest</span></div>
+    <ul class="changes">
+      <li><span class="tag tag-new">New</span><span><strong>Explore Specula.</strong> Open Help › Explore Specula or choose All examples on the start screen. Each of the seven tasks has a guided tutorial, and so do De-noise, De-hum, De-clip and De-click. All but Record use recordings included with the app. Record checks your live input and room noise. <a href="guide.html#explore-specula">See all the exercises</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Spectral repair.</strong> Use the Wand to select a chair squeak over an acoustic guitar, then add its harmonics. On your own recording, select a passage in Inspect or Edit and choose Repair in Spectral. <a href="repair.html#watch">Watch the repair (0:54)</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>De-noise in Spectral.</strong> Select a passage with the noise alone and press Learn. Specula then lowers that noise in the whole file or in a selection: hiss, air conditioning, a fan. Reduction sets how far, 12 dB to start. The result and the noise alone can both be heard before Apply, which is one undo step. The command line has it as <code>edit --denoise START:END</code>. <a href="repair.html#de-noise">Watch De-noise (1:00)</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>De-hum in Spectral.</strong> Find Hum measures mains hum and its harmonics in the selection's time span or the whole file, and follows the hum as it drifts. The result and the hum alone can both be heard before Apply, which is one undo step. The command line has it as <code>edit --dehum auto</code>. The canvas marks the harmonics it will take out. <a href="repair.html#de-hum">Watch De-hum (0:52)</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>De-clip in Spectral.</strong> Find Clipping finds peaks that were cut flat, at whatever level they sit, and rebuilds them from the audio around them. It handles badly overloaded recordings too, where the peaks went 20 dB or more over the limit. Only the clipped samples change. The result and the added part can both be heard before Apply, which is one undo step. Rebuilt peaks can go over 0 dBFS, and the card says when they do. The command line has it as <code>edit --declip</code>. <a href="repair.html#de-clip">Watch De-clip (0:57)</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>De-click in Spectral.</strong> Find Clicks finds record crackle, digital ticks and other clicks up to 5 ms long and writes the audio that was under them. Only the samples of a click change. The result and the clicks alone can both be heard before Apply, which is one undo step. The command line has it as <code>edit --declick</code>. <a href="repair.html#de-click">Watch De-click (0:57)</a></span></li>
+      <li><span class="tag tag-new">New</span><span><strong>The playhead follows previews in Spectral.</strong> Solo, Original, Result, Removed and the previews of the clean-up functions show where they play, and a zoomed view follows them.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Selecting time in Spectral.</strong> The waveform strip is taller and brighter, and a drag on it selects a time span over every frequency. A click on the strip, or on the canvas with the rectangle or lasso, places the playhead and keeps the selection; Esc clears it. ⌃-drag on the canvas moves the playhead with every tool.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Original in Spectral.</strong> Press O to hear and see the audio before your edits at the same position, and again to come back. It works after several edits and while playing.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>A resizable waveform in Spectral.</strong> Drag the line under the waveform strip to set its height, and ⌥-scroll over it to zoom the amplitude. It stays sharp down to single samples.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Clicks and clipped peaks are marked.</strong> After Find, the waveform strip shows where each one is. The spectrogram shows them too when there is room between them.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Audition a repair.</strong> Loop Original, Result or Removed with up to half a second on either side. Solo isolates your selection. Removed plays the difference between Original and Result, including the fades. Compare a short repair after Apply or undo it from the panel.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Blind test in Compare.</strong> Listen at matched loudness with the file names and readings hidden. Specula shows the same reference waveform for every take. Pick a favourite once or run 5 or 10 rounds. The choices get new numbers each round. The tally shows how often you picked each file. <a href="guide.html#blind-test">How the blind test works</a></span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>A 14-day trial.</strong> The trial now lasts 14 days instead of 7, counted from the first launch. If your trial began less than 14 days ago, updating gives you the rest of the two weeks, even if it had already ended.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Level Dialogue.</strong> Speech and Edit now raise quiet phrases by default, even within a single speech region. You can set an overall dialogue target separately. Turn both options off to reduce room tone alone.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Compare.</strong> A 10 ms crossfade smooths playback when you switch files. The waveform and slot controls stay in place even if only one file has song sections. The matrix fits the window and shows source levels.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Review a delivery.</strong> In Check a Folder, filter by Needs attention and open a file from its row. In Chapters, jump to the first chapter that fails ACX. Speech and Record show the ACX noise floor check for audiobooks. The Options menu lists fixes for each additional target. Export separates audio files from reports.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Metadata stays in your WAV files.</strong> Save, Save As, Export and the command line keep Broadcast Wave (bext), iXML, cue points and tags. Trim the start of a take and its timecode moves with it, as do the cue points.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Save and Save As.</strong> Specula names any metadata a save can't keep and asks first. If the volume has no Trash, the original stays beside the edit. The command line requires <code>--allow-metadata-loss</code> to replace such a file in place.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Delivery checks.</strong> Spotify Normal limits upward gain to the available peak headroom for individual tracks. Apple Podcasts checks overall episode loudness. An ACX check with missing measurements can no longer pass.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Loops after Align.</strong> A loop in Compare now follows each file’s alignment offset so every take repeats the same passage.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Save As.</strong> File › Save As works on a file you haven't edited, like the Save As button, so corrected speech regions can go to a new file.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Opening a shorter file in Spectral.</strong> Specula could quit when a selection from a longer file was still in place. It could also quit when undoing an edit in Spectral made the file shorter than the selection.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Readouts under the pointer.</strong> The waveform's readout no longer covers the buttons over a selection, and the Spectral readout no longer overlaps the selection's own.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Spectrum band labels.</strong> The two frequencies of a narrow band no longer overlap; they move outside its edges.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Chapter map.</strong> In a low window the map no longer cuts the top off the chapter names. Its text shrinks to fit.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Open Recent.</strong> A file refused because the trial has ended is no longer added to the list.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span><strong>Command line.</strong> The helper reports the installed app version when launched through a symbolic link. With <code>--no-vad</code>, dialogue loudness and noise floor stay unavailable.</span></li>
+    </ul>
+  </section>
+
   <section class="release" id="v2.0.2">
-    <div class="release-header"><span class="version">Version 2.0.2</span><span class="date">December 2026</span><span class="badge-new">Latest</span></div>
+    <div class="release-header"><span class="version">Version 2.0.2</span><span class="date">December 2026</span></div>
     <p class="prenote"><strong>Sales and licensing are moving.</strong> Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so over the coming months Headroom moves its sales and licensing onto its own systems. Your license keeps working with nothing to do. If anything about a license or a purchase looks wrong, write to <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> and we'll sort it out.</p>
     <ul class="changes">
       <li><span class="tag tag-new">New</span><span><strong>Headroom's own license server.</strong> Specula checks its license with Headroom's license server instead of Lemon Squeezy's. License keys and activations carry over as they are. The <a href="privacy.html">privacy page</a> lists what a check sends.</span></li>

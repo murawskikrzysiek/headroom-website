@@ -19,7 +19,7 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
 
     <script type="application/ld+json">
     {
@@ -32,7 +32,7 @@
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -61,6 +61,20 @@
 </div>
 
 <div class="container">
+    <nav class="wfnav" aria-label="Specula workflows">
+        <a class="chip" href="repair.html">Repair</a>
+        <a class="chip" href="editing.html">Editing</a>
+        <a class="chip" href="recording.html">Recording</a>
+        <a class="chip" href="podcast.html">Podcast</a>
+        <a class="chip" href="audiobook.html">Audiobook</a>
+        <a class="chip" href="mastering.html">Mastering</a>
+        <a class="chip" href="songs.html">Songs</a>
+        <a class="chip" href="compare.html">Compare</a>
+        <a class="chip" href="compliance.html">Compliance</a>
+        <a class="chip" href="automation.html">Batch</a>
+        <a class="chip is-active" href="routing.html" aria-current="page">Monitoring</a>
+    </nav>
+    <script>(n => { const c = n.querySelector('[aria-current]'); n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('.wfnav'));</script>
         <header class="app-hero">
         <div class="app-hero__iconwrap">
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">
@@ -72,10 +86,10 @@
                 A file's channel layout and the speakers on the desk rarely match. Specula puts an N→M routing matrix between the two: send any source channel to any output, trim each route in dB, set its phase, and switch the channel meters between the raw file and the routed result. Nothing done here touches the file. When the routing is right, render it to a new one.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#routing">Read the routing guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#routing">Read the routing guide</a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tools this workflow uses">
                 <span class="taskstrip__label">Tools</span>
                 <a class="chip" href="guide.html#routing">Output and Routing <kbd>⌥⌘O</kbd></a>
@@ -130,7 +144,7 @@
                 <div class="feature-row"><div class="feature-row__k">3. Or start from a preset</div><div class="feature-row__v">The preset bar applies a complete mapping in one click, filtered to the ones that fit the current file and device channel counts. <strong>Default</strong> restores the 1:1 identity routing from any state. <strong>Basic</strong> (any stereo file): L/R, Mono L, L+R to both, Swap L/R. <strong>5.1 downmix</strong> (6-ch file): Lo/Ro (BS.775 stereo), 5.1 to Mono. <strong>7.1 downmix</strong> (8-ch file): 7.1 to Lo/Ro, 7.1 to 5.1. <strong>Test</strong> (6-ch file): Ls/Rs solo, C/LFE solo. A preset is a complete replacement, not an overlay: it overwrites every output and mutes the ones it doesn't address.</div></div>
                 <div class="feature-row"><div class="feature-row__k">4. Meter PRE or POST</div><div class="feature-row__v"><strong>PRE / POST</strong>, beside the sidebar's Channels meters and in the Output and Routing window, switches what those meters show, and the Channels group names it. <strong>PRE</strong> meters the file's own channels. <strong>POST</strong> meters the routed output after the matrix's gains, so a fold-down shows the levels each speaker gets. The loudness readings and the delivery verdicts always measure the file.</div></div>
                 <div class="feature-row"><div class="feature-row__k">5. Render the routing to a file</div><div class="feature-row__v">When it sounds and meters right, <strong>Render to File…</strong> (in the Routing section header) turns the routing into a deliverable instead of an audition. Every per-route gain, phase and ±90° shift is applied exactly as it plays, computed offline. <strong>Only the routed outputs are written</strong>: a 5.1 → stereo fold renders a 2-channel file, not eight channels padded with silence. It saves as a new file (WAV, or CAF when the layout cannot be stored in WAV order) and refuses any name that would open the source file, another spelling or a hard link included.</div></div>
-                <div class="feature-row"><div class="feature-row__k">6. Fix what soloing turned up</div><div class="feature-row__v">Routing a channel to both speakers is often how a problem gets found. The <strong>Spectral</strong> task (<kbd>⌘6</kbd>) then edits multichannel files channel by channel: pick that channel from the channel menu, catch the noise on its spectrogram, and fix it in place. Every other channel is copied through unchanged. See the <a href="repair.html">spectral repair workflow</a>.</div></div>
+                <div class="feature-row"><div class="feature-row__k">6. Fix what soloing turned up</div><div class="feature-row__v">Routing a channel to both speakers is often how a problem gets found. The <strong>Spectral</strong> task (<kbd>⌘6</kbd>) then edits multichannel files channel by channel: pick that channel from the channel menu, catch the noise on its spectrogram, and fix it in place. Every other channel is copied through unchanged. See the <a href="repair.html">audio repair workflow</a>.</div></div>
             </div>
         </div>
     </section>
@@ -196,7 +210,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead">Any channel on any speaker, with per-route gain and phase, and meters on either side of the routing. The patch saves for next time or renders to a new file, and the open file is a read-only input to all of it.</p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#routing" class="btn btn-primary">Read the routing guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>

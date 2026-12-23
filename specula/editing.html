@@ -19,7 +19,8 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
+    <link rel="stylesheet" href="repair-demo.css?v=772f8e02">
 
     <script type="application/ld+json">
     {
@@ -32,7 +33,7 @@
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -61,6 +62,20 @@
 </div>
 
 <div class="container">
+    <nav class="wfnav" aria-label="Specula workflows">
+        <a class="chip" href="repair.html">Repair</a>
+        <a class="chip is-active" href="editing.html" aria-current="page">Editing</a>
+        <a class="chip" href="recording.html">Recording</a>
+        <a class="chip" href="podcast.html">Podcast</a>
+        <a class="chip" href="audiobook.html">Audiobook</a>
+        <a class="chip" href="mastering.html">Mastering</a>
+        <a class="chip" href="songs.html">Songs</a>
+        <a class="chip" href="compare.html">Compare</a>
+        <a class="chip" href="compliance.html">Compliance</a>
+        <a class="chip" href="automation.html">Batch</a>
+        <a class="chip" href="routing.html">Monitoring</a>
+    </nav>
+    <script>(n => { const c = n.querySelector('[aria-current]'); n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('.wfnav'));</script>
         <header class="app-hero">
         <div class="app-hero__iconwrap">
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">
@@ -72,10 +87,10 @@
                 A trim. A cut out of the middle. A fade. A LUFS normalize before upload. The Edit task runs jobs this size on the open file, from the keyboard or its task bar, keeps every edit in a history by name, and measures the file again after each one. Save As writes a new file; writing over the original is a setting.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#edit">Read the Edit guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#edit">Read the Edit guide</a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tasks this workflow uses">
                 <span class="taskstrip__label">Tasks</span>
                 <a class="chip" href="guide.html#edit">Edit <kbd>⌘2</kbd></a>
@@ -110,6 +125,26 @@
         </div>
     </section>
 
+    <!-- Film -->
+    <section class="repair-film" id="watch" aria-labelledby="film-title">
+        <div class="repair-film__heading">
+            <h2 id="film-title">A fade on the first note</h2>
+            <a href="guide.html#edit">Edit in the guide</a>
+        </div>
+        <div class="repair-film__screen">
+            <video width="1920" height="1080" controls playsinline preload="none" poster="fade-in.webp" aria-labelledby="film-title">
+                <source src="fade-in.mp4" type="video/mp4">
+                <track kind="captions" src="fade-in.vtt" srclang="en" label="English">
+                <a href="fade-in.mp4">Watch a fade on the first note of a guitar (MP4, 44 seconds)</a>
+            </video>
+            <button type="button" class="repair-film__play" hidden aria-label="Play the video: a fade on the first note of a guitar, 44 seconds">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3Z"/></svg>
+                Watch <span>0:44</span>
+            </button>
+        </div>
+        <p>Select the first note, choose Fade In and a Linear curve, then compare it with the original. Try it in <strong>Help › Explore Specula › Fade in the guitar</strong>.</p>
+    </section>
+
     <!-- The workflow -->
     <section class="section section--bordered">
         <div class="section__grid">
@@ -120,7 +155,7 @@
             <div>
                 <div class="feature-row"><div class="feature-row__k">1. Open the Edit task</div><div class="feature-row__v"><kbd>⌘2</kbd>, or Edit in the top bar. The task bar holds <strong>Cut</strong>, <strong>Trim</strong>, <strong>Fade In</strong>, <strong>Fade Out</strong> and <strong>Gain</strong>, a <strong>Loudness</strong> menu (Normalize…, Limit True Peak…, Level Dialogue…), a <strong>More</strong> menu (Silence…, Invert Phase, Remove DC Offset, Swap Left and Right, Split to Mono Files…), the <strong>Plugins</strong> drawer, Save and Save As. A selection shows its length over the waveform, with Cut, Trim, the fades, Gain −1 and +1 dB and Analyse beside it. Operations that take values open a small popover. Edit works on one file: it is unavailable in a Compare session of two or more files, and going from Edit to Compare asks first about unsaved edits and an unrendered plugin chain.</div></div>
                 <div class="feature-row"><div class="feature-row__k">2. Apply an operation</div><div class="feature-row__v">Each operation runs on the selection, or on the whole file without one. <strong>Trim</strong> crops to the selection (<kbd>⌘T</kbd>); <strong>Cut</strong> (<kbd>⌫</kbd>) removes it and joins the sides with an equal-power crossfade, for a too-long pause or a flubbed line. <strong>Silence</strong> inserts at the playhead with no selection (say 500 ms for a video sync), or before, after or in place of a selection, in seconds or samples. <strong>Gain</strong> applies a gain in dB (<kbd>⌥↑</kbd> and <kbd>⌥↓</kbd> for ±1 dB). <strong>Invert Phase</strong> flips the polarity. The fades offer linear, logarithmic and equal-power curves. <strong>Normalize</strong> targets a peak in dBFS or a loudness in LUFS with a ceiling, and its panel shows Now, Target and Gain for the selection or the whole file, whichever it applies to; LUFS normalizing that raises the level runs a 4× oversampled true-peak limiter. <strong>Limit True Peak</strong> caps the inter-sample peaks at a dBTP ceiling on its own. <strong>Level Dialogue</strong> ducks the room tone between speech regions and can lift the dialogue to a target in one pass (below). <strong>Remove DC Offset</strong> subtracts each channel's mean, <strong>Swap Left and Right</strong> swaps a stereo file's channels, and <strong>Split to Mono Files</strong> writes one mono WAV per channel. The delivery card's fixes open the same panels, filled in: Normalize to −14 LUFS with the target and its basis (integrated or dialogue-gated), Limit peaks to −1.0 dBTP with the target's ceiling, −3.1 dBTP for ACX.</div></div>
-                <div class="feature-row"><div class="feature-row__k">3. Undo, or save</div><div class="feature-row__v"><strong>History</strong> in the sidebar lists every edit by name, up to 16 steps back. A click on a step goes back or forward to it in one move, <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> step one at a time, and the step that matches the file on disk says On disk. After every edit, Undo or Redo the file is measured again in the background, so the delivery card and the readings describe the audio in front. <strong>Save As</strong> (<kbd>⇧⌘S</kbd>) writes a new file at the source's bit depth and sample rate, and asks first when an integer file would clip samples above full scale, offering 32-bit float. With the setting on, <strong>Save</strong> (<kbd>⌘S</kbd>) writes over the open WAV, AIFF or CAF after asking; a failed write leaves the original untouched. Only the audio is rewritten: BWF, iXML, cue and marker chunks are not carried over. File › Export… can write the edited audio beside the reports.</div></div>
+                <div class="feature-row"><div class="feature-row__k">3. Undo, or save</div><div class="feature-row__v"><strong>History</strong> in the sidebar lists every edit by name, up to 16 steps back. A click on a step goes back or forward to it in one move, <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> step one at a time, and the step that matches the file on disk says On disk. After every edit, Undo or Redo the file is measured again in the background, so the delivery card and the readings describe the audio in front. <strong>Save As</strong> (<kbd>⇧⌘S</kbd>) writes a new file at the source's bit depth and sample rate, and asks first when an integer file would clip samples above full scale, offering 32-bit float. With the setting on, <strong>Save</strong> (<kbd>⌘S</kbd>) writes over the open WAV, AIFF or CAF after asking; a failed write leaves the original untouched. A WAV saved as a WAV keeps its Broadcast Wave data, iXML, cue points and tags, and the timecode and cue points move with your edits. File › Export… can write the edited audio beside the reports.</div></div>
             </div>
         </div>
     </section>
@@ -161,11 +196,11 @@
     <!-- Level the dialogue -->
     <section class="section section--bordered">
         <div class="section__grid">
-            <h2 class="label">Level the dialogue without raising the floor</h2>
+            <h2 class="label">Bring a quiet phrase back up</h2>
             <div style="max-width: 640px;">
-                <p class="prose-lead"><strong>Level Dialogue</strong> is the edit for spoken word. It is a downward expander keyed to the speech regions Specula detects and the Speech task corrects: it ducks the room tone <em>between</em> phrases with a fast attack and a slow release, so word onsets and tails stay clean.</p>
-                <p class="prose-lead" style="margin-top: 14px;">With <strong>Lift dialogue to a target</strong> on, it also brings the speech to a loudness target in the same pass, capping inter-sample peaks at a true-peak ceiling. The silence is gated first and the makeup gain goes on after, so the noise floor ends up lower, not higher, which is what makes it the fix for a room-tone floor sitting just over ACX's line.</p>
-                <p class="prose-lead" style="margin-top: 14px;"><strong>It is a gate, not a denoiser.</strong> It rescues a marginal floor, not a hissy recording. Its main home is the Speech task's sidebar, where the Level dialogue panel predicts the dialogue loudness and the floor before Apply; the Edit task's Loudness menu opens the same edit. See the <a href="podcast.html">podcast</a> and <a href="audiobook.html">audiobook</a> workflows for where it fits.</p>
+                <p class="prose-lead">A speaker turns away from the mic for a sentence. <strong>Level Dialogue</strong> follows the voice inside each speech region. <strong>Balance quiet phrases</strong> raises softer passages by up to 12 dB. It starts on and works even when the detector marks the entire take as one region.</p>
+                <p class="prose-lead" style="margin-top: 14px;">Use <strong>Set overall dialogue level</strong> to bring the recording to a dialogue target after balancing. Both options share a true-peak ceiling. Turn both off to duck room tone between phrases alone. Noise under the voice stays in the recording.</p>
+                <p class="prose-lead" style="margin-top: 14px;">Find Level Dialogue in the Edit task’s Loudness menu or the Speech sidebar. In Speech you can adjust the regions and see the predicted dialogue loudness and noise floor before Apply. See the <a href="podcast.html">podcast</a> and <a href="audiobook.html">audiobook</a> workflows.</p>
             </div>
         </div>
     </section>
@@ -197,7 +232,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead"><strong>Spectral</strong> (<kbd>⌘6</kbd>) is for the blemish inside the audio worth keeping: a cough inside a piano chord, a chair squeak under speech, a bite of mains hum. Select it on a full-resolution, zoomable spectrogram, in time and frequency, then attenuate, erase or repair just that region, leaving the rest bit for bit. Include harmonics adds the overtones of a squeak or a whistle to the selection. It is a bigger job than the trims and fades on this page, so it has its own workflow: the selection tools, the wand's tolerance and reach, the feather, Include harmonics, and auditions before Apply.</p>
                 <div class="app-hero__cta" style="margin-top: 20px;">
-                    <a href="repair.html" class="btn btn-primary">See the spectral repair workflow</a>
+                    <a href="repair.html" class="btn btn-primary">See the audio repair workflow</a>
                 </div>
             </div>
         </div>
@@ -235,7 +270,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead">The Edit task is for the jobs that do not earn a DAW session, most of them one key. It runs them on the open file, lists every edit in its history, and writes a new file on Save As, or over the original once that is allowed.</p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#edit" class="btn btn-primary">Read the Edit guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>
@@ -256,5 +291,6 @@
 </div>
 
 <script src="../lightbox.js?v=90e23791"></script>
+<script src="film.js?v=cc7b7c90"></script>
 </body>
 </html>

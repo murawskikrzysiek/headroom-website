@@ -19,7 +19,7 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
 
     <script type="application/ld+json">
     {
@@ -32,7 +32,7 @@
         "about": {
             "@type": "SoftwareApplication",
             "name": "Specula",
-            "softwareVersion": "2.0",
+            "softwareVersion": "2.1",
             "operatingSystem": "macOS 14.0 or later",
             "applicationCategory": "MultimediaApplication",
             "offers": { "@type": "Offer", "price": "99.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
@@ -61,6 +61,20 @@
 </div>
 
 <div class="container">
+    <nav class="wfnav" aria-label="Specula workflows">
+        <a class="chip" href="repair.html">Repair</a>
+        <a class="chip" href="editing.html">Editing</a>
+        <a class="chip" href="recording.html">Recording</a>
+        <a class="chip" href="podcast.html">Podcast</a>
+        <a class="chip" href="audiobook.html">Audiobook</a>
+        <a class="chip" href="mastering.html">Mastering</a>
+        <a class="chip" href="songs.html">Songs</a>
+        <a class="chip" href="compare.html">Compare</a>
+        <a class="chip" href="compliance.html">Compliance</a>
+        <a class="chip is-active" href="automation.html" aria-current="page">Batch</a>
+        <a class="chip" href="routing.html">Monitoring</a>
+    </nav>
+    <script>(n => { const c = n.querySelector('[aria-current]'); n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('.wfnav'));</script>
         <header class="app-hero">
         <div class="app-hero__iconwrap">
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">
@@ -72,10 +86,10 @@
                 File › Check a Folder… checks every audio file in a folder against Deliver to, with no script: a row per file with its verdict and readings, a report per file and a CSV of the rows. For a pipeline, the <code>specula</code> command-line tool, eight Shortcuts actions and three Finder services run the same measurement engine, so a script walking a directory gets the window's numbers as sorted-key JSON that diffs cleanly across runs.
             </p>
             <div class="app-hero__cta">
-                <a class="btn btn-primary" href="guide.html#check-a-folder">Read the Check a Folder guide</a>
-                <a class="btn btn-learn" href="index.html">All of Specula</a>
+                <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
+                <a class="btn btn-learn" href="guide.html#check-a-folder">Read the Check a Folder guide</a>
             </div>
-            <p class="app-hero__meta" style="margin-top:14px;">7-day trial, one-time purchase, macOS 14 and later</p>
+            <p class="app-hero__meta" style="margin-top:14px;">14-day trial, one-time purchase, macOS 14 and later</p>
             <nav class="taskstrip taskstrip--page" aria-label="Tools this workflow uses">
                 <span class="taskstrip__label">Tools</span>
                 <a class="chip" href="guide.html#check-a-folder">Check a Folder</a>
@@ -139,9 +153,9 @@
                 <p style="font-size: 0.78rem; color: var(--text-3); margin-top: 12px; line-height: 1.55;">Install once, then put the same numbers in a loop.</p>
             </div>
             <div>
-                <div class="feature-row"><div class="feature-row__k">1. Install the CLI</div><div class="feature-row__v">The command-line tool ships inside the app: <strong>Specula › Install Command-Line Tool…</strong>, or the button in Settings › General, links <code>specula</code> into <code>/usr/local/bin</code> (one admin prompt if that folder needs it), and <code>specula --version</code> confirms it. App updates keep it current. It shares the app's license and trial: it runs through the 7-day trial and needs the license activated in the app after that.</div></div>
+                <div class="feature-row"><div class="feature-row__k">1. Install the CLI</div><div class="feature-row__v">The command-line tool ships inside the app: <strong>Specula › Install Command-Line Tool…</strong>, or the button in Settings › General, links <code>specula</code> into <code>/usr/local/bin</code> (one admin prompt if that folder needs it), and <code>specula --version</code> confirms it. App updates keep it current. It shares the app's license and trial: it runs through the 14-day trial and needs the license activated in the app after that.</div></div>
                 <div class="feature-row"><div class="feature-row__k">2. Analyze in a loop</div><div class="feature-row__v"><code>specula analyze &lt;FILE&gt;</code> emits the headline numbers as JSON: integrated LUFS, true peak, sample peak, loudness range, dialogue loudness and stereo correlation, with <code>speech.map</code> saying whether speech was detected or came from corrected regions saved for the file's length. <code>--no-vad</code> skips speech detection (faster), <code>--no-stereo</code> the correlation pass, and <code>--no-sidecar</code> measures with detected speech even where corrected regions are saved. Walk the folder, parse one field, flag the misses.</div></div>
-                <div class="feature-row"><div class="feature-row__k">3. A report per file</div><div class="feature-row__v"><code>specula report &lt;FILE&gt;</code> runs the full report through the headless pipeline. <code>--format json|html|pdf|csv</code> picks the shape (PDF is the report the app's preview renders and needs <code>--out</code>; CSV is a flat metric,value table). <code>--mode music|podcast|vod|broadcast</code> picks the mode whose default targets judge the file: Spotify, Apple Music, YouTube and Tidal; Apple Podcasts and Spotify (Podcast); Netflix, Prime Video, Apple TV+ and Max; EBU R128 and ATSC A/85. It does not read the app's Deliver to or custom targets and has no audiobook mode, so ACX is judged in the app and in Check a Folder. <code>--vad-threshold</code>, <code>--vad-min-speech</code> and <code>--vad-min-silence</code> take the app's speech settings, and <code>--no-curve</code> drops the per-100 ms loudness curve for smaller batch output.</div></div>
+                <div class="feature-row"><div class="feature-row__k">3. A report per file</div><div class="feature-row__v"><code>specula report &lt;FILE&gt;</code> runs the full report through the headless pipeline. <code>--format json|html|pdf|csv</code> picks the shape (PDF is the report the app's preview renders and needs <code>--out</code>; CSV is a flat metric,value table). <code>--mode music|podcast|vod|broadcast</code> picks the mode whose default targets judge the file: Spotify, Apple Music, YouTube and Tidal; Apple Podcasts and Spotify (Podcast); Netflix, Prime Video, Apple TV+ and Max; EBU R128 and ATSC A/85. It does not read the app's Deliver to or custom targets and has no audiobook mode, so ACX is judged in the app and in Check a Folder. <code>--vad-threshold</code>, <code>--vad-min-speech</code> and <code>--vad-min-silence</code> take the app's speech settings, and <code>--no-curve</code> drops the per-100 ms loudness curve for smaller batch output. With <code>--no-vad</code>, speech loudness and the noise floor are unavailable. In Check a Folder, use <strong>Needs attention</strong> to review problems and open the selected recording.</div></div>
                 <div class="feature-row"><div class="feature-row__k">4. Diff two versions</div><div class="feature-row__v"><code>specula compare &lt;A&gt; &lt;B&gt;</code> reports every metric side by side with <code>B − A</code> deltas. <code>--match-loudness</code> nets out the integrated-LUFS delta so the deltas show spectral or shape differences instead of level drift; <code>--out-diff &lt;PATH&gt;</code> writes the <code>A − gainB·B</code> residual as a Float32 WAV and adds a <code>residual</code> block to the JSON. B at another sample rate is resampled to A's; the channel counts must match.</div></div>
                 <div class="feature-row"><div class="feature-row__k">5. Generate test signals</div><div class="feature-row__v"><code>specula generate --out &lt;OUT&gt;</code> synthesizes a test signal and writes it: one source per run (<code>--sine</code>, <code>--square</code>, <code>--saw</code>, <code>--triangle</code>, <code>--noise white|pink|brown</code>, <code>--sweep START:END</code>, <code>--impulse</code>, <code>--silence</code>) across N identical channels, with <code>--sample-rate</code>, <code>--bit-depth 16|24|32f</code> and <code>--container wav|aiff|caf</code>. For layered or time-sequenced multichannel signals, a JSON spec goes in with <code>--spec-file</code>; the receipt on stdout reports the written format and the measured peak, RMS and integrated LUFS. The sources are the Signal Generator window's.</div></div>
 
@@ -194,7 +208,7 @@
             <div style="max-width: 640px;">
                 <p class="prose-lead">The window, Check a Folder, the command line, Shortcuts and the Finder services run one measurement engine. The command line also fixes what a level move can: <code>specula edit in.wav --normalize-lufs=-16 --lufs-ceiling=-1 --out out.wav</code> normalizes and caps a file unattended, so a Folder Action can correct what it flagged. A noisy capture or a bad mix is left as it is, with numbers that diff across runs. <a href="editing.html">The editing workflow</a></p>
                 <div class="app-hero__cta" style="margin-top: 24px;">
-                    <a href="guide.html#cli" class="btn btn-primary">Read the command-line guide</a>
+                    <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Specula-2.1.dmg"><span>↓</span>Download free trial</a>
                     <a href="index.html" class="btn btn-outline">Back to Specula</a>
                 </div>
             </div>
