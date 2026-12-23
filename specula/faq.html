@@ -94,7 +94,7 @@
 
         <div class="faq-item" id="save-metadata">
             <div class="faq-item__q"><h3 class="faq-q">Will my BWF metadata and markers survive a save?</h3></div>
-            <div class="faq-a"><p>Save and Save As write audio without the original metadata chunks. Keep the source if you need its markers, bext or iXML. Specula warns when it finds common chunks. For automation, use <code>--out</code> for a copy. Flagged files require <code>--allow-metadata-loss</code> for an in-place edit.</p></div>
+            <div class="faq-a"><p>Yes, when a WAV is saved as a WAV. Broadcast Wave (bext), iXML, cue points and tags stay, and the timecode and cue points move with your edits. Metadata from AIFF and CAF files isn't carried over, nor is a WAV's when you save to CAF. Specula names what a save would lose and asks first. On the command line, an in-place edit that would lose metadata requires <code>--allow-metadata-loss</code>. Details in the <a href="guide.html#save-and-discard">user guide</a>.</p></div>
         </div>
 
         <div class="faq-item" id="podcast-loudness">
@@ -168,7 +168,7 @@
 
         <div class="faq-item" id="save-over">
             <div class="faq-item__q"><h3 class="faq-q">Can Specula save over the original file?</h3></div>
-            <div class="faq-a"><p>By default no: Save As (<kbd>⇧⌘S</kbd>) writes a new file and refuses the open file under any spelling, so the source stays as it was. Settings › Editing and plugins › <strong>Allow Save to overwrite the original file</strong> makes <strong>Save</strong> (<kbd>⌘S</kbd>) replace the open WAV, AIFF or CAF with the edited audio, keeping its bit depth, sample rate, channel layout and container: the format is read from the file's header, so a WAV named <code>.WAV</code> or <code>.bwf</code> is written back as a WAV. The new data goes to a temporary file and is swapped in only once complete, so a failed save leaves the original untouched, and Specula asks before each overwrite until "Don't ask again" is ticked. Compressed files and raw PCM still save as a new file, and metadata chunks (BWF, iXML, cue points, markers) are not carried over. Details in the <a href="guide.html#save-and-discard">user guide</a>.</p></div>
+            <div class="faq-a"><p>By default no: Save As (<kbd>⇧⌘S</kbd>) writes a new file and refuses the open file under any spelling, so the source stays as it was. Settings › Editing and plugins › <strong>Allow Save to overwrite the original file</strong> makes <strong>Save</strong> (<kbd>⌘S</kbd>) replace the open WAV, AIFF or CAF with the edited audio, keeping its bit depth, sample rate, channel layout and container: the format is read from the file's header, so a WAV named <code>.WAV</code> or <code>.bwf</code> is written back as a WAV. The new data goes to a temporary file and is swapped in only once complete, so a failed save leaves the original untouched, and Specula asks before each overwrite until "Don't ask again" is ticked. Compressed files and raw PCM still save as a new file. A WAV saved as a WAV keeps its Broadcast Wave data, iXML, cue points and tags. Details in the <a href="guide.html#save-and-discard">user guide</a>.</p></div>
         </div>
 
         <div class="faq-item" id="generator">
