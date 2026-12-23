@@ -19,7 +19,7 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../headroom.css?v=b596d917">
+    <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
 
     <link rel="stylesheet" href="repair-demo.css?v=772f8e02">
     <script type="application/ld+json">
@@ -62,6 +62,20 @@
 </div>
 
 <div class="container">
+    <nav class="wfnav" aria-label="Specula workflows">
+        <a class="chip is-active" href="repair.html" aria-current="page">Repair</a>
+        <a class="chip" href="editing.html">Editing</a>
+        <a class="chip" href="recording.html">Recording</a>
+        <a class="chip" href="podcast.html">Podcast</a>
+        <a class="chip" href="audiobook.html">Audiobook</a>
+        <a class="chip" href="mastering.html">Mastering</a>
+        <a class="chip" href="songs.html">Songs</a>
+        <a class="chip" href="compare.html">Compare</a>
+        <a class="chip" href="compliance.html">Compliance</a>
+        <a class="chip" href="automation.html">Batch</a>
+        <a class="chip" href="routing.html">Monitoring</a>
+    </nav>
+    <script>(n => { const c = n.querySelector('[aria-current]'); n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('.wfnav'));</script>
         <header class="app-hero">
         <div class="app-hero__iconwrap">
             <img class="app-hero__icon" src="icon.png" alt="Specula app icon">

@@ -900,6 +900,33 @@ figure.shot .ba__after img { height: 100%; object-fit: cover; }
   color: var(--accent); background: rgba(124,132,246,0.10); border: 1px solid rgba(124,132,246,0.20);
   transition: background var(--t-fast), border-color var(--t-fast); }
 .taskblock__links a:hover { background: rgba(124,132,246,0.16); border-color: rgba(124,132,246,0.35); }
+/* Specula's workflow pages: a grid of links high on the landing page, and one
+   row across the top of each page. On a phone the row scrolls sideways; each
+   page's script brings its own chip into view. */
+.workflows { padding: 0 0 36px; scroll-margin-top: 100px; }
+.workflows h2 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+.workflows__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.workflows__grid a { padding: 13px 14px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-hover);
+  transition: background var(--t-fast), border-color var(--t-fast); }
+.workflows__grid a:hover { background: var(--bg-card-hover); border-color: var(--accent-soft); }
+.workflows__grid strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--accent-soft); letter-spacing: -0.01em; }
+.workflows__grid span { display: block; margin-top: 3px; font-size: 0.8rem; line-height: 1.4; color: var(--text-2); }
+.wfnav { position: relative; display: flex; justify-content: space-between; gap: 5px; margin-top: 26px; }
+.wfnav .chip { padding: 6px 10px; white-space: nowrap; color: var(--text-2); }
+.wfnav .chip:hover { color: var(--text); }
+.wfnav .chip.is-active { color: var(--accent-soft); }
+@media (max-width: 940px) {
+  .wfnav { overflow-x: auto; justify-content: flex-start; gap: 8px; margin-inline: -20px; padding: 3px 20px; scrollbar-width: none; }
+  .wfnav::-webkit-scrollbar { display: none; }
+  .wfnav .chip { flex: none; padding: 9px 14px; font-size: 0.84rem; }
+}
+@media (max-width: 820px) { .workflows__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .workflows__grid { gap: 8px; }
+  .workflows__grid a { padding: 12px 10px; }
+  .workflows__grid strong { font-size: 0.88rem; }
+  .workflows__grid span { display: none; }
+}
 .tile__tasks { font-size: 0.8rem !important; color: var(--text-3) !important;
   margin-top: 10px !important; letter-spacing: 0.01em; }
 
