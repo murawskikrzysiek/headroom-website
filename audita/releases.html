@@ -70,8 +70,33 @@
     </div>
   </header>
 
+  <section class="release" id="v1.8">
+    <div class="release-header"><span class="version">Version 1.8</span><span class="date">RELEASE-DATE</span><span class="badge-new">Latest</span></div>
+    <ul class="changes">
+      <li><span class="tag tag-new">New</span><span><strong>Setup window.</strong> On a new installation a window goes through microphone access, the choice of microphone with a live level, the level set against a sound level meter, opening at login, and the first session. It can be closed at any step; <em>Finish setting up</em> in the menu bar window goes back to the next one. Set Up Audita… is also in the More menu and in Settings → General. <a href="start.html">Start in 5 minutes</a> shows the steps.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>14-day trial.</strong> The free trial is 14 days. A trial already running gets the longer period too.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>Weekly summary.</strong> On Monday one notification sums up the week before, with the hours measured, the average dose per day beside the previous week, the highest day and the time on target. Clicking it opens History on that week. Settings → General → Notifications turns it off.</span></li>
+      <li><span class="tag tag-new">New</span><span><strong>A year on one dial.</strong> Year joins the range presets in History: twelve months on one dial, a bar per day, with a small dial for each month beside it. Click a month for its days, or a bar for that day. Any range longer than six weeks reads this way, in the PDF report too.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Summaries for quiet sessions.</strong> Any session with at least five minutes of sound at 50 dBA or above gets a summary when it ends. It leads with the time on your target and the average level, and says when the dose stayed under 0.1%.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Ten years of history.</strong> Sessions are kept for 10 years by default instead of 90 days. If you had chosen another period, it stays.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Ranges in History.</strong> The header compares the selected range with the same number of days before it. The day-by-day table in the PDF report lists only days with sessions, and its last row is the average over every day of the range.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Target Level.</strong> The Reference page in Settings is now called Target Level, and the rest of the app uses the same name. The Safety page holds the settings; the explanations of the standards moved to the <a href="guide.html#standards">user guide</a>.</span></li>
+      <li><span class="tag tag-impr">Impr</span><span><strong>Less processor time during a session.</strong> The menu bar icon is drawn again only when it changes, the level in the menu bar changes at most twice a second, and Settings, the menu bar window and the measurement panel stop updating once closed. An open Settings window costs about a third of what it did.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>A session starts when the DAW was already open before Audita.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>Quitting Audita, logging out or installing an update files the running session. After a power cut it is there at the next launch, up to its last minute.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>A session that runs past midnight is split between the two days, and the new day starts from 0%.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>When the Mac sleeps for ten minutes or more, the session ends at the moment it fell asleep.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>Without microphone access Audita says so and offers to fix it. Before, a session ran and measured nothing.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>Reset Dose says how many of today's sessions it will delete.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>Time on target for the current day no longer counts a finished session twice.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>Share Report in the session notification opens the report.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>The calendar and the dials in History no longer overlap at the window's default size.</span></li>
+      <li><span class="tag tag-fix">Fix</span><span>The Calibration page no longer says Calibrated before a level is set.</span></li>
+    </ul>
+  </section>
+
   <section class="release" id="v1.7.2">
-    <div class="release-header"><span class="version">Version 1.7.2</span><span class="date">December 2026</span><span class="badge-new">Latest</span></div>
+    <div class="release-header"><span class="version">Version 1.7.2</span><span class="date">December 2026</span></div>
     <p class="prenote"><strong>Sales and licensing are moving.</strong> Lemon Squeezy, which has handled Headroom's sales and licenses, is shutting down, so over the coming months Headroom moves its sales and licensing onto its own systems. Your license keeps working with nothing to do. If anything about a license or a purchase looks wrong, write to <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a> and we'll sort it out.</p>
     <ul class="changes">
       <li><span class="tag tag-new">New</span><span><strong>Headroom's own license server.</strong> Audita checks its license with Headroom's license server instead of Lemon Squeezy's. License keys and activations carry over as they are. The <a href="privacy.html">privacy page</a> lists what a check sends.</span></li>
