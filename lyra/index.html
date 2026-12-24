@@ -22,7 +22,7 @@
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../headroom.css?v=8b4021fb">
+  <link rel="stylesheet" href="../headroom.css?v=e9fe68f5">
 
   <script type="application/ld+json">
   {
@@ -70,7 +70,10 @@
       <p class="eyebrow">Version 1.9.3</p>
       <h1 class="display">Lyra</h1>
       <p class="app-hero__desc">
-        F-key volume control for Universal Audio Apollo and Volt Gen 2 interfaces, with native Shortcuts, Spotlight, interactive widgets, Focus Filters and a <code>lyra://</code> URL scheme to drive it from anywhere on macOS.
+        macOS can't change the monitor level of a Universal Audio interface, so a Mac's volume keys do nothing on an Apollo. Lyra makes F10, F11 and F12 mute and set its monitor level, on Apollo and Volt Gen 2 interfaces.
+      </p>
+      <p class="app-hero__desc">
+        Three Reference Levels are a key press away. Paired with <a href="#pairing">Audita</a>, they hold levels measured in dB SPL. A <a href="#maximum-level">maximum level</a> caps everything Lyra sets.
       </p>
       <div class="app-hero__cta">
         <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Lyra-1.9.3.dmg"><span>↓</span>Download free trial</a>
@@ -102,11 +105,12 @@
         <p class="scrolly__hint">Scroll, or use the keys named on the right.</p>
       </div>
       <div class="scrolly__steps">
-        <div class="step" data-state="level"><h3>Volume on the F-row</h3><p><kbd>F12</kbd> up, <kbd>F11</kbd> down, in 3 dB steps on the monitor bus of the connected interface. Hold <kbd>⇧</kbd> and the step halves. The HUD is the system one on macOS 26 and later, with the interface's name on the name line.</p></div>
+        <div class="step" data-state="level"><h3>Volume on the F-row</h3><p><kbd>F12</kbd> up, <kbd>F11</kbd> down, in small steps on the monitor bus of the connected interface. Hold <kbd>⇧</kbd> and the step halves. The HUD is the system one on macOS 26 and later, with the interface's name on the name line.</p></div>
         <div class="step" data-state="mute"><h3>Mute</h3><p><kbd>F10</kbd> mutes the monitor. The slider dims and the speaker glyph is crossed, the same way the system HUD shows a muted output.</p></div>
         <div class="step" data-state="dim"><h3>DIM</h3><p><kbd>⇧F10</kbd> drops the monitor by 20 dB without losing the level you were at. The slider fills amber while DIM is on.</p></div>
         <div class="step" data-state="mono"><h3>Mono</h3><p><kbd>⌥F10</kbd> folds the monitor to mono for a phase check. The HUD marks it, and the level stays where it was.</p></div>
         <div class="step" data-state="ref"><h3>Reference Levels</h3><p>Three named presets, Quiet, Mix and Loud by default, on <kbd>⌃F10</kbd>, <kbd>⌃F11</kbd> and <kbd>⌃F12</kbd>. After pairing with Audita a slot holds a measured level, and the name line reads the slot and its dB SPL instead of the device.</p></div>
+        <div class="step" data-state="max"><h3>Maximum level</h3><p>Turn on the limit in Settings and Lyra never sets the monitor above it. The thin line on the HUD marks where it is. Press <kbd>F12</kbd> here: the level stays put, and so would a Reference Level stored above the line.</p></div>
         <div class="step" data-state="alt"><h3>ALT speakers</h3><p>On Apollos with ALT monitor outputs, <kbd>⌃⌥1</kbd>, <kbd>⌃⌥2</kbd> and <kbd>⌃⌥3</kbd> switch between Main, ALT 1 and ALT 2. The name line names the pair that is playing, and each pair keeps its own three references.</p></div>
         <div class="step" data-state="volt"><h3>Apollo and Volt</h3><p>With an Apollo and a second-generation Volt connected, the Interface submenu picks the one Lyra controls and remembers it. The name line follows.</p></div>
         <div class="step" data-state="spot"><h3>From Spotlight and Shortcuts</h3><p>Thirteen App Intents: Switch to Reference Level, Set Monitor Level, Toggle Mute, DIM and Mono, Switch Speakers and the rest. Type one in Spotlight or chain it in a Shortcut, and the HUD responds.</p></div>
@@ -134,73 +138,6 @@
     <div class="shots-grid shots-grid--2">
       <div class="shot"><img src="lyra-shortcuts.png" alt="Built Shortcut chaining Lyra App Intents, alongside the Lyra action library in Shortcuts"></div>
       <div class="shot"><img src="lyra-focus.png" alt="System Settings Focus pane with the Lyra Focus Filter switching to Reference Slot 3"></div>
-    </div>
-  </section>
-
-  <!-- ── New in 1.9 ───────────────────────────────────────────────────── -->
-  <section class="section section--bordered" id="alt-speakers">
-    <div class="section__grid">
-      <h2 class="label">New in 1.9</h2>
-      <div>
-        <p class="prose-lead">Free update for every Lyra license.</p>
-        <p class="prose-lead"><strong>Volt interfaces.</strong> Lyra controls the monitor section of second-generation Universal Audio Volt interfaces (Volt Gen 2 and the Volt Max models): volume, mute, DIM, mono and, on the Volt 4 Max, ALT speakers, from the same keys, menu, widgets, Shortcuts and URL scheme as on an Apollo. Tested on the Volt 4 Max; the Volt 876 may work but hasn't been tested. UAD Console needs to be installed; its window doesn't need to be open. Details in the <a href="faq.html">FAQ</a>.</p>
-        <p class="prose-lead"><strong>One interface at a time.</strong> With an Apollo and a Volt connected, Lyra controls the Apollo unless you pick the Volt in the menu or in Settings, and remembers the pick. Reference Levels are kept per interface.</p>
-        <p class="prose-lead"><strong>ALT speakers.</strong> On Apollos with ALT monitor outputs, Lyra switches the monitor between Main, ALT 1 and ALT 2: from the Speakers section of the menu, with <kbd>⌃⌥1</kbd> / <kbd>⌃⌥2</kbd> / <kbd>⌃⌥3</kbd>, or one step at a time with <kbd>⌃⌥§</kbd>. The HUD and the menu name the pair playing, e.g. <em>Apollo Twin X · ALT 1</em>, and the menu bar icon carries a small 1 or 2.</p>
-        <p class="prose-lead"><strong>Reference Levels per pair.</strong> Main, ALT 1 and ALT 2 each keep three slots, on <kbd>⌃F10</kbd> to <kbd>⌃F12</kbd>, plus <kbd>⌥</kbd> for ALT 1 and <kbd>⌥⇧</kbd> for ALT 2. Recalling another pair's slot switches speakers and sets the level in one step. ALT switching is also in the <a href="api.html#alt">URL scheme</a>, in Shortcuts, and on the widgets.</p>
-        <div class="callout"><p><strong>Turning ALT on.</strong> ALT outputs are set up in UA Console under Settings → Hardware → ALT Count. The Apollo Twin family has ALT 1; ALT 2 works on Apollos that have it. Details in the <a href="guide.html#alt-speakers">user guide</a>.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Dig deeper ───────────────────────────────────────────────────── -->
-  <section style="padding: 12px 0 56px;">
-    <div class="apps-head"><h2 class="label">Dig deeper</h2></div>
-    <div class="tiles tiles--4">
-      <a class="tile tile--featured" href="guide.html">
-        <div class="tile__glyph">☰</div><h4>User Guide</h4>
-        <p>Every feature, every setting, every recipe. The full reference.</p>
-      </a>
-      <a class="tile" href="api.html">
-        <div class="tile__glyph">⟨ ⟩</div><h4>Automation API</h4>
-        <p>Endpoints, parameters, returns, copy-paste examples for Shortcuts, Stream Deck, AppleScript.</p>
-      </a>
-      <a class="tile" href="releases.html">
-        <div class="tile__glyph">↑</div><h4>Release notes</h4>
-        <p>Version history. What changed in each release and why.</p>
-      </a>
-      <a class="tile" href="faq.html">
-        <div class="tile__glyph">?</div><h4>FAQ</h4>
-        <p>Common questions, common gotchas, the things people email about.</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── Native to macOS ──────────────────────────────────────────────── -->
-  <section class="section section--bordered">
-    <div class="section__grid">
-      <h2 class="label">Native to macOS</h2>
-      <p class="prose-lead">
-        Lyra is built for the platform, not bolted onto it. The F-row drives the monitor, the menu bar holds the state, and every action is also a first-class <strong>App Intent</strong> - so the same controls appear in <strong>Shortcuts</strong>, surface in <strong>Spotlight</strong>, sit in the <strong>widget gallery</strong>, and wire into <strong>Focus Filters</strong>. For everything else there's a <code>lyra://</code> URL scheme - Stream Deck, Keyboard Maestro, Raycast, AppleScript can drive Lyra and read state back.
-      </p>
-    </div>
-  </section>
-
-  <!-- ── Features ─────────────────────────────────────────────────────── -->
-  <section class="section section--bordered">
-    <div class="section__grid">
-      <h2 class="label">Features</h2>
-      <div>
-        <div class="feature-row"><div class="feature-row__k">Interactive widgets</div><div class="feature-row__v">Four widgets in the macOS widget gallery - Control Panel, Monitor Toggles, Volume, and Reference Levels. Each shows live state and reacts the instant you tap. Requires macOS 14+.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Settings window</div><div class="feature-row__v">A proper preferences window (Cmd+,) for the automation toggles, the volume HUD overlay and style, and the volume step size.</div></div>
-        <div class="feature-row"><div class="feature-row__k">URL scheme</div><div class="feature-row__v">Drive Lyra from Stream Deck, Keyboard Maestro, Shortcuts, or any other app via <code>lyra://</code> URLs.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Shortcuts &amp; Siri</div><div class="feature-row__v">Thirteen first-class App Intents exposed to the macOS Shortcuts app. Pre-wired App Shortcuts surface in Spotlight without you building anything.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Focus Filter</div><div class="feature-row__v">Wire a reference level into a macOS Focus. The common setup: a Mixing Focus jumps Lyra to slot 2 and silences non-DAW notifications.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Audita pairing</div><div class="feature-row__v">Anchor each reference slot to a measured dB SPL by pairing with <a href="../audita/">Audita</a>. After calibration, hit "Send to Lyra…" and the position lands in the slot of your choice - the HUD then reads e.g. "Mix - 85 dB SPL".</div></div>
-        <div class="feature-row"><div class="feature-row__k">Pass F-Keys to macOS</div><div class="feature-row__v">A menu toggle hands F10 / F11 / F12 back to the system output device without quitting Lyra. The connection, menu and slider keep working. Off again on the next launch.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Universal binary</div><div class="feature-row__v">Ships as a universal binary - runs natively on both Apple Silicon and Intel Macs (macOS 12 or later).</div></div>
-        <div class="feature-row"><div class="feature-row__k">Menu bar</div><div class="feature-row__v">Lives quietly in the menu bar. No dock icon, no windows, no UI to get in the way.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Non-invasive</div><div class="feature-row__v">Communicates directly with UA Mixer Engine. Console keeps running, your signal chain untouched, no drivers replaced or patched.</div></div>
-      </div>
     </div>
   </section>
 
@@ -264,6 +201,95 @@
     </div>
   </section>
 
+  <!-- ── Maximum level ────────────────────────────────────────────────── -->
+  <section class="section section--bordered" id="maximum-level">
+    <div class="section__grid">
+      <h2 class="label">Maximum level</h2>
+      <div>
+        <p class="prose-lead">Settings has a limit on the monitor level. With it on, F12, the menu slider, Reference Levels, <code>lyra://</code> links, Shortcuts, Focus Filters and Audita all stop at the level you set, and the HUD marks it with a thin line. It's off until you turn it on.</p>
+        <p class="prose-lead">The interface's own knob and UA Console are outside Lyra, so the limit doesn't apply to them. Mute, DIM and volume down keep working after the trial ends.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── The permission ───────────────────────────────────────────────── -->
+  <section class="section section--bordered" id="permission">
+    <div class="section__grid">
+      <h2 class="label">The permission it asks for</h2>
+      <div>
+        <p class="prose-lead">To catch the volume keys before macOS does, Lyra needs a system permission: <strong>System &amp; App Protection Override</strong> on macOS 27.3 and later, <strong>Accessibility</strong> on earlier versions. The macOS 27.3 warning is long, because the same permission would let an app do much more.</p>
+        <p class="prose-lead">Lyra acts on the volume and mute keys only, and listens only while an interface is connected. It never receives the letters and other keys you type. Without the permission the menu, widgets, Shortcuts and <code>lyra://</code> links still work. More in the <a href="faq.html#keyboard-access">FAQ</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── New in 1.9 ───────────────────────────────────────────────────── -->
+  <section class="section section--bordered" id="alt-speakers">
+    <div class="section__grid">
+      <h2 class="label">New in 1.9</h2>
+      <div>
+        <p class="prose-lead">Free update for every Lyra license.</p>
+        <p class="prose-lead"><strong>Volt interfaces.</strong> Lyra controls the monitor section of second-generation Universal Audio Volt interfaces (Volt Gen 2 and the Volt Max models): volume, mute, DIM, mono and, on the Volt 4 Max, ALT speakers, from the same keys, menu, widgets, Shortcuts and URL scheme as on an Apollo. Tested on the Volt 4 Max; the Volt 876 may work but hasn't been tested. UAD Console needs to be installed; its window doesn't need to be open. Details in the <a href="faq.html">FAQ</a>.</p>
+        <p class="prose-lead"><strong>One interface at a time.</strong> With an Apollo and a Volt connected, Lyra controls the Apollo unless you pick the Volt in the menu or in Settings, and remembers the pick. Reference Levels are kept per interface.</p>
+        <p class="prose-lead"><strong>ALT speakers.</strong> On Apollos with ALT monitor outputs, Lyra switches the monitor between Main, ALT 1 and ALT 2: from the Speakers section of the menu, with <kbd>⌃⌥1</kbd> / <kbd>⌃⌥2</kbd> / <kbd>⌃⌥3</kbd>, or one step at a time with <kbd>⌃⌥§</kbd>. The HUD and the menu name the pair playing, e.g. <em>Apollo Twin X · ALT 1</em>, and the menu bar icon carries a small 1 or 2.</p>
+        <p class="prose-lead"><strong>Reference Levels per pair.</strong> Main, ALT 1 and ALT 2 each keep three slots, on <kbd>⌃F10</kbd> to <kbd>⌃F12</kbd>, plus <kbd>⌥</kbd> for ALT 1 and <kbd>⌥⇧</kbd> for ALT 2. Recalling another pair's slot switches speakers and sets the level in one step. ALT switching is also in the <a href="api.html#alt">URL scheme</a>, in Shortcuts, and on the widgets.</p>
+        <div class="callout"><p><strong>Turning ALT on.</strong> ALT outputs are set up in UA Console under Settings → Hardware → ALT Count. The Apollo Twin family has ALT 1; ALT 2 works on Apollos that have it. Details in the <a href="guide.html#alt-speakers">user guide</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Dig deeper ───────────────────────────────────────────────────── -->
+  <section style="padding: 12px 0 56px;">
+    <div class="apps-head"><h2 class="label">Dig deeper</h2></div>
+    <div class="tiles tiles--4">
+      <a class="tile tile--featured" href="guide.html">
+        <div class="tile__glyph">☰</div><h4>User Guide</h4>
+        <p>Every feature, every setting, every recipe. The full reference.</p>
+      </a>
+      <a class="tile" href="api.html">
+        <div class="tile__glyph">⟨ ⟩</div><h4>Automation API</h4>
+        <p>Endpoints, parameters, returns, copy-paste examples for Shortcuts, Stream Deck, AppleScript.</p>
+      </a>
+      <a class="tile" href="releases.html">
+        <div class="tile__glyph">↑</div><h4>Release notes</h4>
+        <p>Version history. What changed in each release and why.</p>
+      </a>
+      <a class="tile" href="faq.html">
+        <div class="tile__glyph">?</div><h4>FAQ</h4>
+        <p>Common questions, common gotchas, the things people email about.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Native to macOS ──────────────────────────────────────────────── -->
+  <section class="section section--bordered">
+    <div class="section__grid">
+      <h2 class="label">Native to macOS</h2>
+      <p class="prose-lead">
+        Lyra is built for the platform, not bolted onto it. The F-row drives the monitor, the menu bar holds the state, and every action is also a first-class <strong>App Intent</strong> - so the same controls appear in <strong>Shortcuts</strong>, surface in <strong>Spotlight</strong>, sit in the <strong>widget gallery</strong>, and wire into <strong>Focus Filters</strong>. For everything else there's a <code>lyra://</code> URL scheme - Stream Deck, Keyboard Maestro, Raycast, AppleScript can drive Lyra and read state back.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Features ─────────────────────────────────────────────────────── -->
+  <section class="section section--bordered">
+    <div class="section__grid">
+      <h2 class="label">Features</h2>
+      <div>
+        <div class="feature-row"><div class="feature-row__k">Interactive widgets</div><div class="feature-row__v">Four widgets in the macOS widget gallery - Control Panel, Monitor Toggles, Volume, and Reference Levels. Each shows live state and reacts the instant you tap. Requires macOS 14+.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Settings window</div><div class="feature-row__v">A proper preferences window (Cmd+,) for the interface, the maximum level, the automation toggles, the volume HUD and the volume step size.</div></div>
+        <div class="feature-row"><div class="feature-row__k">URL scheme</div><div class="feature-row__v">Drive Lyra from Stream Deck, Keyboard Maestro, Shortcuts, or any other app via <code>lyra://</code> URLs.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Shortcuts &amp; Siri</div><div class="feature-row__v">Thirteen first-class App Intents exposed to the macOS Shortcuts app. Pre-wired App Shortcuts surface in Spotlight without you building anything.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Focus Filter</div><div class="feature-row__v">Wire a reference level into a macOS Focus. The common setup: a Mixing Focus jumps Lyra to slot 2 and silences non-DAW notifications.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Audita pairing</div><div class="feature-row__v">Anchor each reference slot to a measured dB SPL by pairing with <a href="../audita/">Audita</a>. After calibration, hit "Send to Lyra…" and the position lands in the slot of your choice - the HUD then reads e.g. "Mix - 85 dB SPL".</div></div>
+        <div class="feature-row"><div class="feature-row__k">Pass F-Keys to macOS</div><div class="feature-row__v">A menu toggle hands F10 / F11 / F12 back to the system output device without quitting Lyra. The connection, menu and slider keep working. Off again on the next launch.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Universal binary</div><div class="feature-row__v">Ships as a universal binary - runs natively on both Apple Silicon and Intel Macs (macOS 12 or later).</div></div>
+        <div class="feature-row"><div class="feature-row__k">Menu bar</div><div class="feature-row__v">Lives quietly in the menu bar. No dock icon, no windows, no UI to get in the way.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Non-invasive</div><div class="feature-row__v">Communicates directly with UA Mixer Engine. Console keeps running, your signal chain untouched, no drivers replaced or patched.</div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Recent for Lyra ──────────────────────────────────────────────── -->
   <section class="section section--bordered">
     <div class="apps-head" style="margin-bottom: 22px;">
@@ -271,6 +297,22 @@
       <a href="releases.html" style="font-size: 0.78rem; color: var(--text-3);">All releases</a>
     </div>
     <div class="feed" data-feed data-feed-apps="lyra" data-feed-scope="lyra" data-feed-blog="/blog/" data-feed-limit="4">
+      <a class="feed-row" href="releases.html#v1.9.3">
+        <img class="feed-row__icon" src="icon.png" alt="">
+        <div>
+          <p class="feed-row__title">Lyra 1.9.3</p>
+          <p class="feed-row__summary">Lyra listens to the volume keys only while an interface is connected, and explains the macOS 27.3 permission on first launch.</p>
+        </div>
+        <div class="feed-row__meta"><p class="feed-row__date">16 Dec 2026</p></div>
+      </a>
+      <a class="feed-row" href="releases.html#v1.9.2">
+        <img class="feed-row__icon" src="icon.png" alt="">
+        <div>
+          <p class="feed-row__title">Lyra 1.9.2</p>
+          <p class="feed-row__summary">A maximum level for everything Lyra sets, slower rises from automation, and Headroom's own license server.</p>
+        </div>
+        <div class="feed-row__meta"><p class="feed-row__date">9 Dec 2026</p></div>
+      </a>
       <a class="feed-row" href="releases.html#v1.9">
         <img class="feed-row__icon" src="icon.png" alt="">
         <div>
@@ -377,8 +419,8 @@
 </div>
 
 <script src="../newsletter.js?v=f5685221"></script>
-<script src="../activity-feed.js?v=3b378b70"></script>
-<script src="../instruments.js?v=980bf1ff"></script>
+<script src="../activity-feed.js?v=584e5d41"></script>
+<script src="../instruments.js?v=d12518bc"></script>
 <script src="../lightbox.js?v=90e23791"></script>
 <script src="../sale.js?v=acf18750"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
