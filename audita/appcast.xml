@@ -24,6 +24,46 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <description>Audita - SPL meter for monitoring discipline and hearing dose tracking</description>
         <language>en</language>
 
+        <!-- release-cut 2026-12-24: edSignature and length from sign_update on
+             Audita-1.8.dmg (1.8, build 13; 13,383,089 bytes), uploaded to R2 the same day.
+             Put the ship date in pubDate, then run make sign-appcast last. -->
+        <item>
+            <title>Version 1.8 - Setup window, weekly summary, a year on one dial</title>
+            <description><![CDATA[<style>p{margin:0 0 10px}h4{margin:14px 0 4px}ul{margin:0;padding-left:20px}li{margin:0 0 6px}</style><h4>New</h4>
+<ul>
+<li><strong>Setup window.</strong> On a new installation a window goes through microphone access, the choice of microphone with a live level, the level set against a sound level meter, opening at login, and the first session. It can be closed at any step; <em>Finish setting up</em> in the menu bar window goes back to the next one. Set Up Audita… is also in the More menu and in Settings › General. <a href="https://headroomstudio.dev/audita/start.html">Start in 5 minutes</a> shows the steps.</li>
+<li><strong>14-day trial.</strong> The free trial is 14 days. A trial already running gets the longer period too.</li>
+<li><strong>Weekly summary.</strong> On Monday one notification sums up the week before, with the hours measured, the average dose per day beside the previous week, the highest day and the time on target. Clicking it opens History on that week. Settings › General › Notifications turns it off.</li>
+<li><strong>A year on one dial.</strong> Year joins the range presets in History: twelve months on one dial, a bar per day, with a small dial for each month beside it. Click a month for its days, or a bar for that day. Any range longer than six weeks reads this way, in the PDF report too.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li><strong>Summaries for quiet sessions.</strong> Any session with at least five minutes of sound at 50 dBA or above gets a summary when it ends. It leads with the time on your target and the average level, and says when the dose stayed under 0.1%.</li>
+<li><strong>Ten years of history.</strong> Sessions are kept for 10 years by default instead of 90 days. If you had chosen another period, it stays.</li>
+<li><strong>Ranges in History.</strong> The header compares the selected range with the same number of days before it. The day-by-day table in the PDF report lists only days with sessions, and its last row is the average over every day of the range.</li>
+<li><strong>Target Level.</strong> The Reference page in Settings is now called Target Level, and the rest of the app uses the same name. The Safety page holds the settings; the explanations of the standards moved to the <a href="https://headroomstudio.dev/audita/guide.html#standards">user guide</a>.</li>
+<li><strong>Less processor time during a session.</strong> The menu bar icon is drawn again only when it changes, the level in the menu bar changes at most twice a second, and Settings, the menu bar window and the measurement panel stop updating once closed. An open Settings window costs about a third of what it did.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>A session starts when the DAW was already open before Audita.</li>
+<li>Quitting Audita, logging out or installing an update files the running session. After a power cut it is there at the next launch, up to its last minute.</li>
+<li>A session that runs past midnight is split between the two days, and the new day starts from 0%.</li>
+<li>When the Mac sleeps for ten minutes or more, the session ends at the moment it fell asleep.</li>
+<li>Without microphone access Audita says so and offers to fix it. Before, a session ran and measured nothing.</li>
+<li>Reset Dose says how many of today's sessions it will delete.</li>
+<li>Time on target for the current day no longer counts a finished session twice.</li>
+<li>Share Report in the session notification opens the report.</li>
+<li>The calendar and the dials in History no longer overlap at the window's default size.</li>
+<li>The Calibration page no longer says Calibrated before a level is set.</li>
+</ul>]]></description>
+            <pubDate>RELEASE-DATE</pubDate>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>1.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://releases.headroomstudio.dev/Audita-1.8.dmg" sparkle:edSignature="6Omo5udmNJnOPxU/qDb3V5dNQJS4AYuWC9shdjfsnCDRwWbhG3dA2mZEr4p3kA3L21onCeGJdt5bC4r66EBeAg==" length="13383089" type="application/octet-stream"></enclosure>
+        </item>
+
         <!-- release-cut 2026-12-07: edSignature and length from sign_update on
              Audita.dmg (1.7.2, build 12; 13,130,356 bytes), to upload as Audita-1.7.2.dmg.
              No release notes link: 1.7.2 requires a signed feed, so the notes ride in
