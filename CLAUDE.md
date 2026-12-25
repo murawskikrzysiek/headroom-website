@@ -88,7 +88,7 @@ Each app folder has `appcast.xml` (Sparkle feed, served at `headroomstudio.dev/<
 
 - **GitHub Pages** — hosting; deploys on push to `main`
 - **Cloudflare** — DNS (apex proxied, SSL/TLS mode **Full**, Always Use HTTPS on; never Flexible, which loops with GitHub's HTTPS redirect, and never Full strict, which breaks the day GitHub can't renew its certificate behind the proxy), the `releases-worker` route on the appcasts, R2 for DMGs, Workers for the newsletter proxy, Turnstile for form abuse protection, Web Analytics
-- **Lemon Squeezy** — payment processor / license server for all apps (referenced in privacy pages and FAQs)
+- **Stripe (Managed Payments, "Sold through Link")** — checkout and merchant of record for all apps; Buy buttons go through `licenses.headroomstudio.dev/buy/<app>` (the license server's BUY_URLS picks the checkout). Lemon Squeezy sold everything before the switch and is still named for those purchases in the privacy pages and terms. Licenses live on Headroom's license server (`headroom/license-worker`); lost keys: `licenses.headroomstudio.dev/find`
 - **Resend** — newsletter backend since 2026-12 (replaced MailerLite), reached only server-side via the Worker, which runs its own double opt-in: one list, the "Release news" segment, for every form (`_newsletter-proxy/README.md`). Also sends the license key emails from the license server
 - **Sparkle** — macOS auto-update framework consuming the appcasts
 
