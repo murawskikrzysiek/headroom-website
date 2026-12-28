@@ -119,6 +119,11 @@
   </section>
 
   <section class="priv-section">
+    <h2>Downloads</h2>
+    <p>Audita is downloaded from <code>releases.headroomstudio.dev</code>, a Cloudflare Worker run by Headroom Studio, both from the website and when Sparkle installs an update. Each download is counted with the file, the country and whether it was a new download or an update. To tell repeat downloads from separate ones, a hash of the IP address and the app's name is kept with it, salted with a key that changes every month. It is made differently from the one for update checks, so the two cannot be matched. The IP address itself is never stored, and these records are deleted after about three months.</p>
+  </section>
+
+  <section class="priv-section">
     <h2>Feedback form</h2>
     <p>Audita shows a short feedback form twice during the trial: a few days in, and when the trial ends. The same form opens from the menu at any time. Nothing is sent until you press Send.</p>
     <p>A submission carries the options you pick and the text you type, plus the Audita version, the macOS version, which of the three prompts it came from, the license state (<code>trial</code>, <code>licensed</code> or <code>expired</code>) and, during a trial, the trial day. No license key, machine name or device identifier is sent. The IP address is used only for a rate limit on sending and is never stored. Feedback without an email address is anonymous.</p>
