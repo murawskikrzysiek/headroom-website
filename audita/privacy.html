@@ -53,6 +53,11 @@
   </section>
 
   <section class="priv-section">
+    <h2>Who is responsible for your data</h2>
+    <p>Headroom Studio is run by <strong>Krzysztof Murawski</strong>, based in Poland, who is the controller of the personal data described on this page. Contact: <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a>.</p>
+  </section>
+
+  <section class="priv-section">
     <h2>Microphone &amp; audio input</h2>
     <p>Audita requests <strong>microphone / audio input</strong> permission so it can read the level from your chosen CoreAudio input device and compute SPL. Audio is analysed in real time to derive a level number - <strong>it is never recorded, saved, or transmitted</strong>. No audio leaves your Mac.</p>
   </section>
@@ -87,7 +92,7 @@
   <section class="priv-section">
     <h2>License validation</h2>
     <p>When you activate a license key, and when the app checks it later, Audita contacts Headroom's license server at <code>licenses.headroomstudio.dev</code>, a Cloudflare Worker run by Headroom Studio. An activation sends the license key, the name of this Mac and the app's name; a later check sends the license key, the activation ID made for this Mac and the app's name. Audita 1.7.1 and earlier send the same data to the <strong>Lemon Squeezy</strong> licensing API instead. If the server cannot be reached, Audita keeps running normally.</p>
-    <p>For each license the server keeps the key, the app it is for, the buyer's email address and name from the purchase, and for each Mac it is activated on: the Mac's name, when it was activated and when it last checked the license. A short history of activations and changes to the license is kept with it. These records are used to check licenses, to hold the number of Macs per key, and to answer support requests such as a lost key. They are stored in a Cloudflare database and kept while the license exists. The IP address of a request is used only for a limit on requests per minute and is never stored.</p>
+    <p>For each license the server keeps the key, the app it is for, the buyer's email address and name from the purchase, and for each Mac it is activated on: the Mac's name, when it was activated and when it last checked the license. A short history of activations and changes to the license is kept with it. These records are used to check licenses, to hold the number of Macs per key, and to answer support requests such as a lost key. They are stored in a Cloudflare database and kept while the license exists, or until you ask for their deletion (see Your data rights). The IP address of a request is used only for a limit on requests per minute and is never stored.</p>
   </section>
 
   <section class="priv-section">
@@ -132,8 +137,25 @@
   </section>
 
   <section class="priv-section">
+    <h2>Why the data is used, and the legal basis</h2>
+    <p><strong>To deliver and check your license</strong> (license record, activations, the email with your key): needed for the contract with you, Article 6(1)(b) GDPR. The email address comes from the purchase; without one, the key cannot be sent to you or found again if you lose it.</p>
+    <p><strong>To send the newsletter and release news, and to reply to feedback</strong>: your consent, Article 6(1)(a) GDPR. You can withdraw it at any time, with the unsubscribe link or by email. That does not affect what was sent before.</p>
+    <p><strong>To count downloads, copies in use and website visits, to limit abusive requests, and to answer email you send</strong>: legitimate interests, Article 6(1)(f) GDPR, namely knowing which versions are in use, keeping the services running and giving support.</p>
+    <p>No decisions about you are made automatically from this data, and it is not used for profiling or advertising.</p>
+  </section>
+
+  <section class="priv-section">
+    <h2>Who processes it, and where</h2>
+    <p><strong>Cloudflare</strong> (license server, downloads, feedback, website) and <strong>Resend</strong> (email) process data for Headroom under data processing agreements. Email you send to Headroom arrives in Apple's iCloud Mail. Link and Lemon Squeezy sell the app and handle purchase data under their own privacy policies.</p>
+    <p>These are US companies, so data can be processed in the United States. For Cloudflare and Resend, such transfers rely on the EU-U.S. Data Privacy Framework and on the European Commission's standard contractual clauses: see <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener">Cloudflare's</a> and <a href="https://resend.com/legal/dpa" target="_blank" rel="noopener">Resend's</a> data processing addendum.</p>
+  </section>
+
+  <section class="priv-section">
     <h2>Your data rights</h2>
-    <p>If you're an EU or UK resident, you have GDPR rights to access, rectify, port, or delete personal data we hold. In practice, Audita holds no personal data on its own. The only personal data linked to you anywhere is what Link receives at checkout (email address, billing info; Lemon Squeezy for purchases before the move), Headroom's license record (email address, name, the names of the Macs your license is activated on and, if you asked for release news, when you asked), the record of the license email at Resend (email address), the newsletter list at Resend (email address) if you've subscribed or asked for release news and, if you left one with feedback, your email address. To exercise any of these rights, email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a>.</p>
+    <p>You can ask for a copy of the personal data Headroom holds about you, and ask to have it corrected, deleted, restricted or moved to another service. You can also object to uses based on legitimate interests. Email <a href="mailto:hello@headroomstudio.dev">hello@headroomstudio.dev</a>, from the address you bought with if it is about a license; you get an answer within a month.</p>
+    <p>In practice, Audita holds no personal data on its own. The only personal data linked to you anywhere is what Link receives at checkout (email address, billing info; Lemon Squeezy for purchases before the move), Headroom's license record (email address, name, the names of the Macs your license is activated on and, if you asked for release news, when you asked), the record of the license email at Resend (email address), the newsletter list at Resend (email address) if you've subscribed or asked for release news and, if you left one with feedback, your email address.</p>
+    <p>When a license record is deleted on request, the email address, name and Mac names are erased. The key, its activations and the order reference stay without them, so the app keeps working on your Mac.</p>
+    <p>You can complain to the data protection authority of the country you live in. In Poland it is the President of the Personal Data Protection Office (UODO), <a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>.</p>
   </section>
 
   <section class="priv-section">
