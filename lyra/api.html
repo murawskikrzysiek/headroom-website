@@ -1138,8 +1138,8 @@ lyra://state?x-success=shortcuts%3A%2F%2Frun-shortcut%3Fname%3DPost%26arg%3Dfoo<
         <h3>The db key is the Apollo's meter, not SPL</h3>
         <p class="prose">The <code>db</code> field returned by reads reflects UA's <code>CRMonitorLevel</code> property, which is the dB value of the monitor knob position on the Apollo - typically <strong>-96 dB to 0 dB</strong> on Apollo Twin X. It is <strong>not</strong> a sound pressure level. To estimate SPL for a calibrated slot, do <code>SPL ≈ db + slot_dbspl</code> (only meaningful when you've calibrated that slot via Audita's target-level routine).</p>
 
-        <h3>No fade, no smoothing, no queueing</h3>
-        <p class="prose">Every endpoint is fire-and-forget. There's no built-in ramp on <code>volume/set</code>, no command queue, no replay if the mixer disconnects mid-flight. If you need smoothed behaviour, build it in your launcher (see the Keyboard Maestro example above).</p>
+        <h3>Short rises, no queueing</h3>
+        <p class="prose">Every endpoint is fire-and-forget. A rise from <code>volume/set</code> or <code>reference/{n}</code> takes about a third of a second (1.9.2 and later) and stops at the maximum level when that's on; lowering is instant. There's no command queue and no replay if the mixer disconnects mid-flight. If you need a longer fade, build it in your launcher (see the Keyboard Maestro example above).</p>
 
         <h3>x-callback-url is opt-in</h3>
         <p class="prose">If you don't supply <code>x-success</code> / <code>x-error</code>, the endpoint behaves exactly as it did pre-v1.5: silent on success, silent on failure. Existing Stream Deck and Shortcuts setups continue to work unchanged - the callback layer is additive.</p>

@@ -31,7 +31,7 @@
     "name": "Lyra",
     "operatingSystem": "macOS 12.0 or later",
     "applicationCategory": "MultimediaApplication",
-    "softwareVersion": "1.9.3",
+    "softwareVersion": "1.10",
     "description": "F-key monitor volume control for Universal Audio Apollo and Volt interfaces, with native Shortcuts, Spotlight, widgets, Focus Filters and a lyra:// URL scheme.",
     "url": "https://headroomstudio.dev/lyra/",
     "image": "https://headroomstudio.dev/lyra/og.png",
@@ -67,7 +67,7 @@
       <img class="app-hero__icon" src="icon.png" alt="Lyra app icon">
     </div>
     <div>
-      <p class="eyebrow">Version 1.9.3</p>
+      <p class="eyebrow">Version 1.10</p>
       <h1 class="display">Lyra</h1>
       <p class="app-hero__desc">
         macOS can't change the monitor level of a Universal Audio interface, so a Mac's volume keys do nothing on an Apollo. Lyra makes F10, F11 and F12 mute and set its monitor level, on Apollo and Volt Gen 2 interfaces.
@@ -76,7 +76,7 @@
         Three Reference Levels are a key press away. Paired with <a href="#pairing">Audita</a>, they hold levels measured in dB SPL. A <a href="#maximum-level">maximum level</a> caps everything Lyra sets.
       </p>
       <div class="app-hero__cta">
-        <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Lyra-1.9.3.dmg"><span>↓</span>Download free trial</a>
+        <a class="btn btn-primary" href="https://releases.headroomstudio.dev/Lyra-1.10.dmg"><span>↓</span>Download free trial</a>
         <a class="btn btn-outline" href="https://licenses.headroomstudio.dev/buy/lyra">Buy - $9.99</a>
         <span class="app-hero__meta">7-day trial, one-time purchase, macOS 12 and later</span>
       </div>
@@ -204,7 +204,7 @@
     <div class="section__grid">
       <h2 class="label">Maximum level</h2>
       <div>
-        <p class="prose-lead">Settings has a limit on the monitor level. With it on, F12, the menu slider, Reference Levels, <code>lyra://</code> links, Shortcuts, Focus Filters and Audita all stop at the level you set, and the HUD marks it with a thin line. It's off until you turn it on.</p>
+        <p class="prose-lead">Lyra can hold the monitor under a level you choose. The setup window offers it on first launch, and it's in Settings after that. With it on, F12, the menu slider, Reference Levels, <code>lyra://</code> links, Shortcuts, Focus Filters and Audita all stop at the level you set, and the HUD marks it with a thin line. It's off until you turn it on.</p>
         <p class="prose-lead">The interface's own knob and UA Console are outside Lyra, so the limit doesn't apply to them. Mute, DIM and volume down keep working after the trial ends.</p>
       </div>
     </div>
@@ -216,7 +216,7 @@
       <h2 class="label">The permission it asks for</h2>
       <div>
         <p class="prose-lead">To catch the volume keys before macOS does, Lyra needs a system permission: <strong>System &amp; App Protection Override</strong> on macOS 27.3 and later, <strong>Accessibility</strong> on earlier versions. The macOS 27.3 warning is long, because the same permission would let an app do much more.</p>
-        <p class="prose-lead">Lyra acts on the volume and mute keys only, and listens only while an interface is connected. It never receives the letters and other keys you type. Without the permission the menu, widgets, Shortcuts and <code>lyra://</code> links still work. More in the <a href="faq.html#keyboard-access">FAQ</a>.</p>
+        <p class="prose-lead">Lyra acts on the volume and mute keys only, and listens only while an interface is connected. It never receives the letters and other keys you type. If the keys aren't working, the menu says so and opens the steps. Without the permission the menu, widgets, Shortcuts and <code>lyra://</code> links still work. More in the <a href="faq.html#keyboard-access">FAQ</a>.</p>
       </div>
     </div>
   </section>
@@ -275,7 +275,7 @@
       <h2 class="label">Features</h2>
       <div>
         <div class="feature-row"><div class="feature-row__k">Interactive widgets</div><div class="feature-row__v">Four widgets in the macOS widget gallery - Control Panel, Monitor Toggles, Volume, and Reference Levels. Each shows live state and reacts the instant you tap. Requires macOS 14+.</div></div>
-        <div class="feature-row"><div class="feature-row__k">Settings window</div><div class="feature-row__v">A proper preferences window (Cmd+,) for the interface, the maximum level, the automation toggles, the volume HUD and the volume step size.</div></div>
+        <div class="feature-row"><div class="feature-row__k">Settings window</div><div class="feature-row__v">A proper preferences window (Cmd+,) with three tabs: the interface, volume keys and HUD in General, the maximum level and Reference Levels in Levels, and starting or quitting UA apps in Automation.</div></div>
         <div class="feature-row"><div class="feature-row__k">URL scheme</div><div class="feature-row__v">Drive Lyra from Stream Deck, Keyboard Maestro, Shortcuts, or any other app via <code>lyra://</code> URLs.</div></div>
         <div class="feature-row"><div class="feature-row__k">Shortcuts &amp; Siri</div><div class="feature-row__v">Thirteen first-class App Intents exposed to the macOS Shortcuts app. Pre-wired App Shortcuts surface in Spotlight without you building anything.</div></div>
         <div class="feature-row"><div class="feature-row__k">Focus Filter</div><div class="feature-row__v">Wire a reference level into a macOS Focus. The common setup: a Mixing Focus jumps Lyra to slot 2 and silences non-DAW notifications.</div></div>
@@ -295,6 +295,14 @@
       <a href="releases.html" style="font-size: 0.78rem; color: var(--text-3);">All releases</a>
     </div>
     <div class="feed" data-feed data-feed-apps="lyra" data-feed-scope="lyra" data-feed-blog="/blog/" data-feed-limit="4">
+      <a class="feed-row" href="releases.html#v1.10">
+        <img class="feed-row__icon" src="icon.png" alt="">
+        <div>
+          <p class="feed-row__title">Lyra 1.10</p>
+          <p class="feed-row__summary">A setup window, Settings in three tabs, Reference Levels that no longer jump up, and an option to quit UA Connect when nothing uses it.</p>
+        </div>
+        <div class="feed-row__meta"><p class="feed-row__date">1 Jan 2027</p></div>
+      </a>
       <a class="feed-row" href="releases.html#v1.9.3">
         <img class="feed-row__icon" src="icon.png" alt="">
         <div>

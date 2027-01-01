@@ -18,6 +18,37 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <link>https://headroomstudio.dev/lyra</link>
         <description>Lyra - keyboard monitor volume for Universal Audio interfaces</description>
         <language>en</language>
+        <!-- release-cut 2027-01-01: edSignature and length from sign_update on
+             Lyra.dmg (1.10, build 15), to upload as Lyra-1.10.dmg. -->
+        <item>
+            <title>Version 1.10 - Setup window and gentler Reference Levels</title>
+            <description><![CDATA[<style>p{margin:0 0 10px}h4{margin:14px 0 4px}ul{margin:0;padding-left:20px}li{margin:0 0 6px}</style><h4>New</h4>
+<ul>
+<li><strong>Setup window.</strong> On a new Mac, Lyra opens one window that shows whether your interface is connected, lets you set a <strong>maximum level</strong> right away, and explains the volume keys permission. Lyra keeps working while it's open. In 1.9.3 the permission message held up the whole app until you closed it.</li>
+<li><strong>Volume keys state.</strong> Settings shows whether the volume keys work. If the permission is missing, the menu says <strong>Volume Keys Are Off…</strong> and one click opens the steps.</li>
+<li><strong>Quit UA Connect when nothing uses it.</strong> A new option in Settings, Automation, off by default. UA Connect starts at login and can keep the Mac from going to sleep, even with no interface connected. With the option on, Lyra quits it after about a minute with no Apollo or Volt connected, no UA Connect window open and no DAW running. While UA Connect stays open, a line under the option says why.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li><strong>Settings has three tabs.</strong> General, Levels and Automation. Levels starts with the maximum level, followed by your Reference Levels, which you can now rename and set there.</li>
+<li><strong>Reference Levels no longer jump up.</strong> Recalling a louder level from the menu or the keyboard takes about a third of a second. Lowering is still instant.</li>
+<li><strong>The maximum level says when it steps in.</strong> A Reference Level above it reads "Loud - 75% (limited to 60%)" in the menu, and the volume HUD shows "Loud, limited" when you recall it.</li>
+<li><strong>The volume HUD shows the level in numbers.</strong> It also says "Muted" or "DIM" when that's on. The system style is darker, so its text can be read over a white window.</li>
+<li><strong>Asks before replacing a level.</strong> Saving over a Reference Level you've set or measured asks first.</li>
+<li><strong>Terms of use.</strong> About Lyra links to them.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li><strong>Controls without an interface.</strong> With no interface connected, the slider, Mute, DIM, Mono and Reference Levels are greyed out and the volume reads "--". Until now the menu showed 50% and let you click controls that did nothing.</li>
+<li><strong>Updater.</strong> Lyra's updater is newer (Sparkle 2.11.1) and closes two known security holes in it.</li>
+</ul>]]></description>
+            <pubDate>Fri, 01 Jan 2027 20:00:00 +0100</pubDate>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>1.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://releases.headroomstudio.dev/Lyra-1.10.dmg" sparkle:edSignature="CiPpyC/vd8LT2dg5FrTHy77TsVxYFH3sJqTVNFQOU8CU/GHl7+RqIYSK1HBFuc3d9tNmQuHHmV6xsiSRewSNDQ==" length="7067515" type="application/octet-stream"></enclosure>
+        </item>
+
         <!-- release-cut 2026-12-15: edSignature and length from sign_update on
              Lyra.dmg (1.9.3, build 14; 6,950,482 bytes; notarized, stapled), to upload as Lyra-1.9.3.dmg. -->
         <item>

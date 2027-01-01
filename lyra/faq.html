@@ -402,12 +402,12 @@
                     <div class="step"><span class="step-num">1</span><span>Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong></span></div>
                     <div class="step"><span class="step-num">2</span><span>Turn <strong>Lyra</strong> on. If it isn't in the list, click <strong>+</strong> and add it from your Applications folder</span></div>
                 </div>
-                <p class="faq-a">Lyra starts handling the keys as soon as you allow it. No relaunch needed.</p>
+                <p class="faq-a">Lyra starts handling the keys as soon as you allow it. No relaunch needed. From version 1.10 the menu shows <strong>Volume Keys Are Off…</strong> for as long as the permission is missing; click it to open these steps again.</p>
             </div>
 
             <div class="faq-item">
                 <p class="faq-q">Where do I find Lyra's settings?</p>
-                <p class="faq-a">As of v1.6, press <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">Cmd+,</code> with Lyra focused, or pick <strong>Settings…</strong> from the menu bar menu. The window has four sections - <strong>Interface</strong> (which interface Lyra controls), <strong>Automation</strong> (the auto-start / auto-quit toggles, plus their notification sub-toggles), <strong>Safety</strong> (the maximum level) and <strong>General</strong> (HUD overlay on/off, HUD style, volume step size) - and a license line. Settings persist across launches and changes take effect immediately.</p>
+                <p class="faq-a">As of v1.6, press <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">Cmd+,</code> with Lyra focused, or pick <strong>Settings…</strong> from the menu bar menu. The window has three tabs: <strong>General</strong> (which interface Lyra controls, the volume keys and their step, the HUD, the license line), <strong>Levels</strong> (the maximum level and your Reference Levels) and <strong>Automation</strong> (starting and quitting UA apps, with a notification for each). Settings persist across launches and changes take effect immediately.</p>
                 <p class="faq-a">On v1.5 and earlier there's no in-app settings UI - those builds use sensible defaults and a couple of <code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">defaults write</code> escape hatches. Update to v1.6 to flip toggles instead.</p>
             </div>
 
@@ -488,6 +488,12 @@
                 <p class="faq-a">By default Lyra does nothing on disconnect and reconnects when the interface returns.</p>
             </div>
 
+            <div class="faq-item">
+                <p class="faq-q">Can Lyra quit UA Connect when I'm not using it?</p>
+                <p class="faq-a">Yes, from version 1.10, with <em>"Quit UA Connect when nothing uses it"</em> in Settings → Automation, <strong>off by default</strong>. UA Connect starts at login, and its background helper can keep your Mac from going to sleep, even with no interface connected.</p>
+                <p class="faq-a">With the option on, Lyra quits UA Connect after about a minute with no Apollo or Volt connected, no UA Connect window open, no download being written and no DAW, LUNA or UAD Console running. If UA Connect stays open or comes back within five minutes, Lyra leaves it alone. Your Mac may still stay awake because of other apps.</p>
+            </div>
+
         </div>
     </section>
 
@@ -533,12 +539,13 @@
             <div class="faq-item">
                 <p class="faq-q">What are Reference Levels?</p>
                 <p class="faq-a">Three named monitor presets, each storing a specific Apollo monitor level. Hit <strong>Ctrl+F10 / F11 / F12</strong> to jump straight to the level stored in slot 1, 2, or 3 - useful for K-System reference, A/B'ing at a different loudness, or quick check-mixes at low volume without losing your main setting.</p>
-                <p class="faq-a">The defaults are <em>Quiet</em>, <em>Mix</em>, and <em>Loud</em>; rename them to whatever fits your workflow (e.g. <em>K-14</em>, <em>Cinema</em>, <em>Late night</em>) from the menu bar's <strong>Reference Levels</strong> submenu.</p>
+                <p class="faq-a">The defaults are <em>Quiet</em>, <em>Mix</em>, and <em>Loud</em>; rename them to whatever fits your workflow (e.g. <em>K-14</em>, <em>Cinema</em>, <em>Late night</em>) from the menu bar's <strong>Reference Levels</strong> submenu or in <strong>Settings → Levels</strong>.</p>
+                <p class="faq-a">From version 1.10 a louder level rises over about a third of a second instead of jumping. Lowering is instant.</p>
             </div>
 
             <div class="faq-item">
                 <p class="faq-q">How do I save a position into a slot?</p>
-                <p class="faq-a">Adjust your Apollo monitor knob to where you want it, then open the menu bar's <strong>Reference Levels</strong> submenu and pick <em>"Save current as → Slot 1 / 2 / 3"</em>. The slot now stores that exact tapered position; Ctrl+F-key will jump straight back to it.</p>
+                <p class="faq-a">Adjust your Apollo monitor knob to where you want it, then open the menu bar's <strong>Reference Levels</strong> submenu and pick <em>"Save current as…"</em> for the slot you want, or click <strong>Use Current Level</strong> next to it in <strong>Settings → Levels</strong>. The slot now stores that exact tapered position; Ctrl+F-key will jump straight back to it.</p>
                 <p class="faq-a">For a calibrated slot tagged with a measured dB SPL value, run Audita's target-level calibration and use <strong>"Send to Lyra…"</strong> instead. See the Audita pairing question below.</p>
             </div>
 
@@ -749,7 +756,7 @@
 
             <div class="faq-item">
                 <p class="faq-q">The F-keys aren't working. What should I check?</p>
-                <p class="faq-a">First, confirm that Lyra has the permission: <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong> on macOS 27.3 and later, <strong>Accessibility</strong> on earlier versions. Without it, the key intercept can't start. Next, check that your Apollo is connected and Mixer Engine is running; the Lyra menu should show <strong>"Connected: [device name]"</strong>. Lyra doesn't intercept the keys when Mixer Engine is unreachable, so the system keys behave normally until it connects.</p>
+                <p class="faq-a">First, open Lyra's menu. If it shows <strong>Volume Keys Are Off…</strong> (version 1.10 and later), click it and follow the steps. You can also check the permission yourself: <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong> on macOS 27.3 and later, <strong>Accessibility</strong> on earlier versions. Without it, the key intercept can't start. Next, check that your Apollo is connected and Mixer Engine is running; the Lyra menu should show <strong>"Connected: [device name]"</strong>. Lyra doesn't intercept the keys when Mixer Engine is unreachable, so the system keys behave normally until it connects.</p>
                 <p class="faq-a">Also worth checking: depending on your keyboard settings, you may need to hold <strong>Fn</strong> to trigger the F-keys. You can change this in System Settings → Keyboard → <strong>Function Keys</strong>.</p>
             </div>
 
